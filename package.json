@@ -29,7 +29,7 @@
   "devDependencies": {
     "@babel/core": "^7.12.16",
     "@babel/eslint-parser": "^7.12.16",
-    "@chromatic-com/storybook": "^3.2.2",
+    "@chromatic-com/storybook": "^3",
     "@storybook/addon-essentials": "^8.4.7",
     "@storybook/addon-interactions": "^8.4.7",
     "@storybook/addon-onboarding": "^8.4.7",
@@ -52,6 +52,8 @@
     "sass-loader": "^16.0.4",
     "storybook": "^8.4.7",
     "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.7",
+    "typescript": "^5.9.2",
     "vite-svg-loader": "^5.1.0",
     "vue-loader": "^17.3.1",
     "vue-style-loader": "^4.1.3",

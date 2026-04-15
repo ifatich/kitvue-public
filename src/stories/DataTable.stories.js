@@ -1,11 +1,44 @@
 import Button from "../components/Button/Button.vue";
 import DataTable from "../components/Table/DataTable.vue";
 
-  export default {
-    title: 'Components/Table/DataTable',
-    component: DataTable,
-    tags: ['autodocs'],
-    args: {
+export default {
+  title: 'Components/Table/DataTable',
+  component: DataTable,
+  tags: ['autodocs'],
+  argTypes: {
+    data: {
+      control: 'object',
+      description: 'Array of row data objects to display in table',
+      table: {
+        type: { summary: 'Array<object>' }
+      }
+    },
+    columns: {
+      control: 'object',
+      description: 'Column configuration array',
+      table: {
+        type: { summary: 'Array' }
+      }
+    }
+  },
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      description: {
+        component: 'DataTable component untuk menampilkan data dalam format tabel dengan fitur sorting, pagination, dan custom columns.',
+      },
+    },
+  },
+  decorators: [
+    () => ({
+      template: `
+        <div style="width: 100%; padding: 24px;">
+          <story />
+        </div>
+      `,
+    }),
+  ],
+  args: {
       data: [
         {
           id: 1,
