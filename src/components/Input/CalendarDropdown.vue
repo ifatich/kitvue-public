@@ -356,6 +356,9 @@
             }
         },
         computed: {
+            computedClassList() {
+                return this.addClass || ''
+            },
             selectedDate: {
                 get() {
                     return this.formattedDate(this.modelValue)
