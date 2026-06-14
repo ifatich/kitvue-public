@@ -30,6 +30,6 @@ const props = defineProps({
         top:26px;
         width: auto;
         min-width: 193px;
-        padding: 0px 16px;
+        padding: 0 16px;
     }
 </style>
