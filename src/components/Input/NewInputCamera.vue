@@ -68,6 +68,10 @@ const props = defineProps({
     noteText: {
         type: String,
         default: ''
+    },
+    showPreviewConfirmButton: {
+        type: Boolean,
+        default: false
     }
 })
 
@@ -358,6 +362,26 @@ const handleRetakePhotoClick = async () => {
         previewDialog.value = false
         cameraDialog.value = true
     }
+}
+
+const handleRetakeGalleryClick = async () => {
+    fileSrc.value = ''
+    previewDialog.value = false
+    await nextTick()
+    fileInput.value.click()
+    fileSourceChooserDialog.value = false
+}
+
+const handleRetakeClick = () => {
+    if (isFromCamera.value) {
+        handleRetakePhotoClick()
+    } else {
+        handleRetakeGalleryClick()
+    }
+}
+
+const handleConfirmPreview = () => {
+    previewDialog.value = false
 }
 
 const fileSourceChooserDialogClick = () => {
@@ -881,10 +905,18 @@ const openFile = () => {
                 </div>
                 <div class="footer-button">
                     <Button
-                        @click="handleRetakePhotoClick"
+                        @click="handleRetakeClick"
                         type="neutral"
-                        label="Ambil Ulang Foto"
+                        :label="isFromCamera ? 'Ambil Ulang Foto' : 'Pilih Ulang Foto'"
                         :id="`${$attrs.id}_cameraRetake`"
+                        class="w-100"
+                    />
+                    <Button
+                        v-if="showPreviewConfirmButton"
+                        @click="handleConfirmPreview"
+                        type="primary"
+                        label="Gunakan Foto"
+                        :id="`${$attrs.id}_previewConfirm`"
                         class="w-100"
                     />
                     <Button
@@ -911,10 +943,18 @@ const openFile = () => {
             </div>
             <div class="footer-button">
                 <Button
-                    @click="handleRetakePhotoClick"
+                    @click="handleRetakeClick"
                     type="neutral"
-                    label="Ambil Ulang Foto"
+                    :label="isFromCamera ? 'Ambil Ulang Foto' : 'Pilih Ulang Foto'"
                     :id="`${$attrs.id}_cameraRetake`"
+                    class="w-100"
+                />
+                <Button
+                    v-if="showPreviewConfirmButton"
+                    @click="handleConfirmPreview"
+                    type="primary"
+                    label="Gunakan Foto"
+                    :id="`${$attrs.id}_previewConfirm`"
                     class="w-100"
                 />
                 <Button
