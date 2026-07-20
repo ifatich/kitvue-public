@@ -111,6 +111,8 @@ export default {
       previewImage: null,
       fileName: null,
       fileError: null,
+      showFileURL: false,
+      urlFile: null,
     };
   },
   emits: ["fileDropped", "fileRemoved", "errorPermission", "showUrlData"],
@@ -176,29 +178,57 @@ export default {
     handleFileData() {
       this.$emit("showUrlData", this.urlFile);
     },
+    resetFileState() {
+      this.previewImage = null;
+      this.fileName = null;
+      this.fileError = null;
+      this.showFileURL = false;
+      this.urlFile = null;
+    },
+    setFilePreview(file) {
+      this.urlFile = file;
+      this.previewImage = file.type?.startsWith("image/")
+        ? URL.createObjectURL(file)
+        : null;
+      this.fileName = `${file.name} - ${this.formatFileSize(file.size)}`;
+      this.showFileURL = false;
+    },
+    async setUrlPreview(fileUrl) {
+      try {
+        const response = await fetch(fileUrl);
+
+        if (!response.ok) {
+          throw new Error(response.statusText || "Failed to load file");
+        }
+
+        this.urlFile = fileUrl;
+        const urlParts = fileUrl.split("/");
+        const filename = urlParts[urlParts.length - 1].split("?")[0];
+        const blob = await response.blob();
+
+        this.previewImage = blob.type?.startsWith("image/")
+          ? URL.createObjectURL(blob)
+          : null;
+        this.fileName = `${filename} - ${this.formatFileSize(blob.size)}`;
+        this.showFileURL = true;
+      } catch (error) {
+        console.error("Failed to fetch file:", error);
+        this.resetFileState();
+        this.fileError = "Failed to load file.";
+      }
+    },
   },
   watch: {
     file: {
       async handler(newFile) {
         if (!newFile) {
-          this.previewImage = null;
-          this.fileName = null;
+          this.resetFileState();
+        } else if (newFile instanceof File || newFile instanceof Blob) {
           this.fileError = null;
-        } else {
-          const response = await fetch(newFile);
-          if (response.ok) {
-            this.urlFile = newFile;
-            const urlParts = newFile.split("/");
-            const filename = urlParts[urlParts.length - 1].split("?")[0];
-            const blob = await response.blob();
-
-            this.previewImage = URL.createObjectURL(blob);
-            this.fileName = `${filename} - ${this.formatFileSize(blob.size)}`;
-            this.showFileURL = true;
-          } else {
-            console.error("Failed to fetch file:", response.statusText);
-            this.fileError = `Failed to load file: ${response.statusText}`;
-          }
+          this.setFilePreview(newFile);
+        } else if (typeof newFile === "string") {
+          this.fileError = null;
+          await this.setUrlPreview(newFile);
         }
       },
       immediate: true,

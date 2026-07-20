@@ -72,6 +72,7 @@ watch(phoneNumber, (newVal) => {
     <div class="input-phone">
         <label v-if="label" :for="$attrs.id" class="form-label">
             {{ props.label }}
+            <slot name="label-icon" />
         </label>
 
         <div class="content-phone">

@@ -62,6 +62,7 @@
     <div :class="['group-input', props.class]">
         <label v-if="props.label" :for="$attrs.id" class="form-label">
             {{ props.label }}
+            <slot name="label-icon" />
         </label>
         <BDropdown :value="selectedValue"
             toggle-class="w-100 btn-neutral gkit-dd ddHeader d-flex justify-content-between align-items-center"

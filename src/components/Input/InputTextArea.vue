@@ -62,6 +62,7 @@ watch(inputValue, () => {
   <div :class="['group-input', props.class]">
     <label v-if="label" :for="$attrs.id" class="form-label">
       {{ props.label }}
+      <slot name="label-icon" />
     </label>
     <div class="input-group lg">
       <textarea

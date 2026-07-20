@@ -180,6 +180,7 @@
 	<div :class="['group-input', props.class, { 'search-active': isSearchActive && props.type === 'search' }]">
 		<label v-if="props.label" :for="$attrs.id" class="form-label">
 			{{ props.label }}
+			<slot name="label-icon" />
 		</label>
 		<div
 			:class="['input-group custom-input-group-icon p-0', props.rupiah, { 'search-input': props.type === 'search' }]">

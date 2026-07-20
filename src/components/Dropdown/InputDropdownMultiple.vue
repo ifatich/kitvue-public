@@ -207,6 +207,7 @@
     <div :class="['group-input', props.class]">
         <label v-if="props.label" :for="$attrs.id" class="form-label">
             {{ props.label }}
+            <slot name="label-icon" />
         </label>
         <img v-if="props.errorFetch" @click="props.executeFetch" class="icon-refresh"
             src="../../assets/icon/refresh.svg" />

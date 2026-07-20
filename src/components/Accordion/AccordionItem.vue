@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-    <BAccordionItem :id="id || dynamicId" class="accordion-item" :title="header" :visible="active">
+    <BAccordionItem :id="id || dynamicId" class="accordion-item" :class="variant ? 'accordion-' + variant : ''" :title="header" :visible="active">
         <template #title>
             <slot name="title"/>
         </template>
@@ -18,7 +18,11 @@ export default {
     props: {
         header: String,
         active: Boolean,
-        id: String
+        id: String,
+        variant: {
+            type: String,
+            default: ''
+        }
     },
     data() {
         return {
