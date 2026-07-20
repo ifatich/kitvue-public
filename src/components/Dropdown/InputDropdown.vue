@@ -136,6 +136,7 @@ const uniqueId = `mask-${Math.random().toString(36).substring(2, 10)}`
     <div :class="['group-input', props.class]">
             <label v-if="props.label" :for="$attrs.id" class="form-label">
                 {{ props.label }}
+                <slot name="label-icon" />
             </label>
             <img
                 v-if="props.errorFetch"

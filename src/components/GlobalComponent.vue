@@ -808,8 +808,21 @@ export default {
     InputDropdownMultiple,
   },
   data() {
+    const radioDefaultActiveIcon = new URL("../assets/icon/icon-system/icon-radio-on.svg", import.meta.url).href;
+    const radioDefaultInactiveIcon = new URL("../assets/icon/icon-system/icon-radio-off.svg", import.meta.url).href;
+    const radioStatusActiveIcon = new URL("../assets/icon/icon-system/icon-status-active.svg", import.meta.url).href;
+    const radioStatusInactiveIcon = new URL("../assets/icon/icon-system/icon-status-inactive.svg", import.meta.url).href;
+    const radioCheckIcon = new URL("../assets/icon/icon-system/icon-check-round.svg", import.meta.url).href;
+    const radioInfoIcon = new URL("../assets/icon/icon-system/icon-info.svg", import.meta.url).href;
+
     return {
       activeLabel: null,
+      radioDefaultActiveIcon,
+      radioDefaultInactiveIcon,
+      radioStatusActiveIcon,
+      radioStatusInactiveIcon,
+      radioCheckIcon,
+      radioInfoIcon,
         isSelected: ref(false),
         dropdownItemss: [
         { id: 1, label: "Step 1", completed: false },
@@ -841,12 +854,59 @@ export default {
         },
       ],
 
-      selectedRadio: null, // Nilai yang dipilih dari radio
+      selectedRadio: "option1", // Nilai yang dipilih dari radio
+      selectedRadioVariant: "default",
+      selectedRadioSlotVariant: "info",
       radioItems: [
         { value: "option1", text: "Option 1" },
         { value: "option2", text: "Option 2" },
         { value: "option3", text: "Option 3" },
         { value: "option4", text: "Option 4" },
+      ],
+      radioVariantItems: [
+        {
+          value: "default",
+          text: "Belum Diisi",
+          activeIcon: radioStatusActiveIcon,
+          inactiveIcon: radioStatusInactiveIcon,
+        },
+        {
+          value: "incomplete",
+          text: "Belum Lengkap",
+          activeIcon: radioStatusActiveIcon,
+          inactiveIcon: radioStatusActiveIcon,
+        },
+        {
+          value: "complete",
+          text: "Form Sudah Lengkap",
+          activeIcon: radioCheckIcon,
+          inactiveIcon: radioCheckIcon,
+        },
+        {
+          value: "info",
+          text: "SLA",
+          icon: radioInfoIcon,
+        },
+      ],
+      radioSlotVariantItems: [
+        { value: "radio", text: "Default Radio" },
+        {
+          value: "status",
+          text: "Custom Status",
+          activeIcon: radioStatusActiveIcon,
+          inactiveIcon: radioStatusInactiveIcon,
+        },
+        {
+          value: "complete",
+          text: "Custom Check",
+          activeIcon: radioCheckIcon,
+          inactiveIcon: radioCheckIcon,
+        },
+        {
+          value: "info",
+          text: "Custom Info",
+          icon: radioInfoIcon,
+        },
       ],
       selectedFile: null,
       fileError: "", // pastikan deklarasi di sini
@@ -892,7 +952,6 @@ export default {
       kelasKustom: "input-dropdown-kustom",
       teksError: "null",
 
-      selectedRadio: "",
       selectedOption: null,
       TabsItems: [
         {
@@ -2337,21 +2396,33 @@ export default {
 
               <InputSmallText
                 id="13"
-                title="Test Juduls"
+                title="Input Small Text"
                 icon="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
                 iconLabel="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
                 iconRight="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
                 required=""
                 type="number"
               />
+              ======================================
               <InputText
                 :use-auto-caps="true"
                 v-model="testValue"
                 id="ini-id"
                 placeholder="hello world!"
-                label="Ini Caps Sample"
-                class="pb-4"
-              />
+                label="Ini Caps Sample | Input Text"
+                class="pb-0"
+              >
+                <template #label-icon>
+                  <img
+                    src="../assets/icon/info.svg"
+                    alt=""
+                    class="ms-1 d-inline-block"
+                    width="16"
+                    height="16"
+                  />
+                </template>
+              </InputText>
+              ======================================
               <InputText
                 id="ini-id"
                 placeholder="hello world!"
@@ -2625,6 +2696,9 @@ export default {
               <p>Selected: {{ nilaiTerpilih }}</p>
 
               <Accordion class="mb-2" v-model="modelAccordion">
+                <AccordionItem variant="big" header="Informasi Pengajuan (Variant Big)">
+                  <div>Informasi terkait pemohon cuti, tanggal cuti, dan durasinya ada di sini.</div>
+                </AccordionItem>
                 <AccordionItem header="Test header accordion" active>
                   <template #title>
                     <div class="d-flex justify-content-between align-items-center gap-2">
@@ -3019,7 +3093,7 @@ export default {
               <InputDatePicker />
               <InputSmallText
                 id="143"
-                title="Test Judul"
+                title="Input Small Text II"
                 icon="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
                 iconLabel="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
                 iconRight="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
@@ -3671,7 +3745,60 @@ export default {
               </p>
             </div>
             <div class="card-body">
-              <RadioComponent :items="radioItems" v-model="selectedRadio" />
+              <div class="d-flex flex-column gap-4">
+                <div>
+                  <h6 class="mb-2">Default Icon</h6>
+                  <RadioComponent
+                    :items="radioItems"
+                    :active-icon="radioDefaultActiveIcon"
+                    :inactive-icon="radioDefaultInactiveIcon"
+                    v-model="selectedRadio"
+                  />
+                  <small class="d-block mt-2">Selected: {{ selectedRadio }}</small>
+                </div>
+
+                <div>
+                  <h6 class="mb-2">Variant Icon Per Item</h6>
+                  <RadioComponent
+                    :items="radioVariantItems"
+                    v-model="selectedRadioVariant"
+                  />
+                  <small class="d-block mt-2">Selected: {{ selectedRadioVariant }}</small>
+                </div>
+
+                <div>
+                  <h6 class="mb-2">Custom Icon Slot</h6>
+                  <RadioComponent
+                    :items="radioSlotVariantItems"
+                    v-model="selectedRadioSlotVariant"
+                  >
+                    <template #icon="{ item, checked, iconSrc }">
+                      <span
+                        v-if="item.value === 'info'"
+                        :style="{
+                          WebkitMaskImage: 'url(' + iconSrc + ')',
+                          maskImage: 'url(' + iconSrc + ')',
+                          backgroundColor: checked ? '#00AB4E' : '#939597',
+                          display: 'inline-block',
+                          width: '24px',
+                          height: '24px',
+                          WebkitMaskRepeat: 'no-repeat',
+                          maskRepeat: 'no-repeat',
+                          WebkitMaskSize: '24px 24px',
+                          maskSize: '24px 24px',
+                        }"
+                      />
+                      <img
+                        v-else
+                        :src="iconSrc"
+                        alt=""
+                        style="display: block; width: 24px; height: 24px;"
+                      />
+                    </template>
+                  </RadioComponent>
+                  <small class="d-block mt-2">Selected: {{ selectedRadioSlotVariant }}</small>
+                </div>
+              </div>
             </div>
           </div>
         </div>

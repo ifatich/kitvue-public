@@ -17,11 +17,15 @@ import AccordionItem from "../components/Accordion/AccordionItem.vue";
       id: {
         control: 'text',
       },
+      variant: {
+        control: 'text',
+      }
     },
     args: {
       header: "AccordionItem",
       active: true,
       id: "default",
+      variant: "",
     },
     render: (args) => ({
       components: { Accordion, AccordionItem},
@@ -42,4 +46,12 @@ import AccordionItem from "../components/Accordion/AccordionItem.vue";
     args: {
       default: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`
     },
-}
+  }
+
+  export const VariantBig = {
+    args: {
+      header: "Informasi Pengajuan",
+      variant: "big",
+      default: `Informasi terkait pemohon cuti, tanggal cuti, dan durasinya ada di sini.`
+    },
+  }
