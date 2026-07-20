@@ -373,11 +373,8 @@ const handleRetakeGalleryClick = async () => {
 }
 
 const handleRetakeClick = () => {
-    if (isFromCamera.value) {
-        handleRetakePhotoClick()
-    } else {
-        handleRetakeGalleryClick()
-    }
+    previewDialog.value = false
+    fileSourceChooserDialog.value = true
 }
 
 const handleConfirmPreview = () => {
@@ -385,9 +382,7 @@ const handleConfirmPreview = () => {
 }
 
 const fileSourceChooserDialogClick = () => {
-    if (!fileSrc.value) {
-        fileSourceChooserDialog.value = true
-    }
+    fileSourceChooserDialog.value = true
 }
 
 const compressImg = (maxSize, dataUrl, quality = 0.7) =>
@@ -539,6 +534,15 @@ const openFile = () => {
             :class="{ 'dragging-over': isDragging, 'cursor-pointer': !fileSrc }"
             class="custom-file-upload mt-0"
         >
+            <input
+                type="file"
+                ref="fileInput"
+                style="display: none"
+                :accept="localFileType"
+                @change="handleFilePicked"
+                :id="$attrs.id"
+                draggable="false"
+            />
             <div v-if="isDragging" class="drag-overlay">Lepaskan file di sini untuk mengupload</div>
             <div
                 v-else-if="!fileSrc"
@@ -566,15 +570,6 @@ const openFile = () => {
                             </p>
                         </div>
                     </div>
-                    <input
-                        type="file"
-                        ref="fileInput"
-                        style="display: none"
-                        :accept="localFileType"
-                        @change="handleFilePicked"
-                        :id="$attrs.id"
-                        draggable="false"
-                    />
                 </div>
             </div>
             <div
