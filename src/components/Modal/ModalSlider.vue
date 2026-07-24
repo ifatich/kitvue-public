@@ -74,6 +74,7 @@ watch(isDesktop, (newVal) => {
       v-model="model" 
       :title="props.title"
       @hidden="carouselModel = 0"
+      :hide-footer="!$slots.footer"
       centered>
       <template #modal-header="{ close }">
         <BButton class="btn btn-outline-danger" @click="close()">
@@ -111,7 +112,7 @@ watch(isDesktop, (newVal) => {
       </div>
 
       <template v-slot:footer="{ hide }">
-         <div class="modal-slider-footer d-flex w-100 gap-2 p-3 sticky rounded-3">
+         <div class="modal-slider-footer d-flex w-100 gap-2 p-3 sticky rounded-3" v-if="$slots.footer">
            <slot name="footer" :hide="hide"></slot>
          </div>
       </template>
@@ -168,7 +169,7 @@ watch(isDesktop, (newVal) => {
       </div>
 
       <template #footer>
-        <div class="modal-slider-footer d-flex w-100 gap-2 p-3 pt-0 sticky rounded-3">
+        <div class="modal-slider-footer d-flex w-100 gap-2 p-3 pt-0 sticky rounded-3" v-if="$slots.footer">
             <slot name="footer" :hide="hide"></slot>
           </div>
       </template>
