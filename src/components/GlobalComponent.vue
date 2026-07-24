@@ -692,6 +692,7 @@ import Dropdown from "./Dropdown/InputDropdown.vue";
 import Accordion from "./Accordion/Accordion.vue";
 import AccordionItem from "./Accordion/AccordionItem.vue";
 import FilePickerLG from "./Filepicker/FilePickerLG.vue";
+import FilePickerSM from "./Filepicker/FilePickerSM.vue";
 import ModalComponent from "./Modal/ModalComponent.vue";
 import InputDatePicker from "./Input/InputDatePicker.vue";
 import InputSmallDate from "./Input/InputSmallDate.vue";
@@ -775,6 +776,7 @@ export default {
     Accordion,
     AccordionItem,
     FilePickerLG,
+    FilePickerSM,
     ModalSlider,
     ModalComponent,
     NavBackNavigator,
@@ -2838,64 +2840,80 @@ export default {
         <div class="col-lg-6 mt-4">
           <div class="card">
             <div class="card-header">
-              <h5>File Picker</h5>
+              <h5>File Picker (Large & Small)</h5>
               <p class="mb-0">
-                <code
-                  >&lt;Button type="primary" size="md" label="Button"&gt;</code
-                >
+                <code>Contoh penggunaan komponen FilePickerLG dan FilePickerSM</code>
               </p>
             </div>
             <div class="card-body">
-              <NewInputCamera
-                v-model="selectedFile"
-                userName="P12344"
-                imagePlaceholder="general"
-                id="file_fotoDokumenPelunasanKur"
-                title="Foto Dokumen Pelunasan KUR"
-                noteText="Foto Dokumen Pelunasan KUR Tampak Depan. Maksimal ukuran foto 1 MB/ file 20 MB. (.jpeg, .jpg, .png, .pdf)"
-                @fileDropped="handleFileDroppedGeneral"
-                @fileRemoved="handleFileDroppedGeneral"
-                @errorPermission="handleCameraPermission"
-              />
+              <label class="font-weight-bold mb-2">1. FilePickerLG (Hanya Gambar - Default)</label>
               <FilePickerLG
                 v-model="selectedFile"
-                :showPreview="true"
-                errorText="ini text eror props"
+                :image-only="true"
+                errorText="File terlalu besar, maksimal 1 MB."
                 @fileDropped="handleFileDropped"
                 @fileRemoved="handleFileRemoved"
-                @errorPermission="handleErrorPermission"
+              />
+              
+              <label class="font-weight-bold mt-4 mb-2">2. FilePickerLG (Hanya CSV)</label>
+              <FilePickerLG
+                v-model="selectedFile"
                 :image-only="false"
-                csv-only
-              />
-              <FilePickerLG
-                v-model="selectedFile"
-                :showPreview="true"
-                errorText="ini text eror props"
+                :csv-only="true"
+                errorText="Format file salah atau terlalu besar."
                 @fileDropped="handleFileDropped"
                 @fileRemoved="handleFileRemoved"
-                @errorPermission="handleErrorPermission"
-              />
-              <FilePickerLG
-                v-model="selectedFile"
-                :showPreview="false"
-                file="https://study.com/cimages/multimages/16/fbaddressbar8652080276605805209.png"
-                errorText="ini text eror props"
-                @fileDropped="handleFileDropped"
-                @fileRemoved="handleFileRemoved"
-                @showUrlData="handleShowFile"
-                @errorPermission="handleErrorPermission"
-                :image-only="false"
-              />
-              <FilePickerLG
-                v-model="selectedFile"
-                @fileDropped="handleFileDropped"
-                @fileRemoved="handleFileRemoved"
-                @errorPermission="handleErrorPermission"
               />
 
-              <div v-if="selectedFile && selectedFile.fileName">
-                <p>Selected File: {{ selectedFile.fileName }}</p>
+              <label class="font-weight-bold mt-4 mb-2">3. FilePickerLG (Semua File: Gambar, PDF, Doc, CSV)</label>
+              <FilePickerLG
+                v-model="selectedFile"
+                :image-only="false"
+                :csv-only="false"
+                errorText="File tidak valid."
+                @fileDropped="handleFileDropped"
+                @fileRemoved="handleFileRemoved"
+              />
+
+              <label class="font-weight-bold mt-4 mb-2">4. FilePickerLG (Dengan Pre-filled / Default Value via prop 'file')</label>
+              <FilePickerLG
+                v-model="selectedFile"
+                :image-only="true"
+                file="https://raw.githubusercontent.com/vuejs/art/master/logo.png"
+                @fileDropped="handleFileDropped"
+                @fileRemoved="handleFileRemoved"
+              />
+
+              <hr class="my-4" />
+
+              <label class="font-weight-bold mb-2">5. FilePickerSM (Hanya Gambar)</label>
+              <div style="width: 80px; height: 80px;">
+                <FilePickerSM
+                  :image-only="true"
+                  errorText="Error upload"
+                  @input="handleFileDroppedGeneral"
+                />
               </div>
+
+              <label class="font-weight-bold mt-4 mb-2">6. FilePickerSM (Semua File)</label>
+              <div style="width: 80px; height: 80px;">
+                <FilePickerSM
+                  :image-only="false"
+                  :csv-only="false"
+                  errorText="Error upload"
+                  @input="handleFileDroppedGeneral"
+                />
+              </div>
+
+              <label class="font-weight-bold mt-4 mb-2">7. FilePickerSM (Pre-filled Data)</label>
+              <div style="width: 80px; height: 80px;">
+                <FilePickerSM
+                  :image-only="true"
+                  file="https://raw.githubusercontent.com/vuejs/art/master/logo.png"
+                  @input="handleFileDroppedGeneral"
+                />
+              </div>
+
             </div>
           </div>
         </div>

@@ -1,17 +1,40 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-    <input type="file" accept="image/*" id="upload-multiple-image" capture="camera" multiple hidden required
-        onchange="imagesPreview2(this, '.box-upload-multiple-image__preview');closeModalThis2('closeModal')" />
-    <div class="box-upload-multiple-image">
-        <label for="" class="box-upload-multiple-image__input" data-bs-toggle="modal"
-            data-bs-target="#modal-upload-profile">
-            <img src="../../assets/images/ico-image-upload.svg" alt="" />
+    <div class="box-upload-multiple-image" style="width: 80px; height: 80px; position: relative; margin-bottom: 24px;">
+        <input type="file" :accept="csvOnly ? '.csv' : (imageOnly ? 'image/*' : '.pdf,.doc,.docx,.xlsx,.csv,image/*')" :id="'upload-multiple-image-' + uniqueKey" capture="camera" hidden required
+            @change="handleFileChange" ref="file" />
+            
+        <label v-if="!previewImage && !fileName" :for="'upload-multiple-image-' + uniqueKey" class="box-upload-multiple-image__input" data-bs-toggle="modal"
+            :data-bs-target="'#modal-upload-profile-' + uniqueKey" :class="{ 'd-none': isLoading && loaderType === 'inline' }" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; cursor: pointer; margin: 0;">
+            <img v-if="imageOnly" src="../../assets/images/image-upload.svg" alt="" style="width: 100%; height: 100%;" />
+            <img v-else src="../../assets/images/file-upload.svg" alt="" style="width: 100%; height: 100%;" />
         </label>
 
-        <div class="box-upload-multiple-image__preview"></div>
+        <div v-if="isLoading && loaderType === 'inline'" class="loader-dots d-flex align-items-center justify-content-center flex-column" style="width: 100%; height: 100%; background-color: var(--g-kit-lime-10); border: 1px dashed var(--g-kit-lime-50); border-radius: 8px;">
+          <div style="display: flex; flex-direction: row;">
+            <div class="dot" style="margin-right: -4px;"></div>
+            <div class="dot" style="margin-right: -4px;"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+
+        <div v-if="(previewImage || fileName) && (!isLoading || loaderType === 'modal')" class="box-upload-multiple-image__preview" style="width: 100%; height: 100%;">
+            <div class="drop-zoon" style="position: relative; width: 100%; height: 100%;">
+                <img v-if="previewImage" :src="previewImage" class="drop-zoon__image" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; cursor: pointer;" @click="isPreviewOpen = true" />
+                <div v-else-if="fileName" class="d-flex align-items-center justify-content-center flex-column" style="width: 100%; height: 100%; background-color: #f1f1f1; border-radius: 8px; text-align: center; cursor: pointer;" :title="fileName" @click="handleFileData">
+                    <img src="../../assets/icon/icon-system/icon-document-default.svg" alt="Document" style="width: 28px; height: 28px;" />
+                    <span style="font-size: 9px; line-height: 1.2; width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; color: #555;">{{ fileName }}</span>
+                </div>
+                <img src="../../assets/icon/cross.svg" alt="X" class="drop-zoon__icon" @click="removePreview" style="position: absolute; top: -8px; right: -8px; cursor: pointer; width: 24px; height: 24px; z-index: 10; background: white; border-radius: 50%;" />
+            </div>
+        </div>
+        <div v-if="fileError" class="text-danger mt-1" style="font-size: 0.8em; position: absolute; width: max-content; max-width: 200px;">
+            {{ fileError }}
+        </div>
     </div>
+    
     <section class="section-overlay-modal-pds">
-        <div class="modal fade" id="modal-upload-profile" data-bs-backdrop="static" data-bs-keyboard="false"
+        <div class="modal fade" :id="'modal-upload-profile-' + uniqueKey" data-bs-backdrop="static" data-bs-keyboard="false"
             tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-layout-pds modal-upload-profile">
                 <div class="modal-content">
@@ -19,22 +42,22 @@
                         <h5 class="modal-title" id="staticBackdropLabel">
                             Ambil Foto Melalui
                         </h5>
-                        <button type="button" id="closeModal" class="btn-close" data-bs-dismiss="modal"
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
                             aria-label="Close">
                             <img src="../../assets/images/close.svg" alt="" />
                         </button>
                     </div>
                     <div class="modal-body">
-                        <label for="upload-multiple-image" class="modal-upload-profile__item">
+                        <label :for="'upload-multiple-image-' + uniqueKey" class="modal-upload-profile__item">
                             <h6>Galeri</h6>
                             <img src="../../assets/images/image-outline.svg" alt="" />
                         </label>
-                        <label for="upload-multiple-image" class="modal-upload-profile__item desktop-hide-flex">
+                        <label :for="'upload-multiple-image-' + uniqueKey" class="modal-upload-profile__item desktop-hide-flex">
                             <h6>Kamera</h6>
                             <img src="../../assets/images/camera-outline.svg" alt="" />
                         </label>
                         <label for="" class="modal-upload-profile__item mobile-hide" data-bs-dismiss="modal"
-                            data-bs-toggle="modal" data-bs-target="#modal-webcam" onclick="startWebcam()">
+                            data-bs-toggle="modal" :data-bs-target="'#modal-webcam-' + uniqueKey">
                             <h6>Kamera</h6>
                             <img src="../../assets/images/camera-outline.svg" alt="" />
                         </label>
@@ -42,7 +65,7 @@
                 </div>
             </div>
         </div>
-        <div class="modal fade" id="modal-webcam" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        <div class="modal fade" :id="'modal-webcam-' + uniqueKey" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
             aria-labelledby="staticBackdropLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-md">
                 <div class="modal-content">
@@ -53,11 +76,11 @@
                         </button>
                     </div>
                     <div class="modal-body">
-                        <video autoplay="true" id="video-webcam" width="100%">
+                        <video autoplay="true" :id="'video-webcam-' + uniqueKey" width="100%">
                             Browser anda tidak mendukung
                         </video>
 
-                        <button class="btn btn-primary" onclick="takeSnapshot('jaminan')" data-bs-dismiss="modal">
+                        <button class="btn btn-primary" @click="takeSnapshot" data-bs-dismiss="modal">
                             Ambil Foto
                         </button>
                     </div>
@@ -65,41 +88,218 @@
             </div>
         </div>
     </section>
+    <ModalSlider v-model="isPreviewOpen" :images="[previewImage]" title="Preview Gambar" />
+    <LoadAnimate v-model="isLoading" v-if="loaderType === 'modal'" />
 </template>
 <script>
-    export default {
-        name: "FilePickerSM",
-        props: {
-            props: {
-                file: {
-                    type: [File, Object],
-                },
-            },
-            watch: {
-                value(value) {
-                    if (!value) {
-                        this.$refs.file.value = "";
-                    }
-                },
-            },
-            methods: {
-                filesize(size) {
-                    var i = Math.floor(Math.log(size) / Math.log(1024));
-                    return (
-                        (size / Math.pow(1024, i)).toFixed(2) * 1 +
-                        " " + ["B", "kB", "MB", "GB", "TB"][i]
-                    );
-                },
-                browse() {
-                    this.$refs.file.click();
-                },
-                change(e) {
-                    this.$emit("input", e.target.files[0]);
-                },
-                remove() {
-                    this.$emit("input", null);
-                },
-            },
+import LoadAnimate from "../Modal/Load.vue";
+import ModalSlider from "../Modal/ModalSlider.vue";
+
+export default {
+    name: "FilePickerSM",
+    components: {
+        LoadAnimate,
+        ModalSlider,
+    },
+    props: {
+        uniqueKey: {
+            type: String,
+            default: () => Math.random().toString(36).substring(2, 9),
         },
-    };
+        file: {
+            type: [File, Object, Array],
+        },
+        maxSize: {
+            type: Number,
+            default: 1024 * 1024,
+        },
+        errorText: {
+            type: String,
+            default: "File terlalu besar, maksimal 1 MB.",
+        },
+        imageOnly: {
+            type: Boolean,
+            default: true,
+        },
+        csvOnly: {
+            type: Boolean,
+            default: false,
+        },
+        loaderType: {
+            type: String,
+            default: "inline", // "inline" or "modal"
+        },
+    },
+    data() {
+        return {
+            isLoading: false,
+            fileError: null,
+            previewImage: null,
+            fileName: null,
+            isPreviewOpen: false,
+            currentFileObj: null,
+        };
+    },
+    watch: {
+        file: {
+            async handler(newFile) {
+                if (!newFile) {
+                    if (this.$refs.file) this.$refs.file.value = "";
+                    this.previewImage = null;
+                    this.fileName = null;
+                } else if (newFile instanceof File || newFile instanceof Blob) {
+                    this.fileError = null;
+                    this.setFilePreview(newFile);
+                } else if (typeof newFile === "string") {
+                    this.fileError = null;
+                    await this.setUrlPreview(newFile);
+                }
+            },
+            immediate: true,
+        },
+    },
+    methods: {
+        setFilePreview(file) {
+            this.previewImage = file.type?.startsWith("image/")
+                ? URL.createObjectURL(file)
+                : null;
+            this.fileName = `${file.name} - ${this.formatFileSize(file.size)}`;
+        },
+        async setUrlPreview(fileUrl) {
+            try {
+                this.isLoading = true;
+                const response = await fetch(fileUrl);
+                if (!response.ok) throw new Error("Failed to load file");
+
+                const urlParts = fileUrl.split("/");
+                const filename = urlParts[urlParts.length - 1].split("?")[0];
+                const blob = await response.blob();
+
+                this.previewImage = blob.type?.startsWith("image/")
+                    ? URL.createObjectURL(blob)
+                    : null;
+                this.fileName = `${filename} - ${this.formatFileSize(blob.size)}`;
+                this.isLoading = false;
+            } catch (error) {
+                console.error("Failed to fetch file:", error);
+                this.previewImage = null;
+                this.fileName = null;
+                this.fileError = "Failed to load file.";
+                this.isLoading = false;
+            }
+        },
+        formatFileSize(sizeInBytes) {
+            if (sizeInBytes < 1024) return `${sizeInBytes} Bytes`;
+            if (sizeInBytes < 1024 * 1024) return `${(sizeInBytes / 1024).toFixed(2)} KB`;
+            return `${(sizeInBytes / (1024 * 1024)).toFixed(2)} MB`;
+        },
+        removePreview() {
+            this.previewImage = null;
+            this.fileName = null;
+            this.$emit("input", null);
+            this.$refs.file.value = ""; // reset file input
+        },
+        takeSnapshot() {
+            alert("Fitur kamera belum tersedia di Vue.");
+        },
+        handleFileData() {
+            const fileRef = this.currentFileObj || this.file;
+            if (typeof fileRef === "string") {
+                window.open(fileRef, "_blank");
+            } else if (fileRef instanceof File || fileRef instanceof Blob) {
+                const fileURL = URL.createObjectURL(fileRef);
+                window.open(fileURL, "_blank");
+            }
+        },
+        formatFileSizeOld(size) {
+            var i = Math.floor(Math.log(size) / Math.log(1024));
+            return (
+                (size / Math.pow(1024, i)).toFixed(2) * 1 +
+                " " + ["B", "kB", "MB", "GB", "TB"][i]
+            );
+        },
+        browse() {
+            if (this.$refs.file) {
+                this.$refs.file.click();
+            }
+        },
+        closeModal() {
+            const modalId = `modal-upload-profile-${this.uniqueKey}`;
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                const closeBtn = modal.querySelector(".btn-close");
+                if (closeBtn) closeBtn.click();
+            }
+        },
+        handleFileChange(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            this.fileError = null;
+            if (file.size > this.maxSize) {
+                this.fileError = this.errorText;
+                this.$refs.file.value = "";
+                return;
+            }
+
+            this.isLoading = true;
+            const fileType = file.type;
+
+            if (fileType.startsWith("image/")) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    setTimeout(() => {
+                        this.previewImage = e.target.result;
+                        this.fileName = null;
+                        this.isLoading = false;
+                        this.$emit("input", file);
+                        this.closeModal();
+                    }, 1000);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                setTimeout(() => {
+                    this.previewImage = null;
+                    this.fileName = file.name;
+                    this.currentFileObj = file;
+                    this.isLoading = false;
+                    this.$emit("input", file);
+                    this.closeModal();
+                }, 1000);
+            }
+        }
+    },
+};
 </script>
+
+<style scoped>
+.loader-dots .dot {
+  height: 1rem;
+  width: 1rem;
+  border-radius: 1rem;
+  margin-right: 4px;
+  animation-name: bounce;
+  animation-duration: 2.1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.loader-dots .dot:nth-child(1) {
+  background-color: var(--g-kit-kiwi-50);
+  animation-delay: 0.3s;
+}
+.loader-dots .dot:nth-child(2) {
+  background-color: var(--g-kit-lime-50);
+  animation-delay: 0.6s;
+}
+.loader-dots .dot:nth-child(3) {
+  background-color: var(--g-kit-broccoli-50);
+  animation-delay: 0.9s;
+}
+@keyframes bounce {
+  20% { transform: translateY(-0.6em); }
+  40% { transform: translateY(0.4em); opacity: 0.7; }
+  60% { transform: translateY(-0.2em); }
+  80% { transform: translateY(-0.1em); }
+  100% { transform: translateY(0em); }
+}
+</style>
