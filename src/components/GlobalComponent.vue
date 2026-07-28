@@ -2844,9 +2844,11 @@ export default {
               <p class="mb-0">
                 <code>Contoh penggunaan komponen FilePickerLG dan FilePickerSM</code>
               </p>
+              <div class="alert alert-info mt-2 px-3 py-2">
+                <small><strong>Note:</strong> Untuk mengecek secara visual loadernya, silakan pilih/upload file apa saja. Loader akan muncul simulasi selama 1 detik. Bisa berupa titik-titik (<code>inline</code>) atau overlay layar (<code>modal</code>), tergantung pada props <code>loaderType</code>.</small>
+              </div>
             </div>
             <div class="card-body">
-              <label class="font-weight-bold mb-2">1. FilePickerLG (Hanya Gambar - Default)</label>
               <FilePickerLG
                 v-model="selectedFile"
                 :image-only="true"
@@ -2855,7 +2857,6 @@ export default {
                 @fileRemoved="handleFileRemoved"
               />
               
-              <label class="font-weight-bold mt-4 mb-2">2. FilePickerLG (Hanya CSV)</label>
               <FilePickerLG
                 v-model="selectedFile"
                 :image-only="false"
@@ -2865,7 +2866,6 @@ export default {
                 @fileRemoved="handleFileRemoved"
               />
 
-              <label class="font-weight-bold mt-4 mb-2">3. FilePickerLG (Semua File: Gambar, PDF, Doc, CSV)</label>
               <FilePickerLG
                 v-model="selectedFile"
                 :image-only="false"
@@ -2875,11 +2875,22 @@ export default {
                 @fileRemoved="handleFileRemoved"
               />
 
-              <label class="font-weight-bold mt-4 mb-2">4. FilePickerLG (Dengan Pre-filled / Default Value via prop 'file')</label>
               <FilePickerLG
                 v-model="selectedFile"
                 :image-only="true"
                 file="https://raw.githubusercontent.com/vuejs/art/master/logo.png"
+                @fileDropped="handleFileDropped"
+                @fileRemoved="handleFileRemoved"
+              />
+
+              <br/>
+              <label class="font-weight-bold mb-2">FilePickerLG (Hanya PDF, Max 2MB, Loader Modal)</label>
+              <FilePickerLG
+                v-model="selectedFile"
+                :pdf-only="true"
+                :max-size="2 * 1024 * 1024"
+                loaderType="modal"
+                errorText="File harus PDF dan maksimal 2 MB."
                 @fileDropped="handleFileDropped"
                 @fileRemoved="handleFileRemoved"
               />
@@ -2910,6 +2921,17 @@ export default {
                 <FilePickerSM
                   :image-only="true"
                   file="https://raw.githubusercontent.com/vuejs/art/master/logo.png"
+                  @input="handleFileDroppedGeneral"
+                />
+              </div>
+
+              <label class="font-weight-bold mt-4 mb-2">8. FilePickerSM (Hanya PDF, Max 2MB)</label>
+              <div style="width: 80px; height: 80px;">
+                <FilePickerSM
+                  :image-only="false"
+                  :pdf-only="true"
+                  :max-size="2 * 1024 * 1024"
+                  errorText="File harus PDF dan maksimal 2 MB."
                   @input="handleFileDroppedGeneral"
                 />
               </div>

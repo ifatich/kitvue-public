@@ -14,15 +14,19 @@ export default {
     }),
   ],
   argTypes: {
-    errorText: {contorl: "text"},
+    errorText: {control: "text"},
     file: {control: "object"},
     imageOnly : {control: "boolean"},
-    uniqueKey : {control: "text" , require: true}
+    uniqueKey : {control: "text" , require: true},
+    maxSize: {control: "number", description: "Ukuran maksimal file (bytes)"},
+    pdfOnly: {control: "boolean", description: "Hanya terima file PDF"}
   },
   args: {
     errorText: "File terlalu besar, maksimal 1 MB.",
     uniqueKey: "fileInput",
     imageOnly : false,
+    maxSize: 1048576,
+    pdfOnly: false
   },
 };
 
