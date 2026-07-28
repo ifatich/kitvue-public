@@ -1,16 +1,16 @@
 <template>
   <div
     class="custom-file-upload"
-    :class="{ fileName: fileName && !imageOnly, hns: !imageOnly }"
+    :class="{ fileName: fileName && !isImageMode, hns: !isImageMode }"
     @dragover.prevent="onDragOver"
     @dragleave="onDragLeave"
     @drop.prevent="onFileDrop"
   >
     <div
       class="custom-file-upload__box-input"
-      :class="{ 'd-none': previewImage || (isLoading && loaderType === 'inline') }"
+      :class="{ 'd-none': previewImage || (activeLoading && loaderType === 'inline') }"
     >
-      <span v-if="imageOnly" class="custom-file-upload__box-input-icon">
+      <span v-if="isImageMode" class="custom-file-upload__box-input-icon">
         <img src="../../assets/images/image-upload.svg" alt="" style="width: 80px; height: 80px;" />
       </span>
       <span v-else class="custom-file-upload__box-input-icon">
@@ -27,7 +27,9 @@
         @change="handleFileChange"
         ref="file"
         :accept="
-          csvOnly
+          pdfOnly
+            ? '.pdf'
+            : csvOnly
             ? '.csv'
             : imageOnly
               ? 'image/*'
@@ -38,14 +40,14 @@
       />
     </div>
 
-    <div v-if="isLoading && loaderType === 'inline'" class="loader-dots custom-file-upload__loading py-4" style="min-height: 120px;">
+    <div v-if="activeLoading && loaderType === 'inline'" class="loader-dots custom-file-upload__loading py-4" style="min-height: 120px;">
       <div class="dot"></div>
       <div class="dot"></div>
       <div class="dot"></div>
     </div>
 
     <div
-      v-if="imageOnly && previewImage && !isLoading"
+      v-if="isImageMode && previewImage && !activeLoading"
       class="custom-file-upload__box-preview"
       id="box-preview-image"
       :class="{ 'd-block': previewImage }"
@@ -60,7 +62,7 @@
       <img class="drop-zoon__image" :src="previewImage" alt="Preview" style="cursor: pointer;" @click="isPreviewOpen = true" />
     </div>
     <div
-      v-else-if="fileName && !imageOnly"
+      v-else-if="fileName && !isImageMode && !activeLoading"
       class="custom-file-upload__file-name"
     >
       <div v-if="!showFileURL">
@@ -86,7 +88,7 @@
   <div v-if="fileError" class="error-text">
     {{ fileError }}
   </div>
-  <LoadAnimate v-model="isLoading" v-if="loaderType === 'modal'" />
+  <LoadAnimate v-model="activeLoading" v-if="loaderType === 'modal'" />
 
   <ModalSlider v-model="isPreviewOpen" :images="[previewImage]" title="Preview Gambar" />
 </template>
@@ -109,13 +111,17 @@ export default {
       type: Boolean,
       default: true,
     },
+    pdfOnly: {
+      type: Boolean,
+      default: false,
+    },
     csvOnly: {
       type: Boolean,
       default: false,
     },
     errorText: {
       type: String,
-      default: "File terlalu besar, maksimal 1 MB.",
+      default: "",
     },
     uniqueKey: {
       type: String,
@@ -129,6 +135,28 @@ export default {
       type: String,
       default: "inline", // "inline" or "modal"
     },
+    isLoading: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  computed: {
+    isImageMode() {
+      return this.imageOnly && !this.pdfOnly && !this.csvOnly;
+    },
+    activeLoading: {
+      get() {
+        return this.isLoading || this.internalLoading;
+      },
+      set(val) {
+        this.internalLoading = val;
+      }
+    },
+    computedErrorText() {
+      if (this.errorText) return this.errorText;
+      const formattedSize = this.formatFileSize ? this.formatFileSize(this.maxSize) : `${this.maxSize / (1024 * 1024)} MB`;
+      return `File terlalu besar, maksimal ${formattedSize}.`;
+    }
   },
   data() {
     return {
@@ -137,7 +165,7 @@ export default {
       fileError: null,
       showFileURL: false,
       urlFile: null,
-      isLoading: false,
+      internalLoading: false,
       isPreviewOpen: false,
     };
   },
@@ -149,28 +177,25 @@ export default {
         const selectedFile = files[0];
 
         if (selectedFile.size > this.maxSize) {
-          this.fileError = this.errorText;
+          this.fileError = this.computedErrorText;
           this.previewImage = null;
           this.fileName = null;
           return;
         }
 
-        this.fileName = selectedFile.name;
         const fileType = selectedFile.type;
 
-        if (this.imageOnly && fileType.startsWith("image/")) {
-          this.isLoading = true;
+        if (this.isImageMode && fileType.startsWith("image/")) {
           const reader = new FileReader();
           reader.onload = (e) => {
-            setTimeout(() => {
-              this.previewImage = e.target.result;
-              this.isLoading = false;
-              this.$emit("fileDropped", selectedFile, this.uniqueKey);
-            }, 1000);
+            this.previewImage = e.target.result;
+            this.fileName = selectedFile.name;
+            this.$emit("fileDropped", selectedFile, this.uniqueKey);
           };
           reader.readAsDataURL(selectedFile);
         } else {
           this.previewImage = null;
+          this.fileName = selectedFile.name;
           this.$emit("fileDropped", selectedFile, this.uniqueKey);
         }
       }
@@ -214,7 +239,7 @@ export default {
       this.fileError = null;
       this.showFileURL = false;
       this.urlFile = null;
-      this.isLoading = false;
+      this.internalLoading = false;
     },
     setFilePreview(file) {
       this.urlFile = file;
@@ -226,7 +251,7 @@ export default {
     },
     async setUrlPreview(fileUrl) {
       try {
-        this.isLoading = true;
+        this.internalLoading = true;
         const response = await fetch(fileUrl);
 
         if (!response.ok) {
@@ -243,12 +268,12 @@ export default {
           : null;
         this.fileName = `${filename} - ${this.formatFileSize(blob.size)}`;
         this.showFileURL = true;
-        this.isLoading = false;
+        this.internalLoading = false;
       } catch (error) {
         console.error("Failed to fetch file:", error);
         this.resetFileState();
         this.fileError = "Failed to load file.";
-        this.isLoading = false;
+        this.internalLoading = false;
       }
     },
   },

@@ -1,16 +1,16 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
     <div class="box-upload-multiple-image" style="width: 80px; height: 80px; position: relative; margin-bottom: 24px;">
-        <input type="file" :accept="csvOnly ? '.csv' : (imageOnly ? 'image/*' : '.pdf,.doc,.docx,.xlsx,.csv,image/*')" :id="'upload-multiple-image-' + uniqueKey" capture="camera" hidden required
+        <input type="file" :accept="pdfOnly ? '.pdf' : (csvOnly ? '.csv' : (imageOnly ? 'image/*' : '.pdf,.doc,.docx,.xlsx,.csv,image/*'))" :id="'upload-multiple-image-' + uniqueKey" capture="camera" hidden required
             @change="handleFileChange" ref="file" />
             
         <label v-if="!previewImage && !fileName" :for="'upload-multiple-image-' + uniqueKey" class="box-upload-multiple-image__input" data-bs-toggle="modal"
-            :data-bs-target="'#modal-upload-profile-' + uniqueKey" :class="{ 'd-none': isLoading && loaderType === 'inline' }" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; cursor: pointer; margin: 0;">
-            <img v-if="imageOnly" src="../../assets/images/image-upload.svg" alt="" style="width: 100%; height: 100%;" />
+            :data-bs-target="'#modal-upload-profile-' + uniqueKey" :class="{ 'd-none': activeLoading && loaderType === 'inline' }" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; cursor: pointer; margin: 0;">
+            <img v-if="isImageMode" src="../../assets/images/image-upload.svg" alt="" style="width: 100%; height: 100%;" />
             <img v-else src="../../assets/images/file-upload.svg" alt="" style="width: 100%; height: 100%;" />
         </label>
 
-        <div v-if="isLoading && loaderType === 'inline'" class="loader-dots d-flex align-items-center justify-content-center flex-column" style="width: 100%; height: 100%; background-color: var(--g-kit-lime-10); border: 1px dashed var(--g-kit-lime-50); border-radius: 8px;">
+        <div v-if="activeLoading && loaderType === 'inline'" class="loader-dots d-flex align-items-center justify-content-center flex-column" style="width: 100%; height: 100%; background-color: var(--g-kit-lime-10); border: 1px dashed var(--g-kit-lime-50); border-radius: 8px;">
           <div style="display: flex; flex-direction: row;">
             <div class="dot" style="margin-right: -4px;"></div>
             <div class="dot" style="margin-right: -4px;"></div>
@@ -18,7 +18,7 @@
           </div>
         </div>
 
-        <div v-if="(previewImage || fileName) && (!isLoading || loaderType === 'modal')" class="box-upload-multiple-image__preview" style="width: 100%; height: 100%;">
+        <div v-if="(previewImage || fileName) && (!activeLoading || loaderType === 'modal')" class="box-upload-multiple-image__preview" style="width: 100%; height: 100%;">
             <div class="drop-zoon" style="position: relative; width: 100%; height: 100%;">
                 <img v-if="previewImage" :src="previewImage" class="drop-zoon__image" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; cursor: pointer;" @click="isPreviewOpen = true" />
                 <div v-else-if="fileName" class="d-flex align-items-center justify-content-center flex-column" style="width: 100%; height: 100%; background-color: #f1f1f1; border-radius: 8px; text-align: center; cursor: pointer;" :title="fileName" @click="handleFileData">
@@ -89,7 +89,7 @@
         </div>
     </section>
     <ModalSlider v-model="isPreviewOpen" :images="[previewImage]" title="Preview Gambar" />
-    <LoadAnimate v-model="isLoading" v-if="loaderType === 'modal'" />
+    <LoadAnimate v-model="activeLoading" v-if="loaderType === 'modal'" />
 </template>
 <script>
 import LoadAnimate from "../Modal/Load.vue";
@@ -115,11 +115,15 @@ export default {
         },
         errorText: {
             type: String,
-            default: "File terlalu besar, maksimal 1 MB.",
+            default: "",
         },
         imageOnly: {
             type: Boolean,
             default: true,
+        },
+        pdfOnly: {
+            type: Boolean,
+            default: false,
         },
         csvOnly: {
             type: Boolean,
@@ -129,10 +133,32 @@ export default {
             type: String,
             default: "inline", // "inline" or "modal"
         },
+        isLoading: {
+            type: Boolean,
+            default: false,
+        },
+    },
+    computed: {
+        isImageMode() {
+            return this.imageOnly && !this.pdfOnly && !this.csvOnly;
+        },
+        activeLoading: {
+            get() {
+                return this.isLoading || this.internalLoading;
+            },
+            set(val) {
+                this.internalLoading = val;
+            }
+        },
+        computedErrorText() {
+            if (this.errorText) return this.errorText;
+            const formattedSize = this.formatFileSize ? this.formatFileSize(this.maxSize) : `${this.maxSize / (1024 * 1024)} MB`;
+            return `File terlalu besar, maksimal ${formattedSize}.`;
+        }
     },
     data() {
         return {
-            isLoading: false,
+            internalLoading: false,
             fileError: null,
             previewImage: null,
             fileName: null,
@@ -167,7 +193,7 @@ export default {
         },
         async setUrlPreview(fileUrl) {
             try {
-                this.isLoading = true;
+                this.internalLoading = true;
                 const response = await fetch(fileUrl);
                 if (!response.ok) throw new Error("Failed to load file");
 
@@ -179,13 +205,13 @@ export default {
                     ? URL.createObjectURL(blob)
                     : null;
                 this.fileName = `${filename} - ${this.formatFileSize(blob.size)}`;
-                this.isLoading = false;
+                this.internalLoading = false;
             } catch (error) {
                 console.error("Failed to fetch file:", error);
                 this.previewImage = null;
                 this.fileName = null;
                 this.fileError = "Failed to load file.";
-                this.isLoading = false;
+                this.internalLoading = false;
             }
         },
         formatFileSize(sizeInBytes) {
@@ -237,35 +263,28 @@ export default {
 
             this.fileError = null;
             if (file.size > this.maxSize) {
-                this.fileError = this.errorText;
+                this.fileError = this.computedErrorText;
                 this.$refs.file.value = "";
                 return;
             }
 
-            this.isLoading = true;
             const fileType = file.type;
 
             if (fileType.startsWith("image/")) {
                 const reader = new FileReader();
                 reader.onload = (e) => {
-                    setTimeout(() => {
-                        this.previewImage = e.target.result;
-                        this.fileName = null;
-                        this.isLoading = false;
-                        this.$emit("input", file);
-                        this.closeModal();
-                    }, 1000);
+                    this.previewImage = e.target.result;
+                    this.fileName = null;
+                    this.$emit("input", file);
+                    this.closeModal();
                 };
                 reader.readAsDataURL(file);
             } else {
-                setTimeout(() => {
-                    this.previewImage = null;
-                    this.fileName = file.name;
-                    this.currentFileObj = file;
-                    this.isLoading = false;
-                    this.$emit("input", file);
-                    this.closeModal();
-                }, 1000);
+                this.previewImage = null;
+                this.fileName = file.name;
+                this.currentFileObj = file;
+                this.$emit("input", file);
+                this.closeModal();
             }
         }
     },
