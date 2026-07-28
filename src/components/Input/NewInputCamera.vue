@@ -25,6 +25,7 @@ const previewDialog = ref(false)
 const isDragging = ref(false)
 const dropZone = ref(null)
 const capturedAt = ref('')
+const previousFileSrc = ref('')
 
 const props = defineProps({
     compressionMaxKb: {
@@ -168,6 +169,8 @@ const handleSourceCameraClick = () => {
         emit('errorPermission', 'No device ready for take image')
         return
     }
+    previousFileSrc.value = fileSrc.value
+    fileSrc.value = ''
     cameraDialog.value = true
     fileSourceChooserDialog.value = false
     startCamera()
@@ -311,6 +314,7 @@ const blobToDataUrl = (blob) =>
 
 const handleCameraChosen = async () => {
     fileSrc.value = snappedCameraPict.value
+    previousFileSrc.value = ''
     internalError.value = null
     isFromCamera.value = true
     const compressedImg = await compressImg(props.compressionMaxKb, snappedCameraPict.value)
@@ -350,10 +354,15 @@ const handleCameraDialogValueChange = (isShowing) => {
         stopCamera()
         facingMode.value = 'environment'
         snappedCameraPict.value = ''
+        if (!fileSrc.value && previousFileSrc.value) {
+            fileSrc.value = previousFileSrc.value
+            previousFileSrc.value = ''
+        }
     }
 }
 
 const handleRetakePhotoClick = async () => {
+    previousFileSrc.value = fileSrc.value
     snappedCameraPict.value = ''
     await nextTick()
     await startCamera()
