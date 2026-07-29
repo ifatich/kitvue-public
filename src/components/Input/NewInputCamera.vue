@@ -539,6 +539,7 @@ const openFile = () => {
             @dragleave.prevent="handleDragLeave"
             @dragover.prevent="handleDrag"
             @drop.prevent="handleDrop"
+            @dragstart.prevent
             @click="fileSourceChooserDialogClick"
             :class="{ 'dragging-over': isDragging, 'cursor-pointer': !fileSrc }"
             class="custom-file-upload mt-0"
@@ -570,9 +571,10 @@ const openFile = () => {
                             v-else-if="props.fileType === 'image/*'"
                             src="../../assets/images/image-add.svg"
                             alt="Upload Icon"
+                            draggable="false"
                         />
                         <div v-else class="d-flex gap-2">
-                            <img src="../../assets/icon/upload.svg" alt="" />
+                            <img src="../../assets/icon/upload.svg" alt="" draggable="false" />
                             <p class="mb-0 text-black mw-1">
                                 Tarik file ke sini, <b class="text-green">ambil foto</b> atau
                                 <b class="text-green">pilih dari perangkat</b>
