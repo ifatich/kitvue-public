@@ -2066,7 +2066,7 @@ export default {
                 icon
               >
                 <template #icon>
-                  <img src="path/to/icon.svg" />
+                  <img src="../assets/icon/upload.svg" />
                 </template>
               </Button>
               <Button
@@ -2887,7 +2887,7 @@ export default {
               <label class="font-weight-bold mb-2">FilePickerLG (Hanya PDF, Max 2MB, Loader Modal)</label>
               <FilePickerLG
                 v-model="selectedFile"
-                :pdf-only="true"
+                pdf-only
                 :max-size="2 * 1024 * 1024"
                 loaderType="modal"
                 errorText="File harus PDF dan maksimal 2 MB."
@@ -2897,7 +2897,7 @@ export default {
 
               <hr class="my-4" />
 
-              <label class="font-weight-bold mb-2">5. FilePickerSM (Hanya Gambar)</label>
+              <p class="font-weight-bold mb-2">5. FilePickerSM (Hanya Gambar)</p>
               <div style="width: 80px; height: 80px;">
                 <FilePickerSM
                   :image-only="true"
@@ -2906,7 +2906,7 @@ export default {
                 />
               </div>
 
-              <label class="font-weight-bold mt-4 mb-2">6. FilePickerSM (Semua File)</label>
+              <p class="font-weight-bold mt-4 mb-2">6. FilePickerSM (Semua File)</p>
               <div style="width: 80px; height: 80px;">
                 <FilePickerSM
                   :image-only="false"
@@ -2916,7 +2916,7 @@ export default {
                 />
               </div>
 
-              <label class="font-weight-bold mt-4 mb-2">7. FilePickerSM (Pre-filled Data)</label>
+              <p class="font-weight-bold mt-4 mb-2">7. FilePickerSM (Pre-filled Data)</p>
               <div style="width: 80px; height: 80px;">
                 <FilePickerSM
                   :image-only="true"
@@ -2925,16 +2925,14 @@ export default {
                 />
               </div>
 
-              <label class="font-weight-bold mt-4 mb-2">8. FilePickerSM (Hanya PDF, Max 2MB)</label>
-              <div style="width: 80px; height: 80px;">
-                <FilePickerSM
-                  :image-only="false"
-                  :pdf-only="true"
-                  :max-size="2 * 1024 * 1024"
-                  errorText="File harus PDF dan maksimal 2 MB."
-                  @input="handleFileDroppedGeneral"
-                />
-              </div>
+              <p class="font-weight-bold mt-4 mb-2">8. FilePickerSM (Hanya PDF, Max 2MB)</p>
+              <FilePickerSM
+                :image-only="false"
+                :pdf-only="true"
+                :max-size="2 * 1024 * 1024"
+                errorText="File harus PDF dan maksimal 2 MB."
+                @input="handleFileDroppedGeneral"
+              />
 
             </div>
           </div>

@@ -171,21 +171,89 @@ export default {
   },
   emits: ["fileDropped", "fileRemoved", "errorPermission", "showUrlData"],
   methods: {
+    isValidFileType(file) {
+      if (!file) return false;
+      const fileName = (file.name || "").toLowerCase();
+      const fileType = (file.type || "").toLowerCase();
+
+      if (this.pdfOnly) {
+        return fileName.endsWith(".pdf") || fileType === "application/pdf";
+      }
+
+      if (this.csvOnly) {
+        return (
+          fileName.endsWith(".csv") ||
+          fileType === "text/csv" ||
+          fileType === "application/vnd.ms-excel"
+        );
+      }
+
+      if (this.isImageMode) {
+        const validImageExts = [".jpg", ".jpeg", ".png", ".gif", ".svg", ".webp", ".bmp", ".ico"];
+        return (
+          fileType.startsWith("image/") ||
+          validImageExts.some((ext) => fileName.endsWith(ext))
+        );
+      }
+
+      const allowedExts = [
+        ".pdf",
+        ".doc",
+        ".docx",
+        ".xlsx",
+        ".csv",
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".svg",
+        ".webp",
+        ".bmp",
+        ".ico",
+      ];
+      return (
+        fileType.startsWith("image/") ||
+        fileType === "application/pdf" ||
+        fileType === "text/csv" ||
+        fileType === "application/vnd.ms-excel" ||
+        allowedExts.some((ext) => fileName.endsWith(ext))
+      );
+    },
+    getFormatErrorText() {
+      if (this.pdfOnly) return "Format file harus berupa PDF (.pdf).";
+      if (this.csvOnly) return "Format file harus berupa CSV (.csv).";
+      if (this.isImageMode) return "Format file harus berupa gambar.";
+      return "Format file tidak didukung.";
+    },
     imagesPreview1(files) {
       if (files && files[0]) {
         this.fileError = null;
         const selectedFile = files[0];
 
+        if (!this.isValidFileType(selectedFile)) {
+          this.fileError = this.getFormatErrorText();
+          this.previewImage = null;
+          this.fileName = null;
+          if (this.$refs.file) this.$refs.file.value = "";
+          return;
+        }
+
         if (selectedFile.size > this.maxSize) {
           this.fileError = this.computedErrorText;
           this.previewImage = null;
           this.fileName = null;
+          if (this.$refs.file) this.$refs.file.value = "";
           return;
         }
 
-        const fileType = selectedFile.type;
+        const fileType = selectedFile.type || "";
+        const fileName = selectedFile.name || "";
 
-        if (this.isImageMode && fileType.startsWith("image/")) {
+        if (
+          this.isImageMode &&
+          (fileType.startsWith("image/") ||
+            /\.(jpg|jpeg|png|gif|svg|webp|bmp|ico)$/i.test(fileName))
+        ) {
           const reader = new FileReader();
           reader.onload = (e) => {
             this.previewImage = e.target.result;
