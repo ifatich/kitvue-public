@@ -28,12 +28,12 @@
         ref="file"
         :accept="
           pdfOnly
-            ? '.pdf'
+            ? 'application/pdf,.pdf'
             : csvOnly
-            ? '.csv'
+            ? 'text/csv,.csv,application/vnd.ms-excel'
             : imageOnly
               ? 'image/*'
-              : '.pdf,.doc,.docx,.xlsx,.csv,image/*'
+              : 'application/pdf,.pdf,.doc,.docx,.xlsx,text/csv,.csv,image/*'
         "
         multiple
         required

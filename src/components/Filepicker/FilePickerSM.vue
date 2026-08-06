@@ -1,7 +1,7 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
     <div class="box-upload-multiple-image" style="width: 80px; height: 80px; position: relative;">
-        <input type="file" :accept="pdfOnly ? '.pdf' : (csvOnly ? '.csv' : (imageOnly ? 'image/*' : '.pdf,.doc,.docx,.xlsx,.csv,image/*'))" :id="'upload-multiple-image-' + uniqueKey" capture="camera" hidden required
+        <input type="file" :accept="pdfOnly ? 'application/pdf,.pdf' : (csvOnly ? 'text/csv,.csv,application/vnd.ms-excel' : (imageOnly ? 'image/*' : 'application/pdf,.pdf,.doc,.docx,.xlsx,text/csv,.csv,image/*'))" :id="'upload-multiple-image-' + uniqueKey" capture="camera" hidden required
             @change="handleFileChange" ref="file" />
             
         <label v-if="!previewImage && !fileName" :for="'upload-multiple-image-' + uniqueKey" class="box-upload-multiple-image__input" data-bs-toggle="modal"
