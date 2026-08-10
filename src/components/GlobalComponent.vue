@@ -4127,9 +4127,24 @@ export default {
                 v-model="ktpPhoto"
                 userName="Ahmad Wijaya"
                 :compressionMaxKb="512"
+                :timestamp="true"
                 @fileDropped="handleKtpCapture"
                 @errorPermission="handleError"
               />
+
+              <!-- InputKTP dengan takenPrefix -->
+              <div style="margin-top: 32px; border-top: 2px solid #eee; padding-top: 24px;">
+                <h4 style="margin-bottom: 16px;">InputKTP - Timestamp dengan Prefix "Diambil Oleh: [userName]" (:takenPrefix="true")</h4>
+                <InputKtp
+                  v-model="ktpPhoto"
+                  userName="Ahmad Wijaya"
+                  :timestamp="true"
+                  :takenPrefix="true"
+                  :compressionMaxKb="512"
+                  @fileDropped="handleKtpCapture"
+                  @errorPermission="handleError"
+                />
+              </div>
 
               <!-- InputKTP Mode: KTP (with crop & guidance) -->
               <div style="margin-top: 32px; border-top: 2px solid #eee; padding-top: 24px;">

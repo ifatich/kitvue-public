@@ -46,6 +46,13 @@
             default: false
         },
         /**
+         * Add "Diambil Oleh: " prefix to timestamp overlay userName
+         */
+        takenPrefix: {
+            type: Boolean,
+            default: false
+        },
+        /**
          * Mode component: 'ktp' (normal upload/camera), 'general' (free upload without crop), 'preview' (read-only)
          */
         mode: {
@@ -76,6 +83,15 @@
     const imageSource = ref('camera') // 'camera' or 'gallery'
     const imageState = ref('loaded') // 'loaded' or 'broken'
     const isRealImageLoaded = ref(false)
+
+    // Computed: Display format untuk userName (opsional prefix "Diambil Oleh:")
+    const displayUserName = computed(() => {
+        const name = props.userName || 'unknown'
+        if (props.takenPrefix) {
+            return name.startsWith('Diambil Oleh:') ? name : `Diambil Oleh: ${name}`
+        }
+        return name
+    })
     
     // Computed: Display image source dengan fallback ke placeholder
     const displayImageSrc = computed(() => {
@@ -713,7 +729,7 @@
             <div class="snap-preview-body">
                 <div class="snap-preview-container">
                     <div v-if="props.timestamp" class="timestamp">
-                        <div>{{ props.userName }}</div>
+                        <div>{{ displayUserName }}</div>
                         <div>{{ nowFormatted() }}</div>
                     </div>
                     <img :src="snappedCameraPict" alt="Captured Image" />
@@ -751,7 +767,7 @@
         <div v-else>
             <div class="preview-container" :class="isGeneralMode ? 'general' : 'idcard'">
                 <div v-if="props.timestamp" class="timestamp">
-                    <div>{{ props.userName }}</div>
+                    <div>{{ displayUserName }}</div>
                     <div>{{ nowFormatted() }}</div>
                 </div>
                 <img :src="snappedCameraPict" alt="Captured Image" />
@@ -779,7 +795,7 @@
                     <div class="img-wrapper">
                         <img :src="displayImageSrc" alt="Preview" class="img-preview" :class="{ 'img-contain': imageSource === 'gallery' || isGeneralMode, 'general': isGeneralMode }" />
                         <div v-if="props.timestamp && (props.mode !== 'preview' || fileSrc)" class="timestamp">
-                            <div>{{ props.userName }}</div>
+                            <div>{{ displayUserName }}</div>
                             <div>{{ nowFormatted() }}</div>
                         </div>
                     </div>
@@ -799,7 +815,7 @@
                 <div class="img-wrapper">
                     <img :src="displayImageSrc" alt="Preview" class="img-preview" :class="{ 'img-contain': imageSource === 'gallery' || isGeneralMode, 'general': isGeneralMode }" />
                     <div v-if="props.timestamp && (props.mode !== 'preview' || fileSrc)" class="timestamp">
-                        <div>{{ props.userName }}</div>
+                        <div>{{ displayUserName }}</div>
                         <div>{{ nowFormatted() }}</div>
                     </div>
                 </div>
