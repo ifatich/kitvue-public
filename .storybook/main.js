@@ -3,6 +3,11 @@ const path = require('path');
 
 const config = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  staticDirs: [
+    { from: '../src/assets', to: '/src/assets' },
+    { from: '../src/assets', to: '/assets' },
+    { from: '../src', to: '/src' }
+  ],
   addons: [
     "@storybook/addon-webpack5-compiler-swc",
     "@storybook/addon-onboarding",
