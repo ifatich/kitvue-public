@@ -40,6 +40,10 @@ const props = defineProps({
     items: Array,
     itemValue: String,
     itemText: String,
+    itemDisabled: {
+        type: String,
+        default: 'disabled'
+    },
     modelValue: String,
     placeholder: String,
     class: String,
@@ -111,6 +115,7 @@ const showError = computed(() => {
 })
 
 const handleOptionClick = (option) => {
+    if (option[props.itemDisabled]) return
     selectedValue.value = option[props.itemValue]
     if (props.useBottomSheet) shownOffcanvas.value = false
     if (attrs.onChange && attrs.onInput && attrs.onBlur) {
@@ -223,6 +228,7 @@ const uniqueId = `mask-${Math.random().toString(36).substring(2, 10)}`
                 <BDropdownItem
                     v-for="(option, index) in filteredItems"
                     :key="option[props.itemValue]"
+                    :disabled="!!option[props.itemDisabled]"
                     @click="handleOptionClick(option)"
                     :id="$attrs.id + '_value_' + option[props.itemValue]"
                 >
@@ -265,6 +271,8 @@ const uniqueId = `mask-${Math.random().toString(36).substring(2, 10)}`
                         @click="handleOptionClick(option)"
                         :id="$attrs.id + '_value_' + option[props.itemValue]"
                         class="list-group-item d-flex justify-content-between align-items-center"
+                        :class="{ 'disabled': option[props.itemDisabled] }"
+                        :aria-disabled="option[props.itemDisabled] ? true : null"
                         style="text-wrap: wrap; padding-top: 15px !important; padding-bottom: 15px !important"
                     >
                         {{ option[props.itemText] }}
@@ -313,7 +321,12 @@ const uniqueId = `mask-${Math.random().toString(36).substring(2, 10)}`
                 padding-top: 16px !important;   
             }
         }
-    } 
+    }
+
+    .list-group-item.disabled {
+        color: var(--g-kit-black-40);
+        cursor: not-allowed;
+    }
 }
 
 .btn-group {
@@ -367,6 +380,16 @@ const uniqueId = `mask-${Math.random().toString(36).substring(2, 10)}`
                     }
                     &:focus {
                         background-color: var(--g-kit-black-10);
+                    }
+                    &.disabled {
+                        color: var(--g-kit-black-40) !important;
+                        cursor: not-allowed;
+
+                        &:hover,
+                        &:focus {
+                            color: var(--g-kit-black-40) !important;
+                            background-color: transparent;
+                        }
                     }
                 }
                 &:first-child {
