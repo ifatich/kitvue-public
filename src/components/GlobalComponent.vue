@@ -932,7 +932,7 @@ export default {
 
       nilaiTerpilih: null,
       daftarPilihan: [
-        { id: 1, img: "beli_emas", nama: "Pilihan 1", link: "asa" },
+        { id: 1, img: "beli_emas", nama: "Pilihan 1", link: "asa", disabled: true },
         { id: 2, img: "beli_emas", nama: "Pilihan 2", link: "b.html" },
         { id: 3, img: "beli_emas", nama: "Pilihan 3", link: "c.html" },
         { id: 4, img: "beli_emas", nama: "Pilihan 4", link: "d.html" },
