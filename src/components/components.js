@@ -41,6 +41,7 @@ import DropdownGroupItem from './Dropdown/DropdownGroupItem.vue';
 import DropdownItem from './Dropdown/DropdownItem.vue';
 import DeleteIcon from './Icons/DeleteFill.vue';
 import InputSearch from './Input/InputSearch.vue';
+import ImageView from './Image/ImageView.vue';
 
 export default {
     Accordion,
@@ -85,5 +86,6 @@ export default {
     DataApps,
     Badge,
     DropdownGroupItem,
-    DropdownItem
+    DropdownItem,
+    ImageView
 }

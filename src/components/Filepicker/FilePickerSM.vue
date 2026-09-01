@@ -88,7 +88,11 @@
             </div>
         </div>
     </section>
-    <ModalSlider v-model="isPreviewOpen" :images="[previewImage]" title="Preview Gambar" />
+    <ModalSlider v-model="isPreviewOpen" :images="[previewImage]" title="Preview Gambar">
+        <template v-if="$slots.footer" #footer="footerProps">
+            <slot name="footer" v-bind="footerProps" />
+        </template>
+    </ModalSlider>
     <LoadAnimate v-model="activeLoading" v-if="loaderType === 'modal'" />
 </template>
 <script>

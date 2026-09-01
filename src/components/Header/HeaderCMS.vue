@@ -2,7 +2,7 @@
     <div :class="[`header-cms flex justify-content-end`,props.fixed && `fixed-header` ]">
         <div class="profile-wrapper flex align-items-center" @click="subMenuIsOpen = !subMenuIsOpen">
             <div class="avatar">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Joko_Widodo_2019_official_portrait.jpg/250px-Joko_Widodo_2019_official_portrait.jpg" alt="Joko Widodo">
+                <img :src="props.avatarSrc" alt="User Profile">
             </div>
             <div class="name-wrapper flex flex-column">
                 <div :class="[`main-name`, subMenuIsOpen && `focused`]">Super Admin</div>
@@ -41,6 +41,10 @@ const props = defineProps({
     fixed: {
         type: Boolean,
         default: false
+    },
+    avatarSrc: {
+        type: String,
+        default: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80'
     },
     subMenu: {
         type: Array,

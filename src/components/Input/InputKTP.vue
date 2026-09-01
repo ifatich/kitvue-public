@@ -800,9 +800,11 @@
                         </div>
                     </div>
                 </div>
-                <div class="footer-button" v-if="props.mode !== 'preview'">
-                    <Button @click="handleRetakePhotoClick" type="neutral" size="md" label="Ganti Foto"
-                        :id="`${$attrs.id}_previewRetake`" class="w-100" />
+                <div class="footer-button" v-if="props.mode !== 'preview' || $slots.footer">
+                    <slot name="footer" :close="() => previewDialog = false">
+                        <Button @click="handleRetakePhotoClick" type="neutral" size="md" label="Ganti Foto"
+                            :id="`${$attrs.id}_previewRetake`" class="w-100" />
+                    </slot>
                 </div>
             </div>
         </BModal>
@@ -820,9 +822,11 @@
                     </div>
                 </div>
             </div>
-            <div class="footer-button" v-if="props.mode !== 'preview'">
-                <Button @click="handleRetakePhotoClick" type="neutral" size="md" label="Ganti Foto"
-                    :id="`${$attrs.id}_previewRetake`" class="w-100" />
+            <div class="footer-button" v-if="props.mode !== 'preview' || $slots.footer">
+                <slot name="footer" :close="() => previewDialog = false">
+                    <Button @click="handleRetakePhotoClick" type="neutral" size="md" label="Ganti Foto"
+                        :id="`${$attrs.id}_previewRetake`" class="w-100" />
+                </slot>
             </div>
         </BOffcanvas>
     </div>
@@ -1351,9 +1355,22 @@
         .footer-button {
             border-top: 1px solid #cdcdcd;
             display: flex;
-            gap: 0.5rem !important;
+            flex-direction: row;
+            align-items: center;
+            width: 100%;
+            gap: 0.75rem !important;
             padding: 1rem !important;
-            border-radius: 12px;
+            box-sizing: border-box;
+
+            > * {
+                flex: 1 1 0% !important;
+                width: 100% !important;
+            }
+
+            .btn {
+                flex: 1 1 0% !important;
+                width: 100% !important;
+            }
         }
     }
 
@@ -1421,11 +1438,17 @@
                 .footer-button {
                     padding: 16px;
                     display: flex;
-                    flex-direction: column;
+                    flex-direction: row;
+                    align-items: center;
                     gap: 0.5rem !important;
                     border-top: 1px solid var(--g-kit-black-20);
                     border-top-left-radius: 12px;
                     border-top-right-radius: 12px;
+
+                    .btn {
+                        flex: 1;
+                        width: 100%;
+                    }
                 }
             }
         }
@@ -1456,8 +1479,13 @@
 
         .footer-button {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             gap: 0.5rem !important;
+
+            .btn {
+                flex: 1;
+                width: 100%;
+            }
         }
     }
 
@@ -1490,6 +1518,7 @@
             cursor: pointer;
             width: 25px;
             height: 25px;
+            z-index: 5;
         }
     }
 
