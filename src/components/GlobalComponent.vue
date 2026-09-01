@@ -166,6 +166,37 @@ watch(globalModePhoto, (value) => {
   }
 })
 
+// State untuk Showcase 4 Komponen Upload & Preview (FilePickerLG, FilePickerSM, ImageView, InputKtp)
+const scLgImage = ref(null)
+const scLgPdf = ref(null)
+const scLgCsv = ref(null)
+const scLgAll = ref(null)
+const scLgPrefilled = ref('https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800&auto=format&fit=crop&q=80')
+const scLgModalLoader = ref(null)
+
+const scSmImage = ref(null)
+const scSmAll = ref(null)
+const scSmPdf = ref(null)
+const scSmCsv = ref(null)
+const scSmPrefilled = ref('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&auto=format&fit=crop&q=80')
+
+const scKtpStandard = ref('')
+const scKtpGeneral = ref('')
+const scKtpWithTimestamp = ref('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&auto=format&fit=crop&q=80')
+const scKtpPreviewFilled = ref('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&auto=format&fit=crop&q=80')
+const scKtpPreviewBlank = ref('')
+const scKtpPreviewBroken = ref('https://invalid-domain-simulation-12345.com/broken.jpg')
+
+const sampleGold1to1 = 'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800&auto=format&fit=crop&q=80'
+const sampleCertificate2to3 = 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&auto=format&fit=crop&q=80'
+const sampleJewelry3to2 = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&auto=format&fit=crop&q=80'
+const sampleKtpPhoto = 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&auto=format&fit=crop&q=80'
+const sampleSliderImages = [
+  'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&auto=format&fit=crop&q=80'
+]
+
 const handleKtpCapture = (file, key) => {
   console.log('KTP photo:', file)
 }
@@ -779,6 +810,7 @@ export default {
     AccordionItem,
     FilePickerLG,
     FilePickerSM,
+    ImageView,
     ModalSlider,
     ModalComponent,
     NavBackNavigator,
@@ -4670,6 +4702,548 @@ export default {
                   <StepperComponents :activeStep="6" />
                 </template>
               </TabPembinaan>
+            </div>
+          </div>
+        </div>
+        <!-- ================================================================= -->
+        <!-- SECTION TERSENDIRI: 4 KOMPONEN UPLOAD & PREVIEW DALAM SATU CARD  -->
+        <!-- 1. FilePickerLG | 2. FilePickerSM | 3. ImageView | 4. InputKTP    -->
+        <!-- ================================================================= -->
+        <div class="col-lg-12 mt-5 mb-4" id="section-four-components-showcase">
+          <div class="card border border-2 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header bg-white p-4 border-bottom">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div>
+                  <span class="badge bg-success text-white px-3 py-1 mb-2 font-weight-bold">
+                    DOKUMENTASI & SHOWCASE 4 KOMPONEN
+                  </span>
+                  <h3 class="mb-1 font-weight-bold text-dark">
+                    Showcase Komparasi: FilePickerLG, FilePickerSM, ImageView & InputKtp
+                  </h3>
+                  <p class="text-muted mb-0">
+                    Satu card terpadu yang memanggil seluruh varian dari 4 komponen pengelolaan dan preview gambar/dokumen.
+                  </p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="#showcase-filepicker-lg" class="btn btn-sm btn-outline-success">1. FilePickerLG</a>
+                  <a href="#showcase-filepicker-sm" class="btn btn-sm btn-outline-success">2. FilePickerSM</a>
+                  <a href="#showcase-imageview" class="btn btn-sm btn-outline-success">3. ImageView</a>
+                  <a href="#showcase-inputktp" class="btn btn-sm btn-outline-success">4. InputKtp</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body p-4 bg-light">
+              
+              <!-- ======================================================= -->
+              <!-- SUB-SECTION 1: FILEPICKER LG                            -->
+              <!-- ======================================================= -->
+              <div id="showcase-filepicker-lg" class="bg-white p-4 rounded-3 shadow-sm mb-4 border">
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                  <div>
+                    <h5 class="font-weight-bold mb-1 text-success">
+                      1. FilePickerLG (Large File / Image Picker)
+                    </h5>
+                    <small class="text-muted">
+                      Komponen drag-and-drop area besar untuk upload gambar, PDF, CSV, dan dokumen umum.
+                    </small>
+                  </div>
+                  <span class="badge bg-success">Large Drag & Drop</span>
+                </div>
+
+                <div class="row g-4">
+                  <!-- Varian 1: Hanya Gambar -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <h6 class="font-weight-bold text-dark mb-1">Varian 1: Hanya Gambar</h6>
+                      <small class="text-muted d-block mb-3"><code>:image-only="true"</code> • Drag/Drop atau klik, filter image/*</small>
+                      <FilePickerLG
+                        v-model="scLgImage"
+                        :image-only="true"
+                        errorText="File terlalu besar, maksimal 1 MB."
+                        @fileDropped="handleFileDropped"
+                        @fileRemoved="handleFileRemoved"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Varian 2: Hanya PDF -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <h6 class="font-weight-bold text-dark mb-1">Varian 2: Hanya Dokumen PDF</h6>
+                      <small class="text-muted d-block mb-3"><code>:image-only="false" :pdf-only="true"</code> • Filter file PDF</small>
+                      <FilePickerLG
+                        v-model="scLgPdf"
+                        :image-only="false"
+                        :pdf-only="true"
+                        errorText="Hanya file PDF yang diperbolehkan."
+                        @fileDropped="handleFileDropped"
+                        @fileRemoved="handleFileRemoved"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Varian 3: Hanya CSV -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <h6 class="font-weight-bold text-dark mb-1">Varian 3: Hanya Dokumen CSV</h6>
+                      <small class="text-muted d-block mb-3"><code>:image-only="false" :csv-only="true"</code> • Validasi spreadsheet CSV</small>
+                      <FilePickerLG
+                        v-model="scLgCsv"
+                        :image-only="false"
+                        :csv-only="true"
+                        errorText="File harus berupa CSV."
+                        @fileDropped="handleFileDropped"
+                        @fileRemoved="handleFileRemoved"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Varian 4: Semua Format Dokumen -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <h6 class="font-weight-bold text-dark mb-1">Varian 4: Multi Format (Semua File)</h6>
+                      <small class="text-muted d-block mb-3"><code>:image-only="false"</code> • PDF, Word, Excel, CSV, Image</small>
+                      <FilePickerLG
+                        v-model="scLgAll"
+                        :image-only="false"
+                        :pdf-only="false"
+                        :csv-only="false"
+                        @fileDropped="handleFileDropped"
+                        @fileRemoved="handleFileRemoved"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Varian 5: Pre-filled Data -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <h6 class="font-weight-bold text-dark mb-1">Varian 5: Pre-filled URL Gambar</h6>
+                      <small class="text-muted d-block mb-3"><code>:file="url"</code> • Otomatis menampilkan preview gambar</small>
+                      <FilePickerLG
+                        :image-only="true"
+                        :file="scLgPrefilled"
+                        @fileDropped="handleFileDropped"
+                        @fileRemoved="handleFileRemoved"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Varian 6: Modal Loader -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <h6 class="font-weight-bold text-dark mb-1">Varian 6: Loader Modal</h6>
+                      <small class="text-muted d-block mb-3"><code>loaderType="modal"</code> • Animasi loading fullscreen modal</small>
+                      <FilePickerLG
+                        v-model="scLgModalLoader"
+                        :image-only="true"
+                        loaderType="modal"
+                        :max-size="2 * 1024 * 1024"
+                        @fileDropped="handleFileDropped"
+                        @fileRemoved="handleFileRemoved"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- SUB-SECTION 2: FILEPICKER SM                            -->
+              <!-- ======================================================= -->
+              <div id="showcase-filepicker-sm" class="bg-white p-4 rounded-3 shadow-sm mb-4 border">
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                  <div>
+                    <h5 class="font-weight-bold mb-1 text-success">
+                      2. FilePickerSM (Small Compact 80x80px Upload)
+                    </h5>
+                    <small class="text-muted">
+                      Komponen tombol upload 80x80px dengan modal pemilih: Galeri & Kamera (Webcam).
+                    </small>
+                  </div>
+                  <span class="badge bg-success">Compact 80x80px</span>
+                </div>
+
+                <div class="row g-4">
+                  <!-- SM Varian 1: Image Mode (Galeri & Kamera modal) -->
+                  <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded-3 h-100 bg-light text-center">
+                      <h6 class="font-weight-bold text-dark mb-1">Hanya Gambar</h6>
+                      <small class="text-muted d-block mb-3"><code>:image-only="true"</code> • Galeri & Kamera</small>
+                      <div class="d-flex justify-content-center">
+                        <FilePickerSM
+                          :image-only="true"
+                          errorText="Gagal upload gambar"
+                          @input="handleFileDroppedGeneral"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SM Varian 2: Semua File -->
+                  <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded-3 h-100 bg-light text-center">
+                      <h6 class="font-weight-bold text-dark mb-1">Semua Jenis File</h6>
+                      <small class="text-muted d-block mb-3"><code>:image-only="false"</code> • Icon Dokumen</small>
+                      <div class="d-flex justify-content-center">
+                        <FilePickerSM
+                          :image-only="false"
+                          :csv-only="false"
+                          errorText="Gagal upload file"
+                          @input="handleFileDroppedGeneral"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SM Varian 3: Pre-filled Image -->
+                  <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded-3 h-100 bg-light text-center">
+                      <h6 class="font-weight-bold text-dark mb-1">Pre-filled Foto</h6>
+                      <small class="text-muted d-block mb-3"><code>:file="url"</code> • Thumbnail + Hapus</small>
+                      <div class="d-flex justify-content-center">
+                        <FilePickerSM
+                          :image-only="true"
+                          :file="scSmPrefilled"
+                          @input="handleFileDroppedGeneral"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SM Varian 4: PDF Only -->
+                  <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded-3 h-100 bg-light text-center">
+                      <h6 class="font-weight-bold text-dark mb-1">Khusus PDF</h6>
+                      <small class="text-muted d-block mb-3"><code>:pdf-only="true"</code> • Max 2MB</small>
+                      <div class="d-flex justify-content-center">
+                        <FilePickerSM
+                          :image-only="false"
+                          :pdf-only="true"
+                          :max-size="2 * 1024 * 1024"
+                          errorText="File harus PDF max 2 MB"
+                          @input="handleFileDroppedGeneral"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- SUB-SECTION 3: IMAGEVIEW                                -->
+              <!-- ======================================================= -->
+              <div id="showcase-imageview" class="bg-white p-4 rounded-3 shadow-sm mb-4 border">
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                  <div>
+                    <h5 class="font-weight-bold mb-1 text-success">
+                      3. ImageView (Display & Modal Preview dengan Aspect Ratio & Whitespace)
+                    </h5>
+                    <small class="text-muted">
+                      Komponen display foto jaminan/dokumen dengan rasio utama 1:1 dan 3:2 (landscape), mode preview 120x120px, whitespace letterbox, dan carousel slider.
+                    </small>
+                  </div>
+                  <span class="badge bg-success text-white">Aspect Ratio Engine</span>
+                </div>
+
+                <div class="row g-4">
+                  <!-- IV 1: Rasio Utama 1:1 -->
+                  <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-success mb-2">Rasio Utama 1:1</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Emas Batangan (1:1)</h6>
+                      <small class="text-muted d-block mb-2">Square crop, previewable</small>
+                      <ImageView
+                        :imgSrc="sampleGold1to1"
+                        aspectRatio="1:1"
+                        width="100%"
+                        title="Foto Logam Mulia"
+                        previewable
+                        uploader="Penaksir Emas"
+                        date="01 Sep 2026"
+                        time="10:30"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- IV 2: Dokumen Portrait 2:3 -->
+                  <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-warning text-dark mb-2">Dokumen Portrait 2:3</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Sertifikat Agunan (2:3)</h6>
+                      <small class="text-muted d-block mb-2">Portrait document, previewable</small>
+                      <ImageView
+                        :imgSrc="sampleCertificate2to3"
+                        aspectRatio="2:3"
+                        width="100%"
+                        title="Sertifikat Tanah/SHM"
+                        previewable
+                        uploader="Staf Operasional"
+                        date="01 Sep 2026"
+                        time="09:15"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- IV 3: Mode Prop preview (Trigger 1:1 120x120px -> Modal Ratio 2:3) -->
+                  <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-secondary mb-2">Prop preview</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Trigger 120x120px (1:1)</h6>
+                      <small class="text-muted d-block mb-2">Thumbnail 1:1, modal preview 2:3</small>
+                      <ImageView
+                        :imgSrc="sampleCertificate2to3"
+                        preview
+                        modalRatio="2/3"
+                        title="Dokumen BPKB"
+                        uploader="Verifikator"
+                        date="01 Sep 2026"
+                        time="11:45"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- IV 4: Multi-Image Slider -->
+                  <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-primary mb-2">Multi-Image Slider</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Slider Jaminan (3 Foto)</h6>
+                      <small class="text-muted d-block mb-2">Klik untuk carousel 532px</small>
+                      <ImageView
+                        :images="sampleSliderImages"
+                        aspectRatio="3:2"
+                        width="100%"
+                        title="Perhiasan Emas & Berlian"
+                        previewable
+                        uploader="Petugas Kasir"
+                        :dateImages="['01 Sep 2026', '01 Sep 2026', '01 Sep 2026']"
+                        :timeImages="['10:00', '10:05', '10:10']"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- IV 5: Whitespace Letterbox 3:2 -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-dark mb-2">Whitespace 3:2</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Whitespace Preview (3:2)</h6>
+                      <small class="text-muted d-block mb-2">Modal batas 532px + whitespace letterbox</small>
+                      <ImageView
+                        :imgSrc="sampleJewelry3to2"
+                        aspectRatio="3:2"
+                        width="100%"
+                        title="Kalung Emas 18K"
+                        previewable
+                        uploader="Ahli Madya Taksir"
+                        date="01 Sep 2026"
+                        time="13:20"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- IV 6: KTP Ratio (85.6/54) -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-dark mb-2">Whitespace KTP</span>
+                      <h6 class="font-weight-bold text-dark mb-1">e-KTP Nasabah (85.6/54)</h6>
+                      <small class="text-muted d-block mb-2">Format kartu identitas standar</small>
+                      <ImageView
+                        :imgSrc="sampleKtpPhoto"
+                        aspectRatio="ktp"
+                        width="100%"
+                        title="Kartu Identitas KTP"
+                        previewable
+                        uploader="Customer Service"
+                        date="01 Sep 2026"
+                        time="08:30"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- IV 7: Empty & Broken State -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-danger mb-2">Empty & Broken State</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Fallback State Ilustrasi</h6>
+                      <small class="text-muted d-block mb-2">Tanpa gambar atau saat link rusak</small>
+                      <div class="d-flex gap-2">
+                        <ImageView
+                          aspectRatio="1:1"
+                          width="110px"
+                          title="Kosong"
+                        />
+                        <ImageView
+                          aspectRatio="1:1"
+                          width="110px"
+                          broken
+                          title="Gagal Load"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- IV 8: Rasio Landscape 16:9 (Menyesuaikan rasio di modal) -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-info text-white mb-2">Rasio 16:9 (Landscape)</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Kantor Cabang (16:9)</h6>
+                      <small class="text-muted d-block mb-2">Modal menyesuaikan rasio: 532 &times; 299 px</small>
+                      <ImageView
+                        imgSrc="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&h=675&auto=format&fit=crop&q=85"
+                        aspectRatio="16:9"
+                        width="100%"
+                        title="Gedung Pegadaian Cabang"
+                        previewable
+                        uploader="Admin Properti"
+                        date="01 Sep 2026"
+                        time="08:00"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- IV 9: Rasio Portrait 3:4 (Lebar tetap di 532px) -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-primary mb-2">Rasio 3:4 (Portrait - Lebar 532)</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Foto Nasabah (3:4)</h6>
+                      <small class="text-muted d-block mb-2">Lebar tetap 532 px, tinggi menyesuaikan rasio (709 px)</small>
+                      <ImageView
+                        imgSrc="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&h=1067&auto=format&fit=crop&q=85"
+                        aspectRatio="3:4"
+                        width="100%"
+                        title="Foto Identitas Portrait"
+                        previewable
+                        uploader="Customer Service"
+                        date="01 Sep 2026"
+                        time="14:45"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- SUB-SECTION 4: INPUTKTP                                 -->
+              <!-- ======================================================= -->
+              <div id="showcase-inputktp" class="bg-white p-4 rounded-3 shadow-sm mb-2 border">
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                  <div>
+                    <h5 class="font-weight-bold mb-1 text-success">
+                      4. InputKtp (Camera Capture, KTP Guidance, Crop & View-Only)
+                    </h5>
+                    <small class="text-muted">
+                      Komponen terpadu pengambilan foto via Kamera/Webcam atau Galeri dengan guidance frame, auto-crop, dan mode preview.
+                    </small>
+                  </div>
+                  <span class="badge bg-success text-white">Camera & KTP Engine</span>
+                </div>
+
+                <div class="row g-4">
+                  <!-- KTP 1: Mode KTP (Guidance ISO 85.6/54 + Auto-crop) -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-success mb-2">Mode KTP (Edit)</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Mode KTP (Crop Guidance)</h6>
+                      <small class="text-muted d-block mb-3">Frame panduan kartu identitas + Galeri / Kamera</small>
+                      <InputKtp
+                        v-model="scKtpStandard"
+                        mode="ktp"
+                        title="Foto e-KTP Nasabah"
+                        userName="Ahmad Wijaya"
+                        uniqueKey="sc-ktp-mode"
+                        :compressionMaxKb="512"
+                        @fileDropped="handleKtpModeCapture"
+                        @fileRemoved="handleFileRemoved"
+                        @errorPermission="handleError"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- KTP 2: Mode General (Free Upload tanpa Crop Guidance) -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-primary mb-2">Mode General (1:1)</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Mode General (Bebas 1:1)</h6>
+                      <small class="text-muted d-block mb-3">Upload foto wajah / umum rasio 1:1</small>
+                      <InputKtp
+                        v-model="scKtpGeneral"
+                        mode="general"
+                        title="Upload Foto Nasabah"
+                        userName="Ahmad Wijaya"
+                        uniqueKey="sc-general-mode"
+                        :compressionMaxKb="1024"
+                        @fileDropped="handleGlobalModeCapture"
+                        @fileRemoved="handleFileRemoved"
+                        @errorPermission="handleError"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- KTP 3: Timestamp & TakenPrefix -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-dark mb-2">Timestamp Overlay</span>
+                      <h6 class="font-weight-bold text-dark mb-1">Timestamp & Taken Prefix</h6>
+                      <small class="text-muted d-block mb-3"><code>:timestamp="true" :takenPrefix="true"</code></small>
+                      <InputKtp
+                        v-model="scKtpWithTimestamp"
+                        mode="ktp"
+                        userName="Ahmad Wijaya"
+                        :timestamp="true"
+                        :takenPrefix="true"
+                        uniqueKey="sc-timestamp-mode"
+                        @fileDropped="handleKtpCapture"
+                        @errorPermission="handleError"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- KTP 4: Mode Preview - Filled (View Only) -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-secondary mb-2">Mode Preview (View Only)</span>
+                      <h6 class="font-weight-bold text-dark mb-1">State: Filled (Ada Foto)</h6>
+                      <small class="text-muted d-block mb-3">Read-only, klik foto untuk preview modal/offcanvas</small>
+                      <InputKtp
+                        v-model="scKtpPreviewFilled"
+                        mode="preview"
+                        userName="Ahmad Wijaya"
+                        uniqueKey="sc-preview-filled"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- KTP 5: Mode Preview - Blank (Placeholder) -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-secondary mb-2">Mode Preview (View Only)</span>
+                      <h6 class="font-weight-bold text-dark mb-1">State: Blank (Kosong)</h6>
+                      <small class="text-muted d-block mb-3">Menampilkan ilustrasi <code>blank_img.svg</code></small>
+                      <InputKtp
+                        v-model="scKtpPreviewBlank"
+                        mode="preview"
+                        userName="Ahmad Wijaya"
+                        uniqueKey="sc-preview-blank"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- KTP 6: Mode Preview - Broken (Gambar Rusak) -->
+                  <div class="col-md-6 col-lg-4">
+                    <div class="p-3 border rounded-3 h-100 bg-light">
+                      <span class="badge bg-danger mb-2">Mode Preview (View Only)</span>
+                      <h6 class="font-weight-bold text-dark mb-1">State: Broken Image</h6>
+                      <small class="text-muted d-block mb-3">Fallback otomatis ke <code>broken_img.svg</code></small>
+                      <InputKtp
+                        v-model="scKtpPreviewBroken"
+                        mode="preview"
+                        userName="Ahmad Wijaya"
+                        uniqueKey="sc-preview-broken"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
