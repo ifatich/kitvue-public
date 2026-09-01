@@ -368,46 +368,16 @@ export const PreviewPropMode = {
           </p>
         </div>
 
-        <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: start;">
-          <!-- 3:2 Modal -->
-          <div style="padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; background: #fff;">
-            <div style="font-size: 12px; font-weight: 700; color: #004d43; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal 3:2</div>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: start;">
+          <!-- 2:3 Modal Tanpa Whitespace (Hasil Crop) -->
+          <div style="padding: 16px; border: 1px solid #bbf7d0; border-radius: 12px; background: #f0fdf4; width: 220px;">
+            <span style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">2:3 Tanpa Whitespace</span>
+            <div style="font-size: 12px; font-weight: 700; color: #166534; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal 2:3 Fit</div>
             <ImageView 
-              title="Foto Jaminan Emas"
+              title="Sertifikat (Fit)"
               preview
-              aspect-ratio="3:2"
-              :img-src="images.goldBar"
-              img-alt="Foto Jaminan Emas"
-              show-zoom-icon
-              uploader="Penaksir 01"
-              date="01 Sep 2026"
-              time="10:30"
-            />
-          </div>
-
-          <!-- KTP Modal -->
-          <div style="padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; background: #fff;">
-            <div style="font-size: 12px; font-weight: 700; color: #004d43; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal KTP</div>
-            <ImageView 
-              title="Dokumen e-KTP"
-              preview
-              aspect-ratio="ktp"
-              :img-src="images.ktpDocument"
-              img-alt="Dokumen KTP"
-              show-zoom-icon
-              uploader="CS Cabang"
-              date="01 Sep 2026"
-              time="11:15"
-            />
-          </div>
-
-          <!-- 2:3 Modal (Portrait) -->
-          <div style="padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; background: #fff;">
-            <div style="font-size: 12px; font-weight: 700; color: #004d43; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal 2:3</div>
-            <ImageView 
-              title="Surat Sertifikat"
-              preview
-              aspect-ratio="2:3"
+              modalRatio="2/3"
+              :whitespace="false"
               :img-src="images.certificateDoc"
               img-alt="Surat Sertifikat"
               show-zoom-icon
@@ -417,13 +387,102 @@ export const PreviewPropMode = {
             />
           </div>
 
+          <!-- 2:3 Modal Dengan Whitespace (Letterbox) -->
+          <div style="padding: 16px; border: 1px solid #fde68a; border-radius: 12px; background: #fefce8; width: 220px;">
+            <span style="background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">2:3 Whitespace Letterbox</span>
+            <div style="font-size: 12px; font-weight: 700; color: #854d0e; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal 2:3 Box</div>
+            <ImageView 
+              title="Sertifikat (Letterbox)"
+              preview
+              modalRatio="2/3"
+              :whitespace="true"
+              :img-src="images.certificateDoc"
+              img-alt="Surat Sertifikat"
+              show-zoom-icon
+              uploader="Penaksir / Hendra"
+              date="01 Sep 2026"
+              time="14:00"
+            />
+          </div>
+
+          <!-- KTP Modal Tanpa Whitespace (Hasil Crop InputKTP) -->
+          <div style="padding: 16px; border: 1px solid #bbf7d0; border-radius: 12px; background: #f0fdf4; width: 220px;">
+            <span style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">KTP Tanpa Whitespace</span>
+            <div style="font-size: 12px; font-weight: 700; color: #166534; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal KTP Fit</div>
+            <ImageView 
+              title="e-KTP (Hasil Crop)"
+              preview
+              modalRatio="ktp"
+              :whitespace="false"
+              :img-src="images.ktpDocument"
+              img-alt="Dokumen KTP"
+              show-zoom-icon
+              uploader="CS Cabang"
+              date="01 Sep 2026"
+              time="11:15"
+            />
+          </div>
+
+          <!-- KTP Modal Dengan Whitespace (Foto Mentah) -->
+          <div style="padding: 16px; border: 1px solid #fde68a; border-radius: 12px; background: #fefce8; width: 220px;">
+            <span style="background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">KTP Whitespace Letterbox</span>
+            <div style="font-size: 12px; font-weight: 700; color: #854d0e; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal KTP Box</div>
+            <ImageView 
+              title="e-KTP (Foto Mentah)"
+              preview
+              modalRatio="ktp"
+              :whitespace="true"
+              :img-src="images.ktpDocument"
+              img-alt="Dokumen KTP"
+              show-zoom-icon
+              uploader="CS Cabang"
+              date="01 Sep 2026"
+              time="11:15"
+            />
+          </div>
+
+          <!-- 1:1 Square Modal -->
+          <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; width: 220px;">
+            <span style="background: #e2e8f0; color: #334155; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">1:1 Square</span>
+            <div style="font-size: 12px; font-weight: 700; color: #004d43; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal 1:1</div>
+            <ImageView 
+              title="Foto Jaminan Emas"
+              preview
+              modalRatio="1/1"
+              :img-src="images.goldBar"
+              img-alt="Foto Jaminan Emas"
+              show-zoom-icon
+              uploader="Penaksir 01"
+              date="01 Sep 2026"
+              time="10:30"
+            />
+          </div>
+
+          <!-- 3:4 Portrait Modal -->
+          <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; width: 220px;">
+            <span style="background: #e0e7ff; color: #4338ca; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">3:4 Portrait</span>
+            <div style="font-size: 12px; font-weight: 700; color: #4338ca; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal 3:4</div>
+            <ImageView 
+              title="Foto Nasabah"
+              preview
+              modalRatio="3/4"
+              :img-src="images.nasabahPortrait"
+              img-alt="Foto Nasabah Portrait"
+              show-zoom-icon
+              uploader="Petugas KYC"
+              date="01 Sep 2026"
+              time="14:30"
+            />
+          </div>
+
           <!-- 16:9 Modal -->
-          <div style="padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; background: #fff;">
-            <div style="font-size: 12px; font-weight: 700; color: #004d43; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal 16:9</div>
+          <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; width: 220px;">
+            <span style="background: #e0f2fe; color: #0284c7; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">16:9 Landscape</span>
+            <div style="font-size: 12px; font-weight: 700; color: #0284c7; margin-bottom: 8px;">Trigger 120x120 &rarr; Modal 16:9</div>
             <ImageView 
               title="Gedung Cabang"
               preview
-              aspect-ratio="16:9"
+              modalRatio="16/9"
               :img-src="images.branchBuilding"
               img-alt="Foto Lokasi Gedung"
               show-zoom-icon
@@ -432,6 +491,29 @@ export const PreviewPropMode = {
               time="15:45"
             />
           </div>
+
+          <!-- 2:3 Modal Tanpa Whitespace DENGAN Action Buttons -->
+          <div style="padding: 16px; border: 1px solid #fed7aa; border-radius: 12px; background: #fff7ed; width: 220px;">
+            <span style="background: #ffedd5; color: #c2410c; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">Preview + Footer Action</span>
+            <div style="font-size: 12px; font-weight: 700; color: #9a3412; margin-bottom: 8px;">120x120 &rarr; Modal 2:3 Action</div>
+            <ImageView 
+              title="Approval Berkas"
+              preview
+              modalRatio="2/3"
+              :whitespace="false"
+              :img-src="images.certificateDoc"
+              img-alt="Surat Sertifikat"
+              show-zoom-icon
+              uploader="Notaris"
+              date="01 Sep 2026"
+              time="16:00"
+            >
+              <template #footer="{ hide }">
+                <Button type="danger" size="md" label="Tolak" class="w-100" @click="hide" />
+                <Button type="primary" size="md" label="Setujui" class="w-100" @click="hide" />
+              </template>
+            </ImageView>
+          </div>
         </div>
       </div>
     `,
@@ -439,7 +521,7 @@ export const PreviewPropMode = {
   parameters:{
     docs: {
       description: {
-        story: 'Demonstrasi prop `preview`. Memungkinkan pembuatan form / tabel ringkas dengan thumbnail seragam 120x120 px, namun saat diklik untuk detail, modal menampilkan ukuran rasio asli dokumen.',
+        story: 'Demonstrasi lengkap varian prop `preview` (thumbnail kompak 120x120 px) dengan berbagai rasio modal, perbandingan tanpa whitespace (:whitespace="false") vs dengan whitespace letterbox (:whitespace="true"), serta integrasi tombol aksi approval footer.',
       },
     },
   }
@@ -664,7 +746,7 @@ export const RealCaseModalFooterAction = {
 };
 
 /**
- * 7. Real Case: Multi-Slide Carousel Jaminan Emas & Perhiasan
+ * 7. Real Case: Multi-Slide Carousel Jaminan (Dengan Whitespace & Tanpa Whitespace)
  */
 export const RealCaseMultiSlideCarousel = {
   render: () => ({
@@ -673,37 +755,98 @@ export const RealCaseMultiSlideCarousel = {
       return {
         imageList: [
           images.goldBar,
+          images.certificateDoc,
           images.goldJewelry,
           images.diamondRing,
         ],
-        dateImages: ['01 Sep 2026', '01 Sep 2026', '01 Sep 2026'],
-        timeImages: ['09:30', '09:32', '09:35'],
+        dateImages: ['01 Sep 2026', '01 Sep 2026', '01 Sep 2026', '01 Sep 2026'],
+        timeImages: ['09:30', '09:32', '09:35', '09:40'],
       };
     },
     template: `
-      <div style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 12px; background: #fff; max-width: 360px;">
-        <h5 style="margin: 0 0 8px 0; font-weight: 700;">Multi-Sudut Foto Barang Jaminan</h5>
-        <ImageView 
-          title="Foto Barang Jaminan (3 Sudut)"
-          aspect-ratio="3:2"
-          fluid
-          :images="imageList"
-          :date-images="dateImages"
-          :time-images="timeImages"
-          uploader="Petugas Penaksir / Hendra"
-          previewable
-          show-zoom-icon
-        />
-        <p style="margin: 12px 0 0 0; font-size: 12px; color: #666;">
-          Mendukung prop <code>:images="[...]"</code> untuk navigasi carousel antar sudut foto jaminan (Emas Batangan, Kalung Emas, Cincin Berlian) dengan timestamp dinamis per slide.
-        </p>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div>
+          <h4 style="margin: 0 0 8px 0; font-weight: 700;">Multi-Image Carousel / Slider Preview</h4>
+          <p style="color: #666; margin: 0; font-size: 14px;">
+            Mendukung navigasi multi-gambar dengan tombol prev/next keyboard & kontrol slider, timestamp spesifik per slide, serta opsi kontrol <strong>whitespace letterbox</strong>.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: start;">
+          <!-- 1. Slider DENGAN Whitespace Letterbox (:whitespace="true") -->
+          <div style="padding: 20px; border: 1px solid #fde68a; border-radius: 12px; background: #fefce8; max-width: 360px; flex: 1; min-width: 300px;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
+              <span style="background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">:whitespace="true"</span>
+              <span style="font-size: 12px; font-weight: 700; color: #854d0e;">Slider + Whitespace Letterbox</span>
+            </div>
+            <ImageView 
+              title="Slider Jaminan (Dengan Whitespace)"
+              aspect-ratio="3:2"
+              :whitespace="true"
+              fluid
+              :images="imageList"
+              :date-images="dateImages"
+              :time-images="timeImages"
+              uploader="Penaksir Madya"
+              previewable
+              show-zoom-icon
+            />
+            <div style="margin-top: 12px; font-size: 12px; color: #713f12; line-height: 1.4;">
+              <b>Letterbox Putih 532×532 px:</b> Gambar beragam orientasi (portrait 2:3 sertifikat, square 1:1 emas, landscape 3:2 kalung) ditampilkan <b>utuh tanpa crop</b> di dalam modal carousel.
+            </div>
+          </div>
+
+          <!-- 2. Slider TANPA Whitespace (:whitespace="false") -->
+          <div style="padding: 20px; border: 1px solid #bbf7d0; border-radius: 12px; background: #f0fdf4; max-width: 360px; flex: 1; min-width: 300px;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
+              <span style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">:whitespace="false"</span>
+              <span style="font-size: 12px; font-weight: 700; color: #166534;">Slider Tanpa Whitespace (Cover)</span>
+            </div>
+            <ImageView 
+              title="Slider Jaminan (Tanpa Whitespace)"
+              aspect-ratio="3:2"
+              :whitespace="false"
+              fluid
+              :images="imageList"
+              :date-images="dateImages"
+              :time-images="timeImages"
+              uploader="Penaksir Madya"
+              previewable
+              show-zoom-icon
+            />
+            <div style="margin-top: 12px; font-size: 12px; color: #14532d; line-height: 1.4;">
+              <b>Cover Fill 100%:</b> Gambar mengisi penuh kontainer slide carousel tanpa batas atau ruang putih di sisi tepi.
+            </div>
+          </div>
+
+          <!-- 3. Prop preview (120x120px) dengan Multi-Slider Whitespace -->
+          <div style="padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; max-width: 360px; flex: 1; min-width: 300px;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
+              <span style="background: #e0f2fe; color: #0284c7; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">preview + :whitespace="true"</span>
+              <span style="font-size: 12px; font-weight: 700; color: #0369a1;">Thumbnail 120px &rarr; Slider Box</span>
+            </div>
+            <ImageView 
+              title="Form Jaminan Multi-Foto"
+              preview
+              :whitespace="true"
+              :images="imageList"
+              :date-images="dateImages"
+              :time-images="timeImages"
+              uploader="Penaksir Madya"
+              show-zoom-icon
+            />
+            <div style="margin-top: 12px; font-size: 12px; color: #475569; line-height: 1.4;">
+              <b>Form Thumbnail Ringkas:</b> Tampilan luar tetap kotak 120×120 px. Saat diklik membuka modal carousel slider multi-foto dengan letterbox putih bersih.
+            </div>
+          </div>
+        </div>
       </div>
     `,
   }),
   parameters: {
     docs: {
       description: {
-        story: 'Dukungan multi-gambar dalam slider dengan navigasi panah keyboard / tombol slide dan metadata timestamp spesifik per gambar.',
+        story: 'Perbandingan lengkap slider multi-gambar: mode dengan whitespace letterbox (:whitespace="true") untuk menampung gambar beragam orientasi secara utuh, mode tanpa whitespace (:whitespace="false") untuk cover penuh, dan pemicu thumbnail form kompak 120x120 px.',
       },
     },
   },
