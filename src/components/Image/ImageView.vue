@@ -83,6 +83,7 @@
             :title="effectiveModalTitle"
             :images="effectiveImages"
             :ratio="effectiveModalRatio"
+            :whitespace="effectiveWhitespace"
             :uploader="props.uploader"
             :date-images="effectiveDateImages"
             :time-images="effectiveTimeImages"
@@ -258,6 +259,14 @@ const props = defineProps({
         type: Number,
         default: 0,
     },
+    /**
+     * Mengatur apakah modal preview menampilkan whitespace letterbox (contain) atau pas sesuai rasio gambar (cover).
+     * Nilai: true (selalu whitespace), false (tanpa whitespace / exact crop), null (auto-detect berdasarkan rasio asli).
+     */
+    whitespace: {
+        type: [Boolean, String],
+        default: null,
+    },
 });
 
 const emit = defineEmits(['click', 'preview', 'error', 'load', 'update:preview']);
@@ -318,6 +327,8 @@ const effectiveTimeImages = computed(() => {
     return undefined;
 });
 
+const naturalRatio = ref('');
+
 const effectiveModalTitle = computed(() => {
     return props.modalTitle || props.title || props.imgAlt || props.alt || 'Foto Jaminan';
 });
@@ -354,8 +365,54 @@ const effectiveModalRatio = computed(() => {
     const numeric = parseFloat(cleanRatio);
     if (!isNaN(numeric) && numeric > 0) return String(numeric);
 
+    // Natural image ratio when auto or unspecified
+    if ((cleanRatio === 'auto' || !cleanRatio) && naturalRatio.value) {
+        return naturalRatio.value;
+    }
+
     // Fallback
     return '3/2';
+});
+
+/**
+ * Parses 'W/H' string into numeric ratio W/H.
+ * Returns null if unparseable.
+ */
+const parseRatioToNumber = (ratioStr) => {
+    if (!ratioStr) return null;
+    const parts = String(ratioStr).split(/[/:]/);
+    if (parts.length === 2) {
+        const w = parseFloat(parts[0]);
+        const h = parseFloat(parts[1]);
+        if (w > 0 && h > 0) return w / h;
+    }
+    const n = parseFloat(ratioStr);
+    return isNaN(n) ? null : n;
+};
+
+/**
+ * Menghitung status whitespace untuk ModalSlider.
+ * Mendukung override eksplisit (true/false) dan smart auto-detection
+ * jika gambar sudah sesuai (hasil crop) dari InputKTP / rasio target.
+ */
+const effectiveWhitespace = computed(() => {
+    if (props.whitespace === false || props.whitespace === 'false') return false;
+    if (props.whitespace === true || props.whitespace === 'true') return true;
+
+    // Smart Auto-detection: jika rasio natural gambar sudah cocok dengan rasio target (misal hasil crop presisi),
+    // jangan paksakan whitespace letterbox!
+    if (naturalRatio.value) {
+        const parts = naturalRatio.value.split('/');
+        if (parts.length === 2) {
+            const naturalVal = parseFloat(parts[0]) / parseFloat(parts[1]);
+            const targetVal = parseRatioToNumber(effectiveModalRatio.value);
+            if (naturalVal > 0 && targetVal > 0 && Math.abs(naturalVal - targetVal) / targetVal < 0.05) {
+                return false;
+            }
+        }
+    }
+
+    return null;
 });
 
 /**
@@ -461,6 +518,9 @@ const handleImgError = (event) => {
 
 const handleImgLoad = (event) => {
     isImgError.value = false;
+    if (event?.target?.naturalWidth && event?.target?.naturalHeight) {
+        naturalRatio.value = `${event.target.naturalWidth}/${event.target.naturalHeight}`;
+    }
     emit('load', event);
 };
 
