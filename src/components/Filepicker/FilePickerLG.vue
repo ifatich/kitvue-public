@@ -14,8 +14,8 @@
         <img src="../../assets/images/image-upload.svg" alt="" style="width: 80px; height: 80px;" />
       </span>
       <span v-else class="custom-file-upload__box-input-icon">
-        <img src="../../assets/icon/upload.svg" alt="" />
-        <p class="mb-0 ms-2">
+        <img src="../../assets/icon/upload.svg" alt="Upload" class="upload-icon" />
+        <p class="mb-0 upload-text">
           Tarik file ke sini atau <b class="text-green">pilih dari perangkat</b>
         </p>
       </span>
@@ -90,7 +90,11 @@
   </div>
   <LoadAnimate v-model="activeLoading" v-if="loaderType === 'modal'" />
 
-  <ModalSlider v-model="isPreviewOpen" :images="[previewImage]" title="Preview Gambar" />
+  <ModalSlider v-model="isPreviewOpen" :images="[previewImage]" title="Preview Gambar">
+    <template v-if="$slots.footer" #footer="footerProps">
+      <slot name="footer" v-bind="footerProps" />
+    </template>
+  </ModalSlider>
 </template>
 
 <script>
@@ -370,9 +374,84 @@ export default {
 }
 
 .custom-file-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 160px;
+  min-height: 160px;
+  box-sizing: border-box;
+  position: relative;
+  border: 2px dashed #bbbdc0;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  transition: border-color 0.3s ease-in-out;
+
   &.drag-over {
     border-color: var(--g-kit-lime-50);
   }
+}
+
+.custom-file-upload__box-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  position: relative;
+  text-align: center;
+  box-sizing: border-box;
+
+  &:hover {
+    opacity: 0.75;
+    transition: opacity 0.3s ease;
+  }
+}
+
+.custom-file-upload__box-input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+  gap: 10px;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none;
+
+  .upload-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+  }
+
+  .upload-text {
+    margin: 0;
+    font-size: var(--g-kit-font-size-sigma, 14px);
+    line-height: 1.4;
+    color: var(--g-kit-black-70, #58585b);
+    text-align: center;
+
+    .text-green {
+      color: var(--g-kit-lime-50);
+      font-weight: 700;
+    }
+  }
+}
+
+.custom-file-upload__box-input-file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
 }
 
 .custom-file-upload__box-preview {
