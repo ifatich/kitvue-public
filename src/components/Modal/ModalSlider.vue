@@ -36,6 +36,14 @@ const props = defineProps({
   dateImages: {
     type: Array,
   },
+  /**
+   * Mengatur apakah modal menampilkan whitespace letterbox (contain) atau pas mengikuti rasio aspek gambar (cover).
+   * Nilai: true (force whitespace), false (no whitespace / exact crop), null/undefined (auto / default).
+   */
+  whitespace: {
+    type: [Boolean, String],
+    default: null,
+  },
 })
 
 
@@ -98,6 +106,10 @@ const innerAspectRatio = computed(() => props.ratio || '3/2')
  * is specifically applied for these aspect ratios.
  */
 const isWhitespaceRatio = computed(() => {
+  // Explicit override has highest priority
+  if (props.whitespace === false || props.whitespace === 'false') return false;
+  if (props.whitespace === true || props.whitespace === 'true') return true;
+
   const clean = String(props.ratio || '').trim().toLowerCase().replace(':', '/').replace(/\s+/g, '');
   if (!clean || clean === '3/2' || clean === 'photo') return true;
   if (clean === '2/3' || clean === 'ktp' || clean === 'id-card' || clean === '85.6/54') return true;
@@ -119,12 +131,13 @@ const carouselImgHeight = computed(() => {
 
 <template>
   <div>
-    <BModal v-if="isDesktop" :class="[`modal-slider-component desktop`,props.title && 'border-bottom', isWhitespaceRatio && 'is-whitespace-ratio is-ratio-3-2']"
+    <BModal v-if="isDesktop" :class="[`modal-slider-component desktop`,props.title && 'border-bottom', isWhitespaceRatio && 'is-whitespace-ratio']"
       v-model="model" 
       :title="props.title"
       @hidden="carouselModel = 0"
       :hide-footer="!$slots.footer"
-      centered>
+      centered
+      scrollable>
       <template #modal-header="{ close }">
         <BButton class="btn btn-outline-danger" @click="close()">
           Close Modal
@@ -173,7 +186,7 @@ const carouselImgHeight = computed(() => {
       v-else
       v-model="model"
       @hidden="carouselModel = 0"
-      :class="[`modal-slider-component mobile`,props.title && 'border-bottom', isWhitespaceRatio && 'is-whitespace-ratio is-ratio-3-2']"
+      :class="[`modal-slider-component mobile`,props.title && 'border-bottom', isWhitespaceRatio && 'is-whitespace-ratio']"
       placement="bottom"
       header-close
       >
@@ -190,35 +203,35 @@ const carouselImgHeight = computed(() => {
         </div>
       </template>
 
-     <div class="carousel-ratio" :style="{ aspectRatio: props.ratio }">
-            <BCarousel
-              v-if="props.images.length > 1"
-              no-hover-pause
-              v-model="carouselModel"
-              id="carousel"
-              :key="model"
-              :interval="props.interval"
-              ride="carousel"      
-              controls
-              :img-width="532"
-              :img-height="carouselImgHeight">
-              <BCarouselSlide v-for="(imgSrc, index) in props.images" :key="index" :img-src="imgSrc">
-                <div v-if="props.timeImages && props.dateImages" class="timestamp flex content-between">
-                  <div class="uploader"> {{ "Diambil oleh: " + props.uploader }}</div>
-                  <div class="date-time"> {{ "Waktu: "+ dateImages[carouselModel] + ", " + timeImages[carouselModel] }}</div>
-                </div>
-              </BCarouselSlide>
-            </BCarousel>
-            
-            <div v-else-if="props.images.length === 1" class="single-image-preview">
-              <div class="single-image-inner" :style="{ aspectRatio: innerAspectRatio }">
-                <img :src="props.images[0]" alt="Preview image" />
-                <div v-if="props.timeImages && props.dateImages" class="timestamp flex content-between">
-                  <div class="uploader"> {{ "Diambil oleh: " + props.uploader }}</div>
-                  <div class="date-time"> {{ "Waktu: "+ dateImages[0] + ", " + timeImages[0] }}</div>
-                </div>
-              </div>
+      <div>
+        <BCarousel
+          v-if="props.images.length > 1"
+          no-hover-pause
+          v-model="carouselModel"
+          id="carousel-mobile"
+          :key="model"
+          :interval="props.interval"
+          ride="carousel"      
+          controls
+          :img-width="532"
+          :img-height="carouselImgHeight">
+          <BCarouselSlide v-for="(imgSrc, index) in props.images" :key="index" :img-src="imgSrc">
+            <div v-if="props.timeImages && props.dateImages" class="timestamp flex content-between">
+              <div class="uploader"> {{ "Diambil oleh: " + props.uploader }}</div>
+              <div class="date-time"> {{ "Waktu: "+ dateImages[carouselModel] + ", " + timeImages[carouselModel] }}</div>
             </div>
+          </BCarouselSlide>
+        </BCarousel>
+        
+        <div v-else-if="props.images.length === 1" class="single-image-preview">
+          <div class="single-image-inner" :style="{ aspectRatio: innerAspectRatio }">
+            <img :src="props.images[0]" alt="Preview image" />
+            <div v-if="props.timeImages && props.dateImages" class="timestamp flex content-between">
+              <div class="uploader"> {{ "Diambil oleh: " + props.uploader }}</div>
+              <div class="date-time"> {{ "Waktu: "+ dateImages[0] + ", " + timeImages[0] }}</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <template #footer>
@@ -237,13 +250,51 @@ const carouselImgHeight = computed(() => {
   .modal-slider-component.mobile{
     .offcanvas-body{
       padding-top: 1rem !important;
+      padding-inline: 0 !important;
+      padding-bottom: 1rem !important;
     }
 
      .title-offcanvas {
-       font-size: var(--g-kit-font-size-lambda);
        margin-bottom: 0rem;
        align-items: center;
        width: 100%;
+    }
+
+    .carousel-inner .carousel-item {
+      padding-inline: 1rem;
+      height: auto !important;
+      max-height: 80vh;
+      img {
+        height: auto !important;
+        max-height: 70vh;
+        width: 100%;
+      }
+    }
+
+    .single-image-preview {
+      .single-image-inner {
+        height: auto;
+        width: 100%;
+        img {
+          height: 100%;
+          width: 100%;
+          display: block;
+        }
+      }
+    }
+
+    &.is-whitespace-ratio {
+      .single-image-preview {
+        .single-image-inner {
+          height: calc(100vw - 2rem);
+          max-height: calc(100vw - 2rem);
+          img {
+            object-fit: contain !important;
+            height: 100%;
+            max-height: calc(100vw - 2rem);
+          }
+        }
+      }
     }
   }
 
@@ -361,15 +412,27 @@ const carouselImgHeight = computed(() => {
       padding-inline: 0;
     }
 
-    .modal-slider-footer{
+    .modal-slider-footer {
       flex-direction: column;
+      width: 100%;
+      gap: 0.75rem !important;
+
+      > * {
+        flex: 1 1 0% !important;
+        width: 100% !important;
+      }
+
+      .btn {
+        flex: 1 1 0% !important;
+        width: 100% !important;
+      }
     }
 
-    @media screen and (min-width: 576px){
-     .modal-slider-footer {
-       flex-direction: row;
+    @media screen and (min-width: 576px) {
+      .modal-slider-footer {
+        flex-direction: row;
+      }
     }
-}
 
 
   }
@@ -379,9 +442,8 @@ const carouselImgHeight = computed(() => {
     }
   }
 
-  // Khusus ketika aspect ratio 3:2, 2:3, atau KTP: tampilkan whitespace jika gambar tidak sesuai ukuran, jangan crop (contain)
-  .modal-slider-component.is-whitespace-ratio,
-  .modal-slider-component.is-ratio-3-2 {
+  // Khusus ketika whitespace aktif: tampilkan whitespace jika gambar tidak sesuai ukuran, jangan crop (contain)
+  .modal-slider-component.is-whitespace-ratio {
     .carousel-inner {
       .carousel-item {
         background-color: var(--g-kit-white, #ffffff) !important;
@@ -416,7 +478,7 @@ const carouselImgHeight = computed(() => {
         align-items: center;
         justify-content: center;
         background-color: var(--g-kit-white, #ffffff);
-        max-height: 532px;
+        height: 532px;
         margin: 0 auto;
 
         img {
@@ -458,9 +520,8 @@ const carouselImgHeight = computed(() => {
   .single-image-inner {
     border: 1px solid var(--g-kit-black-20);
     position: relative;
-    display: inline-block;
+    display: block;
     width: 100%;
-    max-height: 532px;
     margin: 0 auto;
     border-radius: 0.75rem;
     overflow: hidden;
@@ -468,7 +529,6 @@ const carouselImgHeight = computed(() => {
     img {
       width: 100%;
       height: 100%;
-      max-height: 532px;
       display: block;
       object-fit: cover !important;
       border-radius: 0.75rem;
