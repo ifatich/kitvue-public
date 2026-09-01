@@ -20,6 +20,8 @@ import InputSearch from "./Input/InputSearch.vue";
 import InputSearchQR from "./Input/InputSearchQR.vue";
 import LineChart from "./Chart/LineChart.vue";
 import previewFilledImage from "@/assets/images/image-banner1.png";
+import whatsappIcon from "@/assets/images/whatsapp.svg";
+import logoPegadaian from "@/assets/images/logo-pegadaian.svg";
 
 const testValue = ref("test value");
 const { scrollTo } = useScrollTo();
@@ -1309,10 +1311,10 @@ export default {
           { title: "Kondisi", value: "Baik" },
         ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=1", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=2", dateImages: "13 Jan 2024", timeImages: "12:00" },
-          { src: "https://picsum.photos/200/150?image=2", dateImages: "14 Jan 2024", timeImages: "11:00" },
-          { src: "https://picsum.photos/200/150?image=2", dateImages: "15 Jan 2024", timeImages: "10:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "13 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "14 Jan 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Jan 2024", timeImages: "10:00" },
         ],
       },
       {
@@ -1325,8 +1327,8 @@ export default {
           { title: "Kondisi", value: "Seperti Baru" },
         ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=3", dateImages: "16 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=4", dateImages: "17 Jan 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "16 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "17 Jan 2024", timeImages: "11:00" },
         ]
       },
       {
@@ -1339,8 +1341,8 @@ export default {
           { title: "Kondisi", value: "Bekas, Baik" },
         ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=5", dateImages: "18 Jan 2024", timeImages: "09:00" },
-          { src: "https://picsum.photos/200/150?image=6", dateImages: "19 Jan 2024", timeImages: "10:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "18 Jan 2024", timeImages: "09:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "19 Jan 2024", timeImages: "10:00" },
         ]
       },
       {
@@ -1353,8 +1355,8 @@ export default {
           { title: "Kondisi", value: "Baik" },
         ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=7", dateImages: "15 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=8", dateImages: "15 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Jan 2024", timeImages: "12:00" },
         ]
       },
       {
@@ -1367,8 +1369,8 @@ export default {
           { title: "Kondisi", value: "Baik" },
         ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=9", dateImages: "16 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=10", dateImages: "16 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "16 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=800", dateImages: "16 Jan 2024", timeImages: "12:00" },
         ]
       }
        ],
@@ -1397,8 +1399,8 @@ export default {
             { title: "Tahun", value: "2021" },
           ],
           fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=3", dateImages: "10 Feb 2024", timeImages: "09:30" },
-            { src: "https://picsum.photos/200/150?image=4", dateImages: "10 Feb 2024", timeImages: "09:45" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "10 Feb 2024", timeImages: "09:30" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "10 Feb 2024", timeImages: "09:45" },
           ],
         },
         {
@@ -1411,8 +1413,8 @@ export default {
             { title: "Kondisi", value: "Sangat Baik" },
           ],
            fotoJaminan:  [
-            { src: "https://picsum.photos/200/150?image=5", dateImages: "15 Mar 2024", timeImages: "14:20" },
-            { src: "https://picsum.photos/200/150?image=6", dateImages: "15 Mar 2024", timeImages: "14:25" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Mar 2024", timeImages: "14:20" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Mar 2024", timeImages: "14:25" },
           ],
         },
         {
@@ -1429,22 +1431,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
            fotoJaminan:  [
-            { src: "https://picsum.photos/200/150?image=1", dateImages: "12 Jan 2024", timeImages: "13:00" },
-            { src: "https://picsum.photos/200/150?image=2", dateImages: "12 Jan 2024", timeImages: "12:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
           ],
         },
       ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=3", dateImages: "10 Feb 2024", timeImages: "09:30" },
-          { src: "https://picsum.photos/200/150?image=4", dateImages: "10 Feb 2024", timeImages: "09:45" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "10 Feb 2024", timeImages: "09:30" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "10 Feb 2024", timeImages: "09:45" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.000" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.000" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=1", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=2", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1476,22 +1478,22 @@ export default {
             
           ],
            fotoJaminan:  [
-            { src: "https://picsum.photos/200/150?image=5", dateImages: "15 Mar 2024", timeImages: "14:20" },
-            { src: "https://picsum.photos/200/150?image=6", dateImages: "15 Mar 2024", timeImages: "14:25" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Mar 2024", timeImages: "14:20" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Mar 2024", timeImages: "14:25" },
           ],
         },
       ],
         fotoJaminan:  [
-          { src: "https://picsum.photos/200/150?image=5", dateImages: "15 Mar 2024", timeImages: "14:20" },
-          { src: "https://picsum.photos/200/150?image=6", dateImages: "15 Mar 2024", timeImages: "14:25" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Mar 2024", timeImages: "14:20" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "15 Mar 2024", timeImages: "14:25" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.000" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.000" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=1", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=2", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1514,22 +1516,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
             fotoJaminan:  [
-            { src: "https://picsum.photos/200/150?image=1", dateImages: "12 Jan 2024", timeImages: "13:00" },
-            { src: "https://picsum.photos/200/150?image=2", dateImages: "12 Jan 2024", timeImages: "12:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
           ],
         },
       ],
         fotoJaminan:  [
-          { src: "https://picsum.photos/200/150?image=1", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=2", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.000" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.000" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=1", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=2", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1548,22 +1550,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
           fotoJaminan:  [
-            { src: "https://picsum.photos/200/150?image=7", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=8", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
       ],
         fotoJaminan:  [
-          { src: "https://picsum.photos/200/150?image=7", dateImages: "20 Apr 2024", timeImages: "11:00" },
-          { src: "https://picsum.photos/200/150?image=8", dateImages: "20 Apr 2024", timeImages: "11:05" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.001" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.001" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=3", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=4", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1582,22 +1584,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
            fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=13", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=14", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=803", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=804", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
       ],
       fotoJaminan: [
-        { src: "https://picsum.photos/200/150?image=13", dateImages: "20 Apr 2024", timeImages: "11:00" },
-        { src: "https://picsum.photos/200/150?image=14", dateImages: "20 Apr 2024", timeImages: "11:05" },
+        { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=803", dateImages: "20 Apr 2024", timeImages: "11:00" },
+        { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=804", dateImages: "20 Apr 2024", timeImages: "11:05" },
       ],
       hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.002" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.002" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=5", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=6", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1616,22 +1618,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
           fotoJaminan:   [
-            { src: "https://picsum.photos/200/150?image=19", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=20", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=809", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
       ],
         fotoJaminan:   [
-          { src: "https://picsum.photos/200/150?image=19", dateImages: "20 Apr 2024", timeImages: "11:00" },
-          { src: "https://picsum.photos/200/150?image=20", dateImages: "20 Apr 2024", timeImages: "11:05" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=809", dateImages: "20 Apr 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.003" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.003" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=7", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=8", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1650,8 +1652,8 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
           fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
         {
@@ -1664,8 +1666,8 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
            fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
         {
@@ -1678,8 +1680,8 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
           fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
         {
@@ -1692,8 +1694,8 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
            fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
         {
@@ -1706,22 +1708,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
           fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
       ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-          { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.004" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.004" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=9", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=10", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=800", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1740,22 +1742,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
            fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
       ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-          { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.005" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.005" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=9", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=10", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=800", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1774,22 +1776,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
           fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
       ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-          { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.005" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.005" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=9", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=10", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=800", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1808,22 +1810,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
            fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
       ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-          { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.005" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.005" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=9", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=10", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
       {
@@ -1842,22 +1844,22 @@ export default {
             { title: "Kondisi", value: "Baik" },
           ],
           fotoJaminan: [
-            { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-            { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+            { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
           ],
         },
       ],
         fotoJaminan: [
-          { src: "https://picsum.photos/200/150?image=25", dateImages: "20 Apr 2024", timeImages: "11:00" },
-          { src: "https://picsum.photos/200/150?image=26", dateImages: "20 Apr 2024", timeImages: "11:05" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "20 Apr 2024", timeImages: "11:05" },
         ],
         hasilPemeriksaan: [
           { title: "Taksiran", value: "Rp 22.400.005" },
           { title: "Taksiran Pemeriksa", value: "Rp 22.400.005" },
         ],
         fotoBuktiPemeriksaan : [
-          { src: "https://picsum.photos/200/150?image=9", dateImages: "12 Jan 2024", timeImages: "13:00" },
-          { src: "https://picsum.photos/200/150?image=10", dateImages: "12 Jan 2024", timeImages: "12:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "13:00" },
+          { src: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&auto=format&fit=crop&q=80", dateImages: "12 Jan 2024", timeImages: "12:00" },
         ],
       },
     ],
@@ -2399,9 +2401,9 @@ export default {
               <InputSmallText
                 id="13"
                 title="Input Small Text"
-                icon="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
-                iconLabel="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
-                iconRight="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
+                :icon="whatsappIcon"
+                :iconLabel="whatsappIcon"
+                :iconRight="whatsappIcon"
                 required=""
                 type="number"
               />
@@ -3132,9 +3134,9 @@ export default {
               <InputSmallText
                 id="143"
                 title="Input Small Text II"
-                icon="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
-                iconLabel="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
-                iconRight="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/640px-WhatsApp_icon.png"
+                :icon="whatsappIcon"
+                :iconLabel="whatsappIcon"
+                :iconRight="whatsappIcon"
                 type="date"
                 required=""
               />
@@ -3198,18 +3200,408 @@ export default {
           </div>
         </div>
 
-        <div class="col-lg-6 mt-4">
+        <div class="col-12 mt-4">
           <div class="card">
             <div class="card-header">
-              <h5>ImageView</h5>
+              <h5>ImageView — Semua Varian Aspect Ratio</h5>
               <p class="mb-0">
-               Ini adalah component image view
+                Komponen ImageView mendukung aspect ratio preset: <code>3:2</code>, <code>4:3</code>, <code>16:9</code>, <code>21:9</code>, <code>1:1</code>, <code>9:16</code>, <code>3:4</code>, <code>2:3</code>, <code>ktp</code>, serta custom ratio. Klik gambar untuk membuka modal preview dengan timestamp.
               </p>
             </div>
-            <div class="card-body flex">
-              <ImageView title="Foto Pemandangan" img-src="https://picsum.photos/1024/480/?image=58" img-alt="Gambar Pemandangan"/>
-              <ImageView title="Foto Pemandangan" img-broken img-src="https://picsum.photos/1024/480/?image=58" img-alt="Gambar Pemandangan"/>
-              <ImageView title="Foto Pemandangan" img-alt="Gambar Pemandangan"/>
+            <div class="card-body">
+
+              <!-- Landscape Variants -->
+              <p class="fw-bold mb-2 mt-2">📐 Landscape Ratios</p>
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <ImageView
+                    title="3:2 — Classic Photo"
+                    aspect-ratio="3:2"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1200&h=800&auto=format&fit=crop&q=85"
+                    img-alt="Pantai 3:2"
+                    previewable
+                    show-zoom-icon
+                    uploader="P12345"
+                    date="12 Jan 2024"
+                    time="13:00"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <ImageView
+                    title="4:3 — Standard"
+                    aspect-ratio="4:3"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=900&auto=format&fit=crop&q=85"
+                    img-alt="Alam 4:3"
+                    previewable
+                    show-zoom-icon
+                    uploader="Admin"
+                    date="20 Mar 2024"
+                    time="09:15"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <ImageView
+                    title="16:9 — Widescreen"
+                    aspect-ratio="16:9"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=1920&h=1080&auto=format&fit=crop&q=85"
+                    img-alt="Pemandangan 16:9"
+                    previewable
+                    show-zoom-icon
+                  />
+                </div>
+                <div class="col-md-12">
+                  <ImageView
+                    title="21:9 — Ultrawide / Cinematic"
+                    aspect-ratio="21:9"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=2100&h=900&auto=format&fit=crop&q=85"
+                    img-alt="Cinematic 21:9"
+                    previewable
+                    show-zoom-icon
+                  />
+                </div>
+              </div>
+
+              <!-- Portrait Variants -->
+              <p class="fw-bold mb-2">📐 Portrait & Square Ratios</p>
+              <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                  <ImageView
+                    title="1:1 — Square"
+                    aspect-ratio="1:1"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&h=800&auto=format&fit=crop&q=85"
+                    img-alt="Foto 1:1"
+                    previewable
+                    show-zoom-icon
+                    uploader="Admin Cabang"
+                    date="14 Feb 2024"
+                    time="10:30"
+                  />
+                </div>
+                <div class="col-6 col-md-3">
+                  <ImageView
+                    title="9:16 — Story / Portrait"
+                    aspect-ratio="9:16"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=900&h=1600&auto=format&fit=crop&q=85"
+                    img-alt="Story 9:16"
+                    previewable
+                    show-zoom-icon
+                  />
+                </div>
+                <div class="col-6 col-md-3">
+                  <ImageView
+                    title="3:4 — Portrait"
+                    aspect-ratio="3:4"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&h=1200&auto=format&fit=crop&q=85"
+                    img-alt="Portrait 3:4"
+                    previewable
+                    show-zoom-icon
+                  />
+                </div>
+                <div class="col-6 col-md-3">
+                  <ImageView
+                    title="2:3 — Tall Portrait"
+                    aspect-ratio="2:3"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&h=1200&auto=format&fit=crop&q=85"
+                    img-alt="Portrait 2:3"
+                    previewable
+                    show-zoom-icon
+                  />
+                </div>
+              </div>
+
+              <!-- Special / States -->
+              <p class="fw-bold mb-2">🪪 Special Ratio & States</p>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <ImageView
+                    title="KTP — 85.6:54"
+                    aspect-ratio="ktp"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=856&h=540&auto=format&fit=crop&q=85"
+                    img-alt="Kartu Identitas KTP"
+                    previewable
+                    show-zoom-icon
+                  />
+                </div>
+                <div class="col-md-4">
+                  <ImageView
+                    title="Empty State (3:2)"
+                    aspect-ratio="3:2"
+                    fluid
+                    img-src=""
+                    img-alt="Empty"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <ImageView
+                    title="Broken State (3:2)"
+                    aspect-ratio="3:2"
+                    fluid
+                    img-broken
+                    img-src="https://invalid-broken-url.com/nonexistent.png"
+                    img-alt="Broken"
+                  />
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ImageView Usage Cases -->
+        <div class="col-12 mt-4">
+          <div class="card">
+            <div class="card-header">
+              <h5>ImageView — Kasus Penggunaan</h5>
+              <p class="mb-0">
+                Tiga kasus umum: tanpa info tambahan, dengan timestamp, dan dengan footer action di dalam modal.
+              </p>
+            </div>
+            <div class="card-body">
+              <div class="row g-4">
+
+                <!-- Case 1: Basic — no timestamp, no footer -->
+                <div class="col-md-4">
+                  <p class="fw-semibold mb-2 small text-uppercase text-muted">📷 Basic — Tanpa Timestamp</p>
+                  <ImageView
+                    title="Foto Lokasi"
+                    aspect-ratio="3:2"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&h=800&auto=format&fit=crop&q=85"
+                    img-alt="Foto Lokasi"
+                    previewable
+                    show-zoom-icon
+                  />
+                  <p class="mt-2 small text-muted">
+                    Hanya menampilkan gambar. Klik untuk preview fullscreen tanpa informasi tambahan.
+                  </p>
+                </div>
+
+                <!-- Case 2: With timestamp -->
+                <div class="col-md-4">
+                  <p class="fw-semibold mb-2 small text-uppercase text-muted">🕐 Dengan Timestamp</p>
+                  <ImageView
+                    title="Foto Jaminan Emas"
+                    aspect-ratio="3:2"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1200&h=800&auto=format&fit=crop&q=85"
+                    img-alt="Foto Jaminan Emas"
+                    previewable
+                    show-zoom-icon
+                    uploader="P12345"
+                    date="31 Agu 2024"
+                    time="09:45"
+                  />
+                  <p class="mt-2 small text-muted">
+                    Timestamp (uploader + waktu) hanya tampil di dalam modal preview, bukan pada thumbnail.
+                  </p>
+                </div>
+
+                <!-- Case 3: With footer slot -->
+                <div class="col-md-4">
+                  <p class="fw-semibold mb-2 small text-uppercase text-muted">🔧 Dengan Footer Action</p>
+                  <ImageView
+                    title="Dokumen KTP"
+                    aspect-ratio="ktp"
+                    fluid
+                    img-src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&auto=format&fit=crop&q=80"
+                    img-alt="Dokumen KTP"
+                    previewable
+                    show-zoom-icon
+                    uploader="CS-002 / Rina"
+                    date="10 Juli 2024"
+                    time="14:20 WIB"
+                  >
+                    <template #footer="{ hide }">
+                      <Button class="me-2 mb-2" type="neutral" label="Tolak Dokumen" size="md" @click="hide" />
+                      <Button class="me-2 mb-2" type="primary" label="Verifikasi" size="md" @click="hide" />
+                    </template>
+                  </ImageView>
+                  <p class="mt-2 small text-muted">
+                    Slot <code>#footer</code> menambahkan tombol aksi di bawah modal. Contoh: verifikasi atau tolak dokumen.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ImageView Whitespace Modal Preview Cases (3:2, KTP, 2:3) -->
+        <div class="col-12 mt-4">
+          <div class="card">
+            <div class="card-header bg-light">
+              <h5 class="mb-1">ImageView — Preview Modal Whitespace (Rasio 3:2, KTP, dan 2:3)</h5>
+              <p class="mb-0 text-muted small">
+                Ketika modal preview menggunakan rasio <strong>3:2</strong>, <strong>KTP</strong>, atau <strong>2:3</strong> dan sumber gambar memiliki orientasi / aspek rasio berbeda (misal portrait di modal landscape atau sebaliknya), modal akan menampilkan <strong>white space (tidak crop / fit paksa)</strong> agar seluruh gambar terlihat utuh.
+              </p>
+            </div>
+            <div class="card-body">
+              <div class="row g-4">
+
+                <!-- Case 1: Modal Rasio 3:2 dengan Foto Portrait (3:4 / 9:16) -->
+                <div class="col-md-4">
+                  <div class="p-3 border rounded-3 h-100 bg-white">
+                    <span class="badge bg-success mb-2">Kasus 1: Rasio 3:2</span>
+                    <p class="fw-semibold mb-1">Foto Portrait dalam Modal 3:2</p>
+                    <p class="small text-muted mb-3">
+                      Sumber gambar bertipe portrait (tinggi). Saat di-klik preview, gambar tidak akan terpotong dan sisi kiri-kanan akan memiliki <strong>white space</strong>.
+                    </p>
+                    <ImageView
+                      title="Foto Dokumen Portrait"
+                      aspect-ratio="3:2"
+                      fluid
+                      img-src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&h=900&auto=format&fit=crop&q=85"
+                      img-alt="Portrait Photo"
+                      previewable
+                      show-zoom-icon
+                      uploader="Petugas Penaksir 01"
+                      date="01 Sep 2026"
+                      time="10:15 WIB"
+                    />
+                  </div>
+                </div>
+
+                <!-- Case 2: Modal Rasio KTP (85.6:54) dengan Foto Bebas / Square -->
+                <div class="col-md-4">
+                  <div class="p-3 border rounded-3 h-100 bg-white">
+                    <span class="badge bg-primary mb-2">Kasus 2: Rasio KTP</span>
+                    <p class="fw-semibold mb-1">Foto Persegi/Square dalam Modal KTP</p>
+                    <p class="small text-muted mb-3">
+                      Sumber gambar rasio 1:1. Saat di-preview dalam modal rasio KTP, gambar ditampilkan utuh dengan <strong>white space</strong> di samping tanpa terpotong.
+                    </p>
+                    <ImageView
+                      title="Dokumen Kartu Identitas"
+                      aspect-ratio="ktp"
+                      fluid
+                      img-src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&h=800&auto=format&fit=crop&q=85"
+                      img-alt="KTP Card Ratio"
+                      previewable
+                      show-zoom-icon
+                      uploader="CS Cabang Kramat"
+                      date="01 Sep 2026"
+                      time="11:30 WIB"
+                    />
+                  </div>
+                </div>
+
+                <!-- Case 3: Modal Rasio 2:3 (Portrait) dengan Foto Landscape (16:9 / 3:2) -->
+                <div class="col-md-4">
+                  <div class="p-3 border rounded-3 h-100 bg-white">
+                    <span class="badge bg-warning text-dark mb-2">Kasus 3: Rasio 2:3</span>
+                    <p class="fw-semibold mb-1">Foto Landscape dalam Modal 2:3</p>
+                    <p class="small text-muted mb-3">
+                      Sumber gambar landscape lebar (16:9). Saat di-preview dalam modal 2:3 (portrait), gambar utuh dengan <strong>white space</strong> di atas dan bawah.
+                    </p>
+                    <ImageView
+                      title="Foto Bangunan Jaminan"
+                      aspect-ratio="2:3"
+                      fluid
+                      img-src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200&h=675&auto=format&fit=crop&q=85"
+                      img-alt="Landscape Photo in 2:3"
+                      previewable
+                      show-zoom-icon
+                      uploader="Surveyor Lapangan"
+                      date="01 Sep 2026"
+                      time="14:00 WIB"
+                    />
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ImageView Mode Preview Prop (Trigger 1:1 120x120px, Modal follows aspect-ratio) -->
+        <div class="col-12 mt-4">
+          <div class="card">
+            <div class="card-header bg-light">
+              <h5 class="mb-1">ImageView — Mode Prop <code>preview</code> (Trigger 1:1 120x120px)</h5>
+              <p class="mb-0 text-muted small">
+                Ketika prop <code>preview</code> diaktifkan, thumbnail trigger otomatis berukuran tetap <strong>120 &times; 120 px (rasio 1:1)</strong>, namun saat diklik modal preview-nya tetap menyesuaikan dengan <code>aspect-ratio</code> yang ditentukan (misal 3:2, KTP, atau 2:3).
+              </p>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-4 align-items-start">
+
+                <!-- Preview Mode 1: aspect-ratio 3:2 -->
+                <div class="p-3 border rounded-3 bg-white text-center">
+                  <span class="badge bg-success mb-2">Modal: 3:2</span>
+                  <p class="small text-muted mb-2">Trigger 120x120 &rarr; Modal 3:2</p>
+                  <ImageView
+                    title="Foto Jaminan"
+                    preview
+                    aspect-ratio="3:2"
+                    img-src="https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1200&h=800&auto=format&fit=crop&q=85"
+                    img-alt="Foto Jaminan 3:2"
+                    show-zoom-icon
+                    uploader="Petugas Penaksir"
+                    date="01 Sep 2026"
+                    time="10:00 WIB"
+                  />
+                </div>
+
+                <!-- Preview Mode 2: aspect-ratio ktp -->
+                <div class="p-3 border rounded-3 bg-white text-center">
+                  <span class="badge bg-primary mb-2">Modal: KTP</span>
+                  <p class="small text-muted mb-2">Trigger 120x120 &rarr; Modal KTP</p>
+                  <ImageView
+                    title="Foto KTP"
+                    preview
+                    aspect-ratio="ktp"
+                    img-src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&auto=format&fit=crop&q=80"
+                    img-alt="Foto KTP"
+                    show-zoom-icon
+                    uploader="CS Cabang"
+                    date="01 Sep 2026"
+                    time="11:15 WIB"
+                  />
+                </div>
+
+                <!-- Preview Mode 3: aspect-ratio 2:3 (portrait) -->
+                <div class="p-3 border rounded-3 bg-white text-center">
+                  <span class="badge bg-warning text-dark mb-2">Modal: 2:3</span>
+                  <p class="small text-muted mb-2">Trigger 120x120 &rarr; Modal 2:3</p>
+                  <ImageView
+                    title="Dokumen Portrait"
+                    preview
+                    aspect-ratio="2:3"
+                    img-src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&h=900&auto=format&fit=crop&q=85"
+                    img-alt="Foto Portrait 2:3"
+                    show-zoom-icon
+                    uploader="Surveyor"
+                    date="01 Sep 2026"
+                    time="13:45 WIB"
+                  />
+                </div>
+
+                <!-- Preview Mode 4: aspect-ratio 16:9 -->
+                <div class="p-3 border rounded-3 bg-white text-center">
+                  <span class="badge bg-secondary mb-2">Modal: 16:9</span>
+                  <p class="small text-muted mb-2">Trigger 120x120 &rarr; Modal 16:9</p>
+                  <ImageView
+                    title="Lokasi Agunan"
+                    preview
+                    aspect-ratio="16:9"
+                    img-src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&h=800&auto=format&fit=crop&q=85"
+                    img-alt="Lokasi Agunan 16:9"
+                    show-zoom-icon
+                    uploader="Surveyor 02"
+                    date="01 Sep 2026"
+                    time="15:30 WIB"
+                  />
+                </div>
+
+              </div>
             </div>
           </div>
         </div>
@@ -4050,10 +4442,10 @@ export default {
                 :persistent="true"
                 :centered="true"
                 :images="[
-                  'https://picsum.photos/1024/480/?image=70',
-                  'https://picsum.photos/1024/480/?image=71',
-                  'https://picsum.photos/1024/480/?image=72',
-                  'https://picsum.photos/1024/480/?image=73',
+                  'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800&auto=format&fit=crop&q=80',
+                  'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&auto=format&fit=crop&q=80',
+                  'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&auto=format&fit=crop&q=80',
+                  'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&auto=format&fit=crop&q=80',
                 ]"
                 :date-images="[
                   `12 Jan 2024`, `12 Feb 2024`, `12 Mar 2024`, `12 Apr 2024`
@@ -4087,7 +4479,7 @@ export default {
                 :persistent="true"
                 :centered="true"
                 :images="[
-                  'https://picsum.photos/1024/480/?image=70'
+                  'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800&auto=format&fit=crop&q=80'
                 ]"
                 :date-images="[
                   `12 Jan 2024`

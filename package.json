@@ -7,7 +7,8 @@
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "deploy:public": "pnpm build-storybook && cd storybook-static && touch .nojekyll && mkdir -p .github/workflows && cp ../.github-pages-workflow.yml .github/workflows/deploy.yml 2>/dev/null || true && git add -A && git commit -m 'deploy: update public storybook build' && git push origin main"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
