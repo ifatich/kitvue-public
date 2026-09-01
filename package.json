@@ -8,7 +8,7 @@
     "lint": "vue-cli-service lint",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "deploy:public": "pnpm build-storybook && cd storybook-static && touch .nojekyll && mkdir -p .github/workflows && cp ../.github-pages-workflow.yml .github/workflows/deploy.yml 2>/dev/null || true && git add -A && git commit -m 'deploy: update public storybook build' && git push origin main"
+    "deploy:public": "pnpm build-storybook && touch storybook-static/.nojekyll && mkdir -p storybook-static/.github/workflows && cp .github-pages-workflow.yml storybook-static/.github/workflows/deploy.yml && git -C storybook-static init && git -C storybook-static branch -M main && (git -C storybook-static remote remove public 2>/dev/null || true) && git -C storybook-static remote add public https://github.com/ifatich4/ifatich4.github.io.git && git -C storybook-static add -A && (git -C storybook-static commit -m 'deploy: update public storybook build' || true) && git -C storybook-static push public main --force"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
