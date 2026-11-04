@@ -80,16 +80,16 @@ const props = defineProps({
     default: 'DD / MM / YYYY'
   },
   minStartDate: {
-    type: Date,
+    type: [Date, String],
   },
   maxStartDate: {
-    type: Date,
+    type: [Date, String],
   },
   minEndDate: {
-    type: Date,
+    type: [Date, String],
   },
   maxEndDate: {
-    type: Date,
+    type: [Date, String],
   },
   flexWidth: {
       type: Boolean,
@@ -135,21 +135,53 @@ const props = defineProps({
   }
 })
 
+const formatDateString = (val) => {
+  if (!val) return null
+  if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+    return val
+  }
+  const date = val instanceof Date ? val : new Date(val)
+  if (isNaN(date.getTime())) return null
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+const parseDateValue = (val) => {
+  if (!val) return null
+  if (val instanceof Date) return val
+  if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+    const [year, month, day] = val.split('-').map(Number)
+    return new Date(year, month - 1, day)
+  }
+  const date = new Date(val)
+  return isNaN(date.getTime()) ? null : date
+}
+
 const minEndDate = computed(() => {
-  if (props.minEndDate && props.minEndDate > new Date(startDate.value)) {
-    return props.minEndDate
-  } else if (startDate.value) {
-    return new Date(startDate.value)
+  const propMinEnd = parseDateValue(props.minEndDate)
+  const curStart = parseDateValue(startDate.value)
+  if (propMinEnd && curStart) {
+    return formatDateString(propMinEnd.getTime() > curStart.getTime() ? propMinEnd : curStart)
+  } else if (propMinEnd) {
+    return formatDateString(propMinEnd)
+  } else if (curStart) {
+    return formatDateString(curStart)
   } else {
     return null
   }
 })
 
 const maxStartDate = computed(() => {
-  if (props.maxStartDate && props.maxStartDate < new Date(endDate.value)) {
-    return props.maxStartDate
-  } else if (endDate.value) {
-    return new Date(endDate.value)
+  const propMaxStart = parseDateValue(props.maxStartDate)
+  const curEnd = parseDateValue(endDate.value)
+  if (propMaxStart && curEnd) {
+    return formatDateString(propMaxStart.getTime() < curEnd.getTime() ? propMaxStart : curEnd)
+  } else if (propMaxStart) {
+    return formatDateString(propMaxStart)
+  } else if (curEnd) {
+    return formatDateString(curEnd)
   } else {
     return null
   }
