@@ -1,6 +1,6 @@
 <script setup>
     /* eslint-disable */
-    import { ref, defineEmits, defineOptions, defineModel, defineProps, computed, watch, reactive, onMounted, nextTick } from 'vue'
+    import { ref, computed, watch, reactive, onMounted, nextTick } from 'vue'
     import Button from '../Button/Button.vue'
     import { BModal, BOffcanvas } from 'bootstrap-vue-next'
     import blankImage from '../../assets/images/blank_img.svg'
