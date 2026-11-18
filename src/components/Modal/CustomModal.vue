@@ -1,5 +1,4 @@
 <script setup>
-import { defineProps, defineModel } from 'vue'
 import { BModal } from 'bootstrap-vue-next'
 
 const props = defineProps({

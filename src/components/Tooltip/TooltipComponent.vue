@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, ref, computed } from "vue";
+import { ref, computed } from "vue";
 import { BTooltip } from 'bootstrap-vue-next';
 
 const props = defineProps({
