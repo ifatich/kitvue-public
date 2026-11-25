@@ -101,6 +101,7 @@ import ModalSlider from "../Modal/ModalSlider.vue";
 
 export default {
     name: "FilePickerSM",
+    emits: ["input"],
     components: {
         LoadAnimate,
         ModalSlider,
@@ -111,7 +112,7 @@ export default {
             default: () => Math.random().toString(36).substring(2, 9),
         },
         file: {
-            type: [File, Object, Array],
+            type: [File, Object, Array, String],
         },
         maxSize: {
             type: Number,

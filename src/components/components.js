@@ -42,6 +42,11 @@ import DropdownItem from './Dropdown/DropdownItem.vue';
 import DeleteIcon from './Icons/DeleteFill.vue';
 import InputSearch from './Input/InputSearch.vue';
 import ImageView from './Image/ImageView.vue';
+import ModalBottomSheet from './Modal/ModalBottomSheet.vue';
+import ProductSelectionModal from './Modal/ProductSelectionModal.vue';
+import CustomModal from './Modal/CustomModal.vue';
+import TrackingStatus from './TrackingStatus/TrackingStatus.vue';
+import ModalTrackingStatus from './TrackingStatus/ModalTrackingStatus.vue';
 
 export default {
     Accordion,
@@ -87,5 +92,10 @@ export default {
     Badge,
     DropdownGroupItem,
     DropdownItem,
-    ImageView
+    ImageView,
+    ModalBottomSheet,
+    ProductSelectionModal,
+    CustomModal,
+    TrackingStatus,
+    ModalTrackingStatus
 }

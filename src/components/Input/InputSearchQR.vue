@@ -55,6 +55,10 @@
 			type: Boolean,
 			default: true
 		},
+        placeholder: {
+			type: String,
+			default: ''
+		},
 	})
 
     const filterNumericInput = (value) => {

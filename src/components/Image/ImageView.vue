@@ -168,6 +168,11 @@ const props = defineProps({
         type: [String, Number],
         default: '',
     },
+    /** Alias untuk aspectRatio */
+    ratio: {
+        type: [String, Number],
+        default: '',
+    },
     /** Lebar kustom kontainer (contoh: '11.25rem', '240px', '100%', 240) */
     width: {
         type: [String, Number],
@@ -337,7 +342,7 @@ const effectiveModalRatio = computed(() => {
     if (props.modalRatio) {
         return props.modalRatio;
     }
-    const cleanRatio = String(props.aspect || props.aspectRatio || '').trim().toLowerCase();
+    const cleanRatio = String(props.aspect || props.aspectRatio || props.ratio || '').trim().toLowerCase();
 
     /** Preset map → exact CSS aspect-ratio value */
     const presetMap = {
@@ -419,7 +424,7 @@ const effectiveWhitespace = computed(() => {
  * Normalizes preset and custom aspect ratio values into valid CSS aspect-ratio values.
  */
 const normalizedAspectRatio = computed(() => {
-    const rawRatio = props.aspect || props.aspectRatio;
+    const rawRatio = props.aspect || props.aspectRatio || props.ratio;
     if (!rawRatio || rawRatio === 'auto') return 'auto';
     if (typeof rawRatio === 'number') return `${rawRatio}`;
 
@@ -539,6 +544,18 @@ const handleContainerClick = (event) => {
         });
     }
 };
+
+defineExpose({
+    openPreview: () => {
+        if (hasImage.value) {
+            isPreviewOpen.value = true;
+        }
+    },
+    closePreview: () => {
+        isPreviewOpen.value = false;
+    },
+    isPreviewOpen,
+});
 </script>
 
 <style lang="scss" scoped>

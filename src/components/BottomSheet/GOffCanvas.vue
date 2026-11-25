@@ -50,6 +50,10 @@ const props = defineProps({
 
 const isVisible = defineModel({ default: false })
 
+const hide = () => {
+  isVisible.value = false
+}
+
 
 </script>
 

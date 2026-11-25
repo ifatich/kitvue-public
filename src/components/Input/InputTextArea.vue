@@ -33,7 +33,7 @@ function toUppercaseString(val) {
 }
 
 const characterCount = computed(() => {
-  return props.modelValue ? props.modelValue.length : 0
+  return props.modelValue != null ? String(props.modelValue).length : 0
 })
 
 const textareaRef = ref(null)
@@ -75,7 +75,9 @@ watch(inputValue, () => {
         :style="props.variant === 'count' ? 'padding-bottom: 2rem;' : ''"
       >
       </textarea>
-      <div v-if="props.variant === 'count'" class="text-counter">  {{ characterCount }} / {{ props.maxLength }} </div>
+      <div v-if="props.variant === 'count'" class="text-counter">
+        {{ characterCount }}<template v-if="props.maxLength != null"> / {{ props.maxLength }}</template>
+      </div>
     </div>
     <div v-if="props.error" class="error-text mt-2">{{ error }}</div>
   </div>
@@ -87,18 +89,18 @@ watch(inputValue, () => {
     color: var(--g-kit-black-60);
   }
   .form-control {
-    max-height: 115px;
+    max-height: 120px;
     min-height: 80px;
     overflow-y: auto;
   }
   .form-control:hover:not(:disabled):not([readonly]):not(.is-invalid):not(.is-valid) {
-    box-shadow: 0 0 0 1px #00883e;
+    box-shadow: 0 0 0 1px var(--g-kit-lime-50);
     outline: none;
   }
   .text-counter {
     font-size: var(--g-kit-font-size-omega);
     line-height: var(--g-kit-line-height-omega);
-    color: #6c757d;
+    color: var(--g-kit-black-40);
 
     position: absolute;
     bottom: 11px;

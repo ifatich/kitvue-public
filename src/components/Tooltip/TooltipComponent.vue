@@ -49,19 +49,21 @@ const tooltipClass = computed(() => {
 </script>
 
 <template>
-    <span :id="tooltipId" class="tooltip-icon-wrapper" style="cursor: pointer; display: inline-flex;">
-        <img v-if="props.color === 'black'" src="../../assets/icon/tooltip/black.svg" alt="Info Icon"/>
-        <img v-else src="../../assets/icon/tooltip/white.svg" alt="Info Icon"/>
+    <span class="d-inline-flex align-items-center">
+        <span :id="tooltipId" class="tooltip-icon-wrapper" style="cursor: pointer; display: inline-flex;">
+            <img v-if="props.color === 'black'" src="../../assets/icon/tooltip/black.svg" alt="Info Icon"/>
+            <img v-else src="../../assets/icon/tooltip/white.svg" alt="Info Icon"/>
+        </span>
+        <BTooltip 
+            :target="tooltipId" 
+            :placement="props.placement"
+            :custom-class="tooltipClass"
+        >
+            <div :class="['tooltip-content', props.contentClass]">
+                <slot>{{ props.tooltipText }}</slot>
+            </div>
+        </BTooltip>
     </span>
-    <BTooltip 
-        :target="tooltipId" 
-        :placement="props.placement"
-        :custom-class="tooltipClass"
-    >
-        <div :class="['tooltip-content', props.contentClass]">
-            <slot>{{ props.tooltipText }}</slot>
-        </div>
-    </BTooltip>
 </template>
 
 <style lang="scss">

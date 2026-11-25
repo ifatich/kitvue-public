@@ -7,7 +7,7 @@
         :title="props.firstLabel"
         v-model="startDate"
         :placeholder="props.firstPlaceholder"
-        :min-date="props.minStartDate"
+        :min-date="minStartDate"
         :max-date="maxStartDate"
         :format-type="props.formatType"
         :alignment="props.firstAlignment"
@@ -23,7 +23,7 @@
         v-model="endDate"
         :placeholder="props.secondPlaceholder"
         :min-date="minEndDate"
-        :max-date="props.maxEndDate"
+        :max-date="maxEndDate"
         :format-type="props.formatType"
         :alignment="props.secondAlignment"
         @buttom-sheet-shown="handleOffcanvasToggle"
@@ -89,6 +89,12 @@ const props = defineProps({
     type: [Date, String],
   },
   maxEndDate: {
+    type: [Date, String],
+  },
+  minDate: {
+    type: [Date, String],
+  },
+  maxDate: {
     type: [Date, String],
   },
   flexWidth: {
@@ -159,8 +165,16 @@ const parseDateValue = (val) => {
   return isNaN(date.getTime()) ? null : date
 }
 
+const minStartDate = computed(() => {
+  return formatDateString(props.minStartDate || props.minDate)
+})
+
+const maxEndDate = computed(() => {
+  return formatDateString(props.maxEndDate || props.maxDate)
+})
+
 const minEndDate = computed(() => {
-  const propMinEnd = parseDateValue(props.minEndDate)
+  const propMinEnd = parseDateValue(props.minEndDate || props.minDate)
   const curStart = parseDateValue(startDate.value)
   if (propMinEnd && curStart) {
     return formatDateString(propMinEnd.getTime() > curStart.getTime() ? propMinEnd : curStart)
@@ -174,7 +188,7 @@ const minEndDate = computed(() => {
 })
 
 const maxStartDate = computed(() => {
-  const propMaxStart = parseDateValue(props.maxStartDate)
+  const propMaxStart = parseDateValue(props.maxStartDate || props.maxDate)
   const curEnd = parseDateValue(endDate.value)
   if (propMaxStart && curEnd) {
     return formatDateString(propMaxStart.getTime() < curEnd.getTime() ? propMaxStart : curEnd)

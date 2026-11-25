@@ -16,8 +16,8 @@
             <span v-for="ripple in ripples" :key="ripple.id" class="ripple"
                   :style="ripple.style" />
         </span>
-        <span :class="[checkboxTextClass, props.color && `label-disabled`]">
-            {{ label }}
+        <span v-if="label || $slots.default" :class="[checkboxTextClass, (props.disabled || props.color) && `label-disabled`]">
+            <slot>{{ label }}</slot>
         </span>
     </label>
 </template>
@@ -102,6 +102,14 @@ function createRipple(event) {
     display: inline-flex;
     align-items: center;
     cursor: pointer;
+    gap: 8px;
+    user-select: none;
+
+    &.disabled,
+    &:has(input:disabled) {
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
 
      .label-disabled {
         color: var(--g-kit-black-60);
@@ -144,7 +152,8 @@ function createRipple(event) {
         opacity: 0;
     }
 }
-.checkbox-label {
+.checkbox-label,
+.checkbox-text {
     font-size: 14px;
     color: #222;
 }

@@ -117,7 +117,7 @@ const selectDate = (day) => {
   }
 }
 const previousMonth = () => {
-  if (this.currentMonth > 1) {
+  if (currentMonth.value > 1) {
     currentMonth.value--
   } else {
     currentMonth.value = 12

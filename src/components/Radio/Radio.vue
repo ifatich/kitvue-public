@@ -174,14 +174,16 @@
         }
 
         .radio-column {
-            width: 50%;
+            flex: 1 1 0;
+            min-width: 0;
+            width: 100%;
         }
 
         label {
             cursor: pointer;
             display: flex;
             align-items: center;
-            padding: 16px;
+            padding: 14px 16px;
             border: 1px solid var(--g-kit-black-20);
             background-color: white;
             border-radius: 6px;
@@ -234,7 +236,9 @@
 
         .radio-text {
             min-width: 0;
-            word-break: break-word;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
     }
 

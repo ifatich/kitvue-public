@@ -3,12 +3,12 @@
     <div class="group-input">
         <label :for="id" class="form-label">
             {{ title }}
-            <img :src="require('../../assets/images/icon-info.svg')" />
+            <img :src="iconInfo" />
         </label>
 
         <div class="input-group rupiah custom-input-group-icon p-0 input-nominal-end">
             <input 
-                type="tel" :class="['form-control prevent-zero', { 'is-inval': localError }]" 
+                type="tel" :class="['form-control prevent-zero', { 'is-invalid': hasError, 'is-inval': hasError }]" 
                 :placeholder="placeholder || ['Masukkan ' + title.toLowerCase()]"
                 :aria-label="id" 
                 :aria-describedby="id"
@@ -20,13 +20,15 @@
             />
             <span class="input-group-text border-0">{{unit}}</span>
         </div>
-        <div :class="{ 'error-text': localError, 'mt-2': localError }" v-if="localError">
-           {{  errorMessage ||("Masukkan " + title.toLowerCase()) }} 
+        <div :class="{ 'error-text': hasError, 'mt-2': hasError }" v-if="hasError">
+           {{  errorMessage || ("Masukkan " + title.toLowerCase()) }} 
         </div>
     </div>
 </template>
 
 <script>
+    import iconInfo from "../../assets/images/icon-info.svg";
+
     export default {
         name: "InputNominalEnd",
         props: {
@@ -82,9 +84,15 @@
             }
         },
         data: () => ({
+            iconInfo,
             currentValue: "",
             localError: false,
         }),
+        computed: {
+            hasError() {
+                return Boolean(this.localError || this.error);
+            },
+        },
         watch: {
             currentValue(newVal) {
                 this.localError = this.required && !newVal;
@@ -120,7 +128,7 @@
     };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 
 .rupiah.custom-input-group-icon {
 

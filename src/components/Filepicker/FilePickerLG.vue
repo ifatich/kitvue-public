@@ -65,23 +65,41 @@
       v-else-if="fileName && !isImageMode && !activeLoading"
       class="custom-file-upload__file-name"
     >
-      <div v-if="!showFileURL">
-        <img
-          @click="remove"
-          v-if="previewImage || fileName"
-          class="close-img"
-          :class="{
-            'd-block remove-button btn-close': previewImage || fileName,
-          }"
-          src="../../assets/icon/cross.svg"
-        />
-        <span>{{ fileName }}</span>
-      </div>
-      <div v-else class="d-flex align-items-center justify-content-between">
-        <span>{{ fileName }}</span>
-        <a @click="handleFileData" class="text-green show-preview"
-          >Lihat file</a
+      <div class="custom-file-upload__file-row">
+        <span
+          class="custom-file-upload__title"
+          :title="fileName"
+          role="button"
+          tabindex="0"
+          @click="previewFile"
+          @keydown.enter="previewFile"
+          @keydown.space.prevent="previewFile"
         >
+          {{ fileName }}
+        </span>
+        <div class="custom-file-upload__action-group">
+          <a
+            v-if="showFileURL"
+            @click.prevent="previewFile"
+            class="text-green show-preview"
+            role="button"
+            tabindex="0"
+            @keydown.enter="previewFile"
+            @keydown.space.prevent="previewFile"
+          >
+            Lihat file
+          </a>
+          <button
+            v-else
+            type="button"
+            class="remove-button-icon"
+            aria-label="Hapus file"
+            title="Hapus file"
+            @click.stop="remove"
+          >
+            <img class="close-img" src="../../assets/icon/cross.svg" alt="Hapus" />
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -109,7 +127,7 @@ export default {
   },
   props: {
     file: {
-      type: [File, Object],
+      type: [File, Object, String],
     },
     imageOnly: {
       type: Boolean,
@@ -164,6 +182,7 @@ export default {
   },
   data() {
     return {
+      currentFile: null,
       previewImage: null,
       fileName: null,
       fileError: null,
@@ -238,6 +257,7 @@ export default {
           this.fileError = this.getFormatErrorText();
           this.previewImage = null;
           this.fileName = null;
+          this.currentFile = null;
           if (this.$refs.file) this.$refs.file.value = "";
           return;
         }
@@ -246,12 +266,16 @@ export default {
           this.fileError = this.computedErrorText;
           this.previewImage = null;
           this.fileName = null;
+          this.currentFile = null;
           if (this.$refs.file) this.$refs.file.value = "";
           return;
         }
 
         const fileType = selectedFile.type || "";
         const fileName = selectedFile.name || "";
+
+        this.currentFile = selectedFile;
+        this.urlFile = selectedFile;
 
         if (
           this.isImageMode &&
@@ -287,10 +311,13 @@ export default {
       this.imagesPreview1(files);
     },
     remove() {
+      this.currentFile = null;
       this.previewImage = null;
       this.fileName = null;
       this.fileError = null;
-      this.$refs.file.value = null;
+      this.showFileURL = false;
+      this.urlFile = null;
+      if (this.$refs.file) this.$refs.file.value = null;
       this.$emit("fileRemoved", this.uniqueKey);
     },
     formatFileSize(sizeInBytes) {
@@ -302,10 +329,33 @@ export default {
         return `${(sizeInBytes / (1024 * 1024)).toFixed(2)} MB`;
       }
     },
+    previewFile() {
+      let targetUrl = null;
+
+      if (this.currentFile instanceof File || this.currentFile instanceof Blob) {
+        targetUrl = URL.createObjectURL(this.currentFile);
+      } else if (this.urlFile instanceof File || this.urlFile instanceof Blob) {
+        targetUrl = URL.createObjectURL(this.urlFile);
+      } else if (this.file instanceof File || this.file instanceof Blob) {
+        targetUrl = URL.createObjectURL(this.file);
+      } else if (typeof this.urlFile === "string" && this.urlFile) {
+        targetUrl = this.urlFile;
+      } else if (typeof this.file === "string" && this.file) {
+        targetUrl = this.file;
+      } else if (this.previewImage) {
+        targetUrl = this.previewImage;
+      }
+
+      if (targetUrl) {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+        this.$emit("showUrlData", targetUrl);
+      }
+    },
     handleFileData() {
-      this.$emit("showUrlData", this.urlFile);
+      this.previewFile();
     },
     resetFileState() {
+      this.currentFile = null;
       this.previewImage = null;
       this.fileName = null;
       this.fileError = null;
@@ -314,6 +364,7 @@ export default {
       this.internalLoading = false;
     },
     setFilePreview(file) {
+      this.currentFile = file;
       this.urlFile = file;
       this.previewImage = file.type?.startsWith("image/")
         ? URL.createObjectURL(file)
@@ -334,6 +385,7 @@ export default {
         const urlParts = fileUrl.split("/");
         const filename = urlParts[urlParts.length - 1].split("?")[0];
         const blob = await response.blob();
+        this.currentFile = blob;
 
         this.previewImage = blob.type?.startsWith("image/")
           ? URL.createObjectURL(blob)
@@ -342,10 +394,15 @@ export default {
         this.showFileURL = true;
         this.internalLoading = false;
       } catch (error) {
-        console.error("Failed to fetch file:", error);
-        this.resetFileState();
-        this.fileError = "Failed to load file.";
+        console.warn("Failed to fetch file as blob, falling back to direct URL:", error);
+        this.urlFile = fileUrl;
+        const urlParts = (fileUrl || "").split("/");
+        const filename = urlParts[urlParts.length - 1].split("?")[0] || "File";
+        this.fileName = filename;
+        this.previewImage = fileUrl;
+        this.showFileURL = true;
         this.internalLoading = false;
+        this.fileError = null;
       }
     },
   },
@@ -439,7 +496,7 @@ export default {
 
     .text-green {
       color: var(--g-kit-lime-50);
-      font-weight: 700;
+      font-weight: 800;
     }
   }
 }
@@ -471,10 +528,82 @@ export default {
 }
 
 .custom-file-upload__file-name {
-  padding: 10px;
-  color: #333;
-  font-size: var(--g-kit-font-size-sigma);
-  font-weight: var(--g-kit-font-weight-bold);
+  width: 100%;
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+
+.custom-file-upload__file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.custom-file-upload__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  font-size: var(--g-kit-font-size-sigma, 14px);
+  font-weight: var(--g-kit-font-weight-bold, 800);
+  color: var(--g-kit-black-80, #252528);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease, text-decoration 0.15s ease;
+
+  &:hover {
+    color: var(--g-kit-lime-50, #00ab4e);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--g-kit-lime-50, #00ab4e);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.custom-file-upload__action-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.remove-button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--g-kit-lime-50, #00ab4e);
+    outline-offset: 2px;
+  }
+
+  .close-img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    pointer-events: none;
+  }
 }
 
 .remove-button {
@@ -496,6 +625,21 @@ export default {
   cursor: pointer;
   font-weight: 800;
   font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  user-select: none;
+  transition: opacity 0.15s ease, text-decoration 0.15s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--g-kit-lime-50, #00ab4e);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 }
 
 .fileName {
@@ -521,7 +665,7 @@ export default {
   }
 
   .custom-file-upload__file-name {
-    width: -webkit-fill-available;
+    width: 100%;
   }
 }
 

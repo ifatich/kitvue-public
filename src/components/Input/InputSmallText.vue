@@ -3,18 +3,18 @@
     <div class="group-input">
         <label v-if="title" :for="id" class="form-label" :class="{ 'hide': !title }">
             {{ title }}
-            <img v-if="icon && iconLabel" :src="iconLabel || '../../assets/images/world.svg'" />
+            <img v-if="iconLabel" :src="iconLabel || '../../assets/images/world.svg'" />
         </label>
         <div class="input-group custom-input-group-icon">
             <div class="input-group-icon">
                 <img v-if="icon" :src="icon || '../../assets/images/world.svg'" :class="{ 'hide': !icon }" />
             </div>
             <input :type="type" :class="['form-control', classes]" :id="id" :aria-label="id" :aria-describedby="id"
-                :disabled="disabled" :required="required"
+                :disabled="disabled" :required="required" :value="value"
                 :placeholder="['Pilih ' + (title || placeholder || '').toLowerCase()]" @input="handleInput" />
         </div>
-        <div :class="{ 'error-text': localError, 'mt-2': localError }" v-if="localError">
-            Masukkan {{ (title || '').toLowerCase() }}
+        <div :class="{ 'error-text': localError || error, 'mt-2': localError || error }" v-if="localError || error">
+            {{ errorMessage || ("Masukkan " + (title || '').toLowerCase()) }}
         </div>
     </div>
 </template>
@@ -81,8 +81,10 @@
         setup(props, {
             emit
         }) {
+            const hasError = computed(() => Boolean(props.error || (props.required && !props.value)));
             const classes = computed(() => ({
-                'is-invalids': props.error || (props.required && !props.value),
+                'is-invalid': hasError.value,
+                'is-invalids': hasError.value,
             }));
 
             const localError = ref(false);
@@ -91,7 +93,7 @@
                 () => props.value,
                 (newVal) => {
                     if (props.required) {
-                        localError.value = newVal.trim() === "";
+                        localError.value = typeof newVal === 'string' ? newVal.trim() === "" : !newVal;
                     }
                 }
             );
