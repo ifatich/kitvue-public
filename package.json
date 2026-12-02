@@ -1,14 +1,15 @@
 {
-  "name": "kitvue",
+  "name": "kitvue-public",
+  "version": "1.0.5",
+  "packageManager": "pnpm@10.15.0",
+  "description": "A Vue 3 Design System component library built with Bootstrap for enterprise applications",
   "author": "Fatich Imam Al-Arasy <ifatich@gmail.com>",
-  "version": "0.9.75",
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "deploy:public": "pnpm build-storybook && touch storybook-static/.nojekyll && mkdir -p storybook-static/.github/workflows && cp .github-pages-workflow.yml storybook-static/.github/workflows/deploy.yml && git -C storybook-static init && git -C storybook-static branch -M main && (git -C storybook-static remote remove public 2>/dev/null || true) && git -C storybook-static remote add public https://github.com/ifatich4/ifatich4.github.io.git && git -C storybook-static add -A && (git -C storybook-static commit -m 'deploy: update public storybook build' || true) && git -C storybook-static push public main --force"
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",

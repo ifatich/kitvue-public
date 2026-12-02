@@ -1,25 +1,122 @@
-# kitvue - Pegadaian Design System
+# kitvue-public - Vue 3 Design System
 
-## Getting started
+A modern Vue 3 component library built with Bootstrap and Tailwind utilities for enterprise applications at Pegadaian.
 
+---
+
+## 🚀 Installation
+
+Install the library and its required peer dependency (`jquery`) using your preferred package manager:
+
+```bash
+# Using pnpm (Recommended)
+pnpm add kitvue-public jquery
+
+# Using npm
+npm install kitvue-public jquery
+
+# Using yarn
+yarn add kitvue-public jquery
 ```
-npm install git+https://repo.pegadaian.co.id/client/pegadaian-ui-kit-vue.git
+
+> [!NOTE]
+> `jquery` is a required peer dependency for certain legacy Bootstrap dropdowns and overlay components.
+
+---
+
+## 🛠️ Getting Started
+
+You can integrate `kitvue-public` in two ways:
+
+### Option A: Global Registration (Plugin)
+Registers all 80+ components globally in your Vue app so you can use them anywhere without importing them individually.
+
+```javascript
+// main.js or main.ts
+import { createApp } from 'vue'
+import App from './App.vue'
+import PegadaianUIKit from 'kitvue-public'
+import 'kitvue-public/style.css'
+
+const app = createApp(App)
+app.use(PegadaianUIKit)
+app.mount('#app')
 ```
 
-# Configuration
-Add sass plugin
-
+Then in any Vue file:
+```vue
+<template>
+  <Button label="Simpan Transaksi" type="primary" size="lg" />
+  <Badge label="Disetujui" type="primary" />
+</template>
 ```
-vue add style-resource-loader
+
+### Option B: Individual Tree-shakeable Imports (Recommended)
+Allows you to import only the components you need, optimizing your final production build size.
+
+```vue
+<script setup>
+import { Button, Badge, CardProduct } from 'kitvue-public'
+import 'kitvue-public/style.css'
+</script>
+
+<template>
+  <Button label="Simpan Transaksi" type="primary" size="lg" />
+  <Badge label="Disetujui" type="primary" />
+  <CardProduct title="Gadai Emas Premium" body="Proses cair cepat 15 menit..." />
+</template>
 ```
 
-On your vue config add
+---
 
+## ⚡ Vite Production Build Configuration
+
+Due to pre-compiled nested pseudo-elements in certain Bootstrap style overrides (e.g. `.list-group-item::before .active`), modern CSS minifiers like **LightningCSS** (default in Vite 6+) will fail to build. 
+
+To ensure your production build compiles seamlessly, **disable CSS minification** or configure it to use **esbuild** in your `vite.config.ts`:
+
+```typescript
+// vite.config.ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  build: {
+    // Disable CSS minifier to bypass LightningCSS pseudo-element parser errors
+    cssMinify: false
+  }
+})
 ```
+
+---
+
+## 🏗️ Information Architecture (Component Index)
+
+Here is a quick reference guide to the key components exported by this library:
+
+| Category | Component Name | Description |
+| :--- | :--- | :--- |
+| **Buttons & Badges** | `Button`, `ButtonSize`, `Badge`, `AddAmount` | Interactive actions, spinners, counters, and status badges. |
+| **Forms & Fields** | `Input` *(SmallText)*, `InputText`, `TextArea`, `InputPhone`, `InputNIK` | Standard text, numbers, phones, and NIK inputs with error handling. |
+| **Pickers & Dropdowns** | `DatePicker`, `DateRangePicker`, `Dropdown`, `InputDropdownMultiple` | Date range inputs, calendar dropdowns, and selectable menus. |
+| **Overlays & Modals** | `ModalComponent`, `CustomModal`, `BottomSheet` | AlertVarian containers, confirmation slide-ins, and popups. |
+| **Cards** | `CardProduct`, `CardAccount`, `CardArticle`, `CardPromoCode` | Information tiles, tabungan emas indicators, and click-to-copy code blocks. |
+| **Data Display** | `DataTable`, `TableSticky`, `ListOrdered`, `ListGroupUnordered` | Dynamic grids, pagination modules, list bullets, and stepper indicators. |
+| **Navigation** | `Breadcrumb`, `NavbarCorporate`, `BerandaHeader`, `SideNavCMS` | Link navigators, headers, sidebars, and tab groups. |
+
+---
+
+## 🔧 Legacy Vue CLI Configuration
+
+If you are using `@vue/cli` (Webpack), add `style-resources-loader` and configure `vue.config.js` to transpile dependency styles properly:
+
+```javascript
+// vue.config.js
 const { defineConfig } = require('@vue/cli-service')
-module.exports = defineConfig({
-  transpileDependencies: ['bootstrap-vue'],
 
+module.exports = defineConfig({
+  transpileDependencies: ['bootstrap-vue-next'],
   pluginOptions: {
     'style-resources-loader': {
       preProcessor: 'scss',
@@ -29,113 +126,34 @@ module.exports = defineConfig({
 })
 ```
 
-Spesific on line 
-```
-transpileDependencies: ['bootstrap-vue'],
+---
 
-pluginOptions: {
-    'style-resources-loader': {
-        preProcessor: 'scss',
-        patterns: []
-    }
-}
-```
+## 🤝 Contributing
 
-# kitvue - Pegadaian Design System - Kontribusi
+We welcome contributions to make the Pegadaian Design System even stronger!
 
-`kitvue` adalah library komponen UI yang dikembangkan untuk mendukung proyek-proyek internal di Pegadaian. Library ini menggunakan Vue versi 3.4.7 dan Bootstrap CSS versi 5.3.2 sebagai teknologi utama.
+### Development Setup
 
-## Branches
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/ifatich/kitvue-public.git
+   cd kitvue-public
+   ```
+2. **Install dependencies**:
+   ```bash
+   pnpm install
+   ```
+3. **Common CLI Commands**:
+   * Start local Storybook environment: `pnpm storybook`
+   * Compile and build library bundles: `pnpm build`
+   * Lint and style checks: `pnpm lint`
 
-Kami menggunakan dua branch utama dalam pengembangan proyek ini:
+### Naming Conventions for Branches
 
-- **`master`:** Branch ini berisi versi stabil dari library yang akan di-publish sebagai package di artifactory pegadaian.
-- **`dev-update-component`:** Branch ini digunakan sebagai branch pengembangan utama. Semua fitur baru dan perbaikan akan di-review di sini sebelum di-merge ke `master`.
-
-## Kontribusi
-
-Kami sangat menyambut kontribusi dari developer lain untuk menambahkan komponen baru, memperbaiki styling, atau melakukan bug fixing pada komponen yang ada.
-
-### Langkah-Langkah Kontribusi
-
-1. **Fork dan Clone Repository**
-   - Fork repository `kitvue` ke akun GitHub kamu.
-   - Clone repository fork kamu:
-     ```bash
-     git clone https://repo.pegadaian.co.id/client/pegadaian-ui-kit-vue.git
-
-     cd pegadaian-ui-kit-vue
-     ```
-
-2. **Checkout Branch `dev-update-component`**
-   - Pastikan kamu selalu bekerja dari branch pengembangan, `dev-update-component`:
-     ```bash
-     git checkout dev-update-component
-     ```
-
-3. **Buat Branch Baru dari `dev-update-component`**
-   - **Untuk Penambahan Komponen Baru:**
-     - Buat branch baru dengan penamaan `dev-add-(nama-komponen)`:
-     - Contoh jika kamu melakukan penambahan komponen button : 
-       ```bash
-       git checkout -b dev-add-button
-       ```
-
-   - **Untuk Update atau Bug Fixing Komponen yang Ada:**
-     - Buat branch baru dengan penamaan `dev-update-(nama-komponen)`:
-     - Contoh jika kamu melakukan penambahan komponen button : 
-       ```bash
-       git checkout -b dev-update-button
-       ```
-
-4. **Mulai Pengembangan**
-   - **Penambahan Komponen Baru:**
-     - Tambahkan komponen baru sesuai dengan standar kode yang telah disepakati.
-     - Pastikan untuk menulis komentar dan menambahkan dokumentasi yang relevan.
-  
-   - **Update atau Bug Fixing:**
-     - Perbaiki bug atau update styling komponen yang ada.
-     - Tambahkan komentar untuk memastikan perubahan tersebut.
-
-5. **Commit dan Push**
-   - Buat commit yang jelas dan deskriptif:
-     ```bash
-     git commit -m "Add Button component with primary and secondary variants"
-     git push origin dev-add-button
-     ```
-
-6. **Buka Merge Request (PR)**
-   - Setelah selesai, buka Merge Request ke branch `dev-update-component`.
-   - Tambahkan deskripsi mengenai perubahan yang kamu lakukan.
-
-7. **Code Review**
-   - Merge Request kamu akan di-review oleh maintainer proyek.
-   - Lakukan perbaikan berdasarkan umpan balik yang diberikan.
-
-8. **Merge ke `dev-update-component`**
-   - Setelah review selesai, request akan di-merge ke `dev-update-component`.
-
-# Penting Diperhatikan 
-## Penamaan Branch
-
-- **Penambahan Komponen Baru:**
-  - Branch name: `dev-add-(nama-komponen)`
-  - Contoh: `dev-add-button`, `dev-add-modal`
-
-- **Perbaikan atau Update Komponen yang Ada:**
-  - Branch name: `dev-update-(nama-komponen)`
-  - Contoh: `dev-update-button`, `dev-update-card`
-
-### Praktik Terbaik
-
-- **Coding Style:** Ikuti pedoman coding style yang ada dalam proyek ini.
-- **Test:** Selalu tambahkan atau perbarui unit tests untuk memastikan kode yang kamu tambahkan atau ubah berfungsi dengan baik.
-- **Dokumentasi:** Jangan lupa untuk menambahkan atau memperbarui dokumentasi jika kamu menambahkan fitur baru atau mengubah yang sudah ada.
-- **Jaga Kualitas:** Semua kode harus melalui proses review dan testing sebelum di-merge ke branch `dev-update-component`.
+* **Add New Components**: `dev-add-(nama-komponen)` (e.g. `dev-add-tooltip`)
+* **Bug Fix / Update Component**: `dev-update-(nama-komponen)` (e.g. `dev-update-button`)
 
 ---
 
-Terima kasih telah berkontribusi ke `kitvue`! Kami sangat menghargai usaha dan waktu yang kamu luangkan untuk membuat proyek ini menjadi lebih baik.
-
-## Love, Regard and Cheers. Happy Development 
-### <3 Pegadaian Design <3
+## Love, Regard and Cheers. Happy Development!
+💚 **Pegadaian Design System Team** 💚

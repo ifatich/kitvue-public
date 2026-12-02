@@ -31,6 +31,11 @@
 
     export default {
         name: "InputNominalEnd",
+        data: () => ({
+            currentValue: "",
+            localError: false,
+            iconInfo,
+        }),
         props: {
             id: {
                 type: String,
@@ -83,11 +88,6 @@
                 required: false,
             }
         },
-        data: () => ({
-            iconInfo,
-            currentValue: "",
-            localError: false,
-        }),
         computed: {
             hasError() {
                 return Boolean(this.localError || this.error);
