@@ -2,6 +2,7 @@
   <div class="group-input">
     <label v-if="label" :for="$attrs.id" class="form-label">
       {{ label }}
+      <slot name="label-icon" />
     </label>
     <Select2
       v-model="currentValue"

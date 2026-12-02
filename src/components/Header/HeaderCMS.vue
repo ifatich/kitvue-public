@@ -1,8 +1,8 @@
 <template>
     <div :class="[`header-cms flex justify-content-end`,props.fixed && `fixed-header` ]">
-        <div class="profile-wrapper flex align-items-center" @click="subMenuIsOpen = !subMenuIsOpen">
+        <div ref="profileWrapperRef" class="profile-wrapper flex align-items-center" @click="subMenuIsOpen = !subMenuIsOpen">
             <div class="avatar">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Joko_Widodo_2019_official_portrait.jpg/250px-Joko_Widodo_2019_official_portrait.jpg" alt="Joko Widodo">
+                <img :src="props.avatarSrc" alt="User Profile">
             </div>
             <div class="name-wrapper flex flex-column">
                 <div :class="[`main-name`, subMenuIsOpen && `focused`]">Super Admin</div>
@@ -18,7 +18,7 @@
                 </g>
              </svg>
         </div>
-        <div v-if="subMenuIsOpen" class="sub-menu">
+        <div v-if="subMenuIsOpen" ref="subMenuRef" class="sub-menu">
              <div class="triangle"/>
             <ul>
                 <li v-for="(menu, index) in props.subMenu" :key="index">
@@ -36,11 +36,17 @@
 import {ref, onMounted, onUnmounted} from "vue"
 
 const subMenuIsOpen = ref(false)
+const profileWrapperRef = ref(null)
+const subMenuRef = ref(null)
 
 const props = defineProps({
     fixed: {
         type: Boolean,
         default: false
+    },
+    avatarSrc: {
+        type: String,
+        default: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80'
     },
     subMenu: {
         type: Array,
@@ -59,13 +65,10 @@ const props = defineProps({
 });
 
 const handleClickOutside = (event) => {
-  const profileWrapper = document.querySelector('.profile-wrapper')
-  const subMenu = document.querySelector('.sub-menu')
-
   if (
     subMenuIsOpen.value &&
-    !profileWrapper.contains(event.target) &&
-    !subMenu?.contains(event.target)
+    !profileWrapperRef.value?.contains(event.target) &&
+    !subMenuRef.value?.contains(event.target)
   ) {
     subMenuIsOpen.value = false
   }

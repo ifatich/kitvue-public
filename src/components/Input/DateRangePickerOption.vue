@@ -74,6 +74,45 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  minStartDate: {
+    type: [Date, String],
+  },
+  maxStartDate: {
+    type: [Date, String],
+  },
+  minEndDate: {
+    type: [Date, String],
+  },
+  maxEndDate: {
+    type: [Date, String],
+  },
+  minDate: {
+    type: [Date, String],
+  },
+  maxDate: {
+    type: [Date, String],
+  },
+  formatType: {
+    type: String,
+    default: "date",
+  },
+  firstAlignment: {
+    type: String,
+  },
+  secondAlignment: {
+    type: String,
+  },
+  errorMessage: {
+    type: String,
+  },
+  disabledStartDate: {
+    type: Boolean,
+    default: false,
+  },
+  disabledEndDate: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const startDate = defineModel("startDate");
@@ -107,25 +146,44 @@ const valueString = computed(() => {
   }
 });
 
+const parseDateValue = (val) => {
+  if (!val) return null
+  if (val instanceof Date) return val
+  if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+    const [year, month, day] = val.split('-').map(Number)
+    return new Date(year, month - 1, day)
+  }
+  const date = new Date(val)
+  return isNaN(date.getTime()) ? null : date
+}
+
 watch(SELECTED_PRESET, () => {
   if (SELECTED_PRESET.value === "ANY") {
     startDate.value = "";
     endDate.value = "";
-    allDate.value = false
+    allDate.value = false;
     return;
-  }else if (SELECTED_PRESET.value === "ALL") {
+  } else if (SELECTED_PRESET.value === "ALL") {
     startDate.value = "";
     endDate.value = "";
-    allDate.value = true
-    handleShown(false)
+    allDate.value = true;
+    handleShown(false);
     return;
   }
-  allDate.value = false
-  const todaysDate = new Date();
-  const previousDate = new Date();
-  previousDate.setDate(todaysDate.getDate() - parseInt(SELECTED_PRESET.value));
-  startDate.value = getDateString(previousDate);
-  endDate.value = getDateString(todaysDate);
+  allDate.value = false;
+  let baseDate = new Date();
+  const maxLimit = parseDateValue(props.maxEndDate || props.maxDate);
+  if (maxLimit && baseDate > maxLimit) {
+    baseDate = new Date(maxLimit);
+  }
+  let prevDate = new Date(baseDate);
+  prevDate.setDate(baseDate.getDate() - parseInt(SELECTED_PRESET.value));
+  const minLimit = parseDateValue(props.minStartDate || props.minDate);
+  if (minLimit && prevDate < minLimit) {
+    prevDate = new Date(minLimit);
+  }
+  startDate.value = getDateString(prevDate);
+  endDate.value = getDateString(baseDate);
   if (SELECTED_PRESET.value !== "ANY") handleShown(false);
 });
 
@@ -263,6 +321,18 @@ defineExpose({
           :secondLabel="props.secondLabel"
           :separator="props.separator"
           :no-slash="props.noSlash"
+          :min-start-date="props.minStartDate"
+          :max-start-date="props.maxStartDate"
+          :min-end-date="props.minEndDate"
+          :max-end-date="props.maxEndDate"
+          :min-date="props.minDate"
+          :max-date="props.maxDate"
+          :format-type="props.formatType"
+          :first-alignment="props.firstAlignment"
+          :second-alignment="props.secondAlignment"
+          :error-message="props.errorMessage"
+          :disabled-start-date="props.disabledStartDate"
+          :disabled-end-date="props.disabledEndDate"
         />
       </div>
 
@@ -338,6 +408,7 @@ defineExpose({
         </div>
         <DateRangePicker
           v-if="SELECTED_PRESET !== 'ALL'"
+          :flexWidth="props.flexWidth"
           v-model:start-date="startDate"
           v-model:end-date="endDate"
           class="mt-4"
@@ -347,6 +418,18 @@ defineExpose({
           :secondLabel="props.secondLabel"
           :separator="props.separator"
           :no-slash="props.noSlash"
+          :min-start-date="props.minStartDate"
+          :max-start-date="props.maxStartDate"
+          :min-end-date="props.minEndDate"
+          :max-end-date="props.maxEndDate"
+          :min-date="props.minDate"
+          :max-date="props.maxDate"
+          :format-type="props.formatType"
+          :first-alignment="props.firstAlignment"
+          :second-alignment="props.secondAlignment"
+          :error-message="props.errorMessage"
+          :disabled-start-date="props.disabledStartDate"
+          :disabled-end-date="props.disabledEndDate"
         />
       </BOffcanvas>
     </Dropdown>

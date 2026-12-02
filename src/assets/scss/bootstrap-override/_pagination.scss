@@ -36,6 +36,7 @@
 .page-link {
     width: 40px;
     height: 40px;
+    padding: unset !important;
     font-weight: 400;
     position: relative;
     display: flex;
@@ -47,8 +48,6 @@
     background-color: var(--#{$prefix}pagination-bg);
     border: var(--#{$prefix}pagination-border-width) solid var(--#{$prefix}pagination-border-color);
     @include transition($pagination-transition);
-
-    padding: unset !important;
 
     &:hover {
         z-index: 2;

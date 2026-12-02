@@ -10,7 +10,19 @@ const props = defineProps({
         type: String,
         default: '',
     },
+    phoneCode: {
+        type: [String, Number],
+        default: '',
+    },
+    phoneNumber: {
+        type: [String, Number],
+        default: '',
+    },
     eror: {
+        type: String,
+        default: '',
+    },
+    error: {
         type: String,
         default: '',
     },
@@ -24,31 +36,44 @@ const props = defineProps({
     },
 });
 
-const emit = defineEmits(['update:phone-code', 'update:phone-number']);
+const emit = defineEmits(['update:phone-code', 'update:phone-number', 'update:phoneCode', 'update:phoneNumber']);
 
-const phoneCode = ref('');
-const phoneNumber = ref('');
+const phoneCode = ref(props.phoneCode !== undefined && props.phoneCode !== null ? String(props.phoneCode) : '');
+const phoneNumber = ref(props.phoneNumber !== undefined && props.phoneNumber !== null ? String(props.phoneNumber) : '');
 const errorMessage = ref('');
-const isTouched = ref(false);
 
 const phoneNumberInput = ref(null);
 
 const validateInputs = () => {
     if (props.required) {
         if (!phoneCode.value || !phoneNumber.value) {
-            errorMessage.value = props.eror || 'Input tidak boleh kosong';
+            errorMessage.value = props.error || props.eror || 'Input tidak boleh kosong';
         } else {
             errorMessage.value = '';
         }
     }
 };
 
+watch(() => props.phoneCode, (newVal) => {
+    const str = newVal !== undefined && newVal !== null ? String(newVal) : '';
+    if (str !== phoneCode.value) {
+        phoneCode.value = str;
+    }
+});
+
+watch(() => props.phoneNumber, (newVal) => {
+    const str = newVal !== undefined && newVal !== null ? String(newVal) : '';
+    if (str !== phoneNumber.value) {
+        phoneNumber.value = str;
+    }
+});
+
 watch(phoneCode, (newVal) => {
-    isTouched.value = true;
     if (newVal.length > props.phoneCodeLength) {
         phoneCode.value = newVal.slice(0, props.phoneCodeLength); // Batasi panjang phoneCode sesuai phoneCodeLength
     }
     emit('update:phone-code', phoneCode.value);
+    emit('update:phoneCode', phoneCode.value);
 
     if (newVal.length === props.phoneCodeLength) {
         nextTick(() => {
@@ -62,21 +87,22 @@ watch(phoneCode, (newVal) => {
 });
 
 watch(phoneNumber, (newVal) => {
-    isTouched.value = true;
     emit('update:phone-number', newVal);
+    emit('update:phoneNumber', newVal);
     validateInputs();
 });
 </script>
 
 <template>
     <div class="input-phone">
-        <label v-if="label" :for="$attrs.id" class="form-label">
+        <label v-if="label" :for="$attrs.id ? $attrs.id + '-code' : undefined" class="form-label">
             {{ props.label }}
+            <slot name="label-icon" />
         </label>
 
         <div class="content-phone">
             <InputText
-                :id="$attrs.id + '-code'"
+                :id="$attrs.id ? $attrs.id + '-code' : undefined"
                 placeholder="Kode Area"
                 type="number"
                 v-model="phoneCode"
@@ -85,7 +111,7 @@ watch(phoneNumber, (newVal) => {
             />
             <InputText
                 ref="phoneNumberInput"
-                :id="$attrs.id + '-number'"
+                :id="$attrs.id ? $attrs.id + '-number' : undefined"
                 placeholder="Nomor Telepon"
                 type="number"
                 v-model="phoneNumber"

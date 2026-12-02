@@ -83,7 +83,7 @@
       }
     },
     mounted() {
-      document.addEventListener('DOMContentLoaded', () => {
+      const initSelect2 = () => {
         if (typeof $ === 'function') {
           this.select2 = $(this.$el)
             .find('select')
@@ -101,8 +101,13 @@
         } else {
           console.error('jQuery is not properly initialized.');
         }
-      });
+      };
 
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        initSelect2();
+      } else {
+        document.addEventListener('DOMContentLoaded', initSelect2);
+      }
     },
     beforeUnmount() {
       if (this.select2) {

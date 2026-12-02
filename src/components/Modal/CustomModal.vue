@@ -1,6 +1,27 @@
 <script setup>
-import { defineProps, defineModel } from 'vue'
+/**
+ * CustomModal.vue
+ * Komponen modal dialog enterprise Pegadaian dengan arsitektur modular yang memisahkan
+ * secara bersih antara slot #header, #body, dan #footer.
+ *
+ * @prop {string} title - Judul modal default saat slot #header tidak disediakan
+ * @prop {boolean} persistent - Kunci modal agar tidak tertutup saat klik backdrop / ESC
+ * @prop {boolean} centered - Memposisikan modal di tengah vertikal layar
+ * @prop {string} size - Ukuran modal: 'sm' | 'md' | 'lg' | 'xl'
+ * @prop {boolean} showCloseButton - Tampilkan tombol silang bawaan di header
+ * @prop {boolean} scrollable - Konten body dapat di-scroll saat sangat panjang
+ * @prop {boolean} useBottomSheet - Transformasi adaptif ke mobile Bottom Sheet
+ * @prop {boolean} hideDivider - Hilangkan garis pemisah header & footer
+ *
+ * @slot header - Slot kustom untuk header modal, menyediakan scoped parameter { close }
+ * @slot body - Slot utama untuk konten body modal
+ * @slot footer - Slot aksi kustom untuk footer modal, menyediakan scoped parameter { hide, close }
+ */
 import { BModal } from 'bootstrap-vue-next'
+
+defineOptions({
+  name: 'CustomModal'
+})
 
 const props = defineProps({
   title: {
@@ -59,20 +80,24 @@ const model = defineModel()
     hide-header
   >
     <template #default>
-      <div class="custom-modal-header" v-if="props.title || props.showCloseButton">
-        <h5 v-if="props.title">{{ props.title }}</h5>
-        <button 
-          v-if="props.showCloseButton"
-          class="btn-close" 
-          aria-label="Close" 
-          @click="model = false"
-        ></button>
+      <div class="custom-modal-header" v-if="$slots.header || props.title || props.showCloseButton">
+        <slot name="header" :close="() => (model = false)">
+          <h5 v-if="props.title">{{ props.title }}</h5>
+          <button 
+            v-if="props.showCloseButton"
+            class="btn-close" 
+            aria-label="Close" 
+            @click="model = false"
+          ></button>
+        </slot>
       </div>
       <div class="custom-modal-body">
-        <slot name="body"></slot>
+        <slot name="body" :hide="() => (model = false)" :close="() => (model = false)">
+          <slot :hide="() => (model = false)" :close="() => (model = false)"></slot>
+        </slot>
       </div>
       <div class="custom-modal-footer" v-if="$slots.footer">
-        <slot name="footer"></slot>
+        <slot name="footer" :hide="() => (model = false)" :close="() => (model = false)"></slot>
       </div>
     </template>
   </BModal>
@@ -83,6 +108,10 @@ const model = defineModel()
   .modal-content {
     border-radius: 16px;
     overflow: hidden;
+  }
+
+  .modal-body {
+    padding: 0;
   }
 
   .custom-modal-header {

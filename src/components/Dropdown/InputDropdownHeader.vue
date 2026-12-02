@@ -69,6 +69,7 @@
     <div :class="['group-input', props.class]">
         <label v-if="props.label" :for="$attrs.id" class="form-label">
             {{ props.label }}
+            <slot name="label-icon" />
         </label>
         <BDropdown :value="selectedValue"
             toggle-class="w-100 btn-neutral gkit-dd ddHeader d-flex justify-content-between align-items-center"
@@ -106,7 +107,7 @@
                     <BDropdownItem v-for="(option, index) in filteredItems" :key="index" @click="handleOptionClick(option)">
                         <BDropdownItemButton buttonClass="d-flex search-items">
                             <a class="d-flex flex-column text-wrap" :href="option[props.itemLink]">
-                                <img class="imgSearch" :src="getOptionIcon(option[props.itemImg])" alt="Icon" />
+                                <img v-if="props.itemImg && option[props.itemImg]" class="imgSearch" :src="getOptionIcon(option[props.itemImg])" alt="Icon" />
                                 {{ option[props.itemText] }}
                             </a>
                         </BDropdownItemButton>

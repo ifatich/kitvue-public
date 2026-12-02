@@ -282,11 +282,11 @@
                 default: null
             },
             maxDate: {
-                type: String,
+                type: [String, Date],
                 default: null
             },
             minDate: {
-                type: String,
+                type: [String, Date],
                 default: null
             },
             flexWidth: {
@@ -356,6 +356,9 @@
             }
         },
         computed: {
+            computedClassList() {
+                return this.addClass || ''
+            },
             selectedDate: {
                 get() {
                     return this.formattedDate(this.modelValue)

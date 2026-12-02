@@ -24,6 +24,8 @@ const facingMode = ref()
 const previewDialog = ref(false)
 const isDragging = ref(false)
 const dropZone = ref(null)
+const capturedAt = ref('')
+const previousFileSrc = ref('')
 
 const props = defineProps({
     compressionMaxKb: {
@@ -67,6 +69,10 @@ const props = defineProps({
     noteText: {
         type: String,
         default: ''
+    },
+    showPreviewConfirmButton: {
+        type: Boolean,
+        default: false
     }
 })
 
@@ -163,6 +169,8 @@ const handleSourceCameraClick = () => {
         emit('errorPermission', 'No device ready for take image')
         return
     }
+    previousFileSrc.value = fileSrc.value
+    fileSrc.value = ''
     cameraDialog.value = true
     fileSourceChooserDialog.value = false
     startCamera()
@@ -202,6 +210,16 @@ const handleSwitchCamera = async () => {
     await startCamera()
 }
 
+const formatCapturedAt = (date = new Date()) => {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+    const day = date.getDate().toString().padStart(2, '0')
+    const month = months[date.getMonth()]
+    const year = date.getFullYear()
+    const hours = date.getHours().toString().padStart(2, '0')
+    const minutes = date.getMinutes().toString().padStart(2, '0')
+    return `${day} ${month} ${year}, ${hours}.${minutes}`
+}
+
 const handleCameraSnap = () => {
     const canvas = document.createElement('canvas')
     const ctx = canvas.getContext('2d')
@@ -211,43 +229,74 @@ const handleCameraSnap = () => {
         canvas.height = video.value.videoHeight
         ctx.drawImage(video.value, 0, 0, canvas.width, canvas.height)
     } else {
-        const element = document.getElementById('cameraGuidance')
-        const rect = element.getBoundingClientRect()
+        // 1. Ambil ukuran asli video dari perangkat
+        const vW = video.value.videoWidth
+        const vH = video.value.videoHeight
+
+        // 2. Cari sisi terpendek agar bisa dibuat kotak sempurna (1:1)
+        const minSize = Math.min(vW, vH)
+
+        // 3. Hitung koordinat potong (X dan Y) agar posisinya pas di tengah-tengah
+        const startX = (vW - minSize) / 2
+        const startY = (vH - minSize) / 2
+
+        // 4. Tetapkan ukuran Canvas (Misal standar 532x532 piksel, rasio 1:1)
+        // Perhatian: Wajib menentukan width dan height canvas, kalau tidak akan default ke 300x150
+        const CANVAS_SIZE = 532
+        canvas.width = CANVAS_SIZE
+        canvas.height = CANVAS_SIZE
+
+        // 5. Eksekusi pemotongan (cropping)
+        // Penjelasan parameter: (sumber, potong_x, potong_y, ukuran_potong_w, ukuran_potong_h, letak_x, letak_y, ukuran_canvas_w, ukuran_canvas_h)
         ctx.drawImage(
             video.value,
+            startX,
+            startY,
+            minSize,
+            minSize,
             0,
             0,
-            video.value.videoWidth,
-            video.value.videoHeight,
-            0,
-            0,
-            rect.width,
-            rect.height
+            canvas.width,
+            canvas.height
         )
     }
 
     if (props.useWatermark) {
-        const timestamp = new Date().toLocaleString()
+        capturedAt.value = formatCapturedAt()
         const watermarkHeight = 40
 
-        ctx.fillStyle = 'rgba(255, 0, 0, 0.7)'
+        // Background Watermark
+        ctx.fillStyle = 'rgba(37, 37, 40, 0.74)'
         ctx.fillRect(0, canvas.height - watermarkHeight, canvas.width, watermarkHeight)
 
+        // Konfigurasi Font
         ctx.fillStyle = '#ffffff'
-        ctx.font = '16px Arial'
-        ctx.textAlign = 'center'
+        ctx.font = '600 16px "Nunito Sans", sans-serif'
         ctx.textBaseline = 'middle'
-        const text = `Diambil oleh ${props.userName} - ${timestamp}`
-        ctx.fillText(text, canvas.width / 2, canvas.height - watermarkHeight / 2)
+
+        // Posisikan text persis di tengah background watermark
+        const textYPos = canvas.height - (watermarkHeight / 2)
+        const paddingX = 16 // Jarak dari pinggir kiri dan kanan
+
+        const leftText = `Diambil oleh : ${props.userName}`
+        const rightText = `Waktu Ambil Foto : ${capturedAt.value}`
+
+        // Gambar Teks Kiri
+        ctx.textAlign = 'left'
+        ctx.fillText(leftText, paddingX, textYPos)
+
+        // Gambar Teks Kanan
+        ctx.textAlign = 'right'
+        ctx.fillText(rightText, canvas.width - paddingX, textYPos)
     }
 
-    locationData.value =
-        props.deviceCoordinate
-            ?
-            {
-                lat: props.deviceCoordinate.latitude,
-                lng: props.deviceCoordinate.longitude
-            } : null
+    // Melanjutkan sisa logic Anda sebelumnya
+    locationData.value = props.deviceCoordinate
+        ? {
+            lat: props.deviceCoordinate.latitude,
+            lng: props.deviceCoordinate.longitude
+        }
+        : null
 
     fileSrcType.value = 'image/jpeg'
     snappedCameraPict.value = canvas.toDataURL('image/jpeg')
@@ -265,6 +314,7 @@ const blobToDataUrl = (blob) =>
 
 const handleCameraChosen = async () => {
     fileSrc.value = snappedCameraPict.value
+    previousFileSrc.value = ''
     internalError.value = null
     isFromCamera.value = true
     const compressedImg = await compressImg(props.compressionMaxKb, snappedCameraPict.value)
@@ -304,10 +354,15 @@ const handleCameraDialogValueChange = (isShowing) => {
         stopCamera()
         facingMode.value = 'environment'
         snappedCameraPict.value = ''
+        if (!fileSrc.value && previousFileSrc.value) {
+            fileSrc.value = previousFileSrc.value
+            previousFileSrc.value = ''
+        }
     }
 }
 
 const handleRetakePhotoClick = async () => {
+    previousFileSrc.value = fileSrc.value
     snappedCameraPict.value = ''
     await nextTick()
     await startCamera()
@@ -318,10 +373,25 @@ const handleRetakePhotoClick = async () => {
     }
 }
 
+const handleRetakeGalleryClick = async () => {
+    fileSrc.value = ''
+    previewDialog.value = false
+    await nextTick()
+    fileInput.value.click()
+    fileSourceChooserDialog.value = false
+}
+
+const handleRetakeClick = () => {
+    previewDialog.value = false
+    fileSourceChooserDialog.value = true
+}
+
+const handleConfirmPreview = () => {
+    previewDialog.value = false
+}
+
 const fileSourceChooserDialogClick = () => {
-    if (!fileSrc.value) {
-        fileSourceChooserDialog.value = true
-    }
+    fileSourceChooserDialog.value = true
 }
 
 const compressImg = (maxSize, dataUrl, quality = 0.7) =>
@@ -469,10 +539,20 @@ const openFile = () => {
             @dragleave.prevent="handleDragLeave"
             @dragover.prevent="handleDrag"
             @drop.prevent="handleDrop"
+            @dragstart.prevent
             @click="fileSourceChooserDialogClick"
             :class="{ 'dragging-over': isDragging, 'cursor-pointer': !fileSrc }"
             class="custom-file-upload mt-0"
         >
+            <input
+                type="file"
+                ref="fileInput"
+                style="display: none"
+                :accept="localFileType"
+                @change="handleFilePicked"
+                :id="$attrs.id"
+                draggable="false"
+            />
             <div v-if="isDragging" class="drag-overlay">Lepaskan file di sini untuk mengupload</div>
             <div
                 v-else-if="!fileSrc"
@@ -491,24 +571,16 @@ const openFile = () => {
                             v-else-if="props.fileType === 'image/*'"
                             src="../../assets/images/image-add.svg"
                             alt="Upload Icon"
+                            draggable="false"
                         />
                         <div v-else class="d-flex gap-2">
-                            <img src="../../assets/icon/upload.svg" alt="" />
+                            <img src="../../assets/icon/upload.svg" alt="" draggable="false" />
                             <p class="mb-0 text-black mw-1">
                                 Tarik file ke sini, <b class="text-green">ambil foto</b> atau
                                 <b class="text-green">pilih dari perangkat</b>
                             </p>
                         </div>
                     </div>
-                    <input
-                        type="file"
-                        ref="fileInput"
-                        style="display: none"
-                        :accept="localFileType"
-                        @change="handleFilePicked"
-                        :id="$attrs.id"
-                        draggable="false"
-                    />
                 </div>
             </div>
             <div
@@ -839,10 +911,18 @@ const openFile = () => {
                 </div>
                 <div class="footer-button">
                     <Button
-                        @click="handleRetakePhotoClick"
+                        @click="handleRetakeClick"
                         type="neutral"
-                        label="Ambil Ulang Foto"
+                        :label="isFromCamera ? 'Ambil Ulang Foto' : 'Pilih Ulang Foto'"
                         :id="`${$attrs.id}_cameraRetake`"
+                        class="w-100"
+                    />
+                    <Button
+                        v-if="showPreviewConfirmButton"
+                        @click="handleConfirmPreview"
+                        type="primary"
+                        label="Gunakan Foto"
+                        :id="`${$attrs.id}_previewConfirm`"
                         class="w-100"
                     />
                     <Button
@@ -869,10 +949,18 @@ const openFile = () => {
             </div>
             <div class="footer-button">
                 <Button
-                    @click="handleRetakePhotoClick"
+                    @click="handleRetakeClick"
                     type="neutral"
-                    label="Ambil Ulang Foto"
+                    :label="isFromCamera ? 'Ambil Ulang Foto' : 'Pilih Ulang Foto'"
                     :id="`${$attrs.id}_cameraRetake`"
+                    class="w-100"
+                />
+                <Button
+                    v-if="showPreviewConfirmButton"
+                    @click="handleConfirmPreview"
+                    type="primary"
+                    label="Gunakan Foto"
+                    :id="`${$attrs.id}_previewConfirm`"
                     class="w-100"
                 />
                 <Button
@@ -894,16 +982,11 @@ const openFile = () => {
         width: 100%;
         height: 100%;
         border-radius: 0.5rem;
+        aspect-ratio: auto !important;
     }
 
     .preview-container {
         padding: 16px;
-
-        img {
-            width: 100%;
-            height: 100%;
-            border-radius: 0.5rem;
-        }
     }
 
     .shutter-btn {
@@ -977,6 +1060,31 @@ const openFile = () => {
         opacity: 0.7;
         box-shadow: 0 25px 0 74px rgb(1, 1, 1);
     }
+
+    .modal-body {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .camera-container video {
+        height: 100%;
+        width: 100% !important;
+        border-radius: 0.5rem;
+        background-color: #000;
+        object-fit: contain;
+    }
+
+    .preview-container img {
+        width: 100%;
+        height: auto;
+        border-radius: 0.75rem;
+        aspect-ratio: auto !important;
+        object-fit: contain;
+    }
+}
+
+.modal.inputCamera .modal-dialog {
+    max-width: 564px;
 }
 
 .inputCameraMobile {

@@ -1,6 +1,6 @@
 <script setup>
     /* eslint-disable */
-    import { ref, defineEmits, defineOptions, defineModel, defineProps, computed, watch, reactive, onMounted, nextTick } from 'vue'
+    import { ref, computed, watch, reactive, onMounted, nextTick } from 'vue'
     import Button from '../Button/Button.vue'
     import { BModal, BOffcanvas } from 'bootstrap-vue-next'
     import blankImage from '../../assets/images/blank_img.svg'
@@ -46,6 +46,13 @@
             default: false
         },
         /**
+         * Add "Diambil Oleh: " prefix to timestamp overlay userName
+         */
+        takenPrefix: {
+            type: Boolean,
+            default: false
+        },
+        /**
          * Mode component: 'ktp' (normal upload/camera), 'general' (free upload without crop), 'preview' (read-only)
          */
         mode: {
@@ -76,6 +83,15 @@
     const imageSource = ref('camera') // 'camera' or 'gallery'
     const imageState = ref('loaded') // 'loaded' or 'broken'
     const isRealImageLoaded = ref(false)
+
+    // Computed: Display format untuk userName (opsional prefix "Diambil Oleh:")
+    const displayUserName = computed(() => {
+        const name = props.userName || 'unknown'
+        if (props.takenPrefix) {
+            return name.startsWith('Diambil Oleh:') ? name : `Diambil Oleh: ${name}`
+        }
+        return name
+    })
     
     // Computed: Display image source dengan fallback ke placeholder
     const displayImageSrc = computed(() => {
@@ -713,7 +729,7 @@
             <div class="snap-preview-body">
                 <div class="snap-preview-container">
                     <div v-if="props.timestamp" class="timestamp">
-                        <div>{{ props.userName }}</div>
+                        <div>{{ displayUserName }}</div>
                         <div>{{ nowFormatted() }}</div>
                     </div>
                     <img :src="snappedCameraPict" alt="Captured Image" />
@@ -751,7 +767,7 @@
         <div v-else>
             <div class="preview-container" :class="isGeneralMode ? 'general' : 'idcard'">
                 <div v-if="props.timestamp" class="timestamp">
-                    <div>{{ props.userName }}</div>
+                    <div>{{ displayUserName }}</div>
                     <div>{{ nowFormatted() }}</div>
                 </div>
                 <img :src="snappedCameraPict" alt="Captured Image" />
@@ -779,14 +795,16 @@
                     <div class="img-wrapper">
                         <img :src="displayImageSrc" alt="Preview" class="img-preview" :class="{ 'img-contain': imageSource === 'gallery' || isGeneralMode, 'general': isGeneralMode }" />
                         <div v-if="props.timestamp && (props.mode !== 'preview' || fileSrc)" class="timestamp">
-                            <div>{{ props.userName }}</div>
+                            <div>{{ displayUserName }}</div>
                             <div>{{ nowFormatted() }}</div>
                         </div>
                     </div>
                 </div>
-                <div class="footer-button" v-if="props.mode !== 'preview'">
-                    <Button @click="handleRetakePhotoClick" type="neutral" size="md" label="Ganti Foto"
-                        :id="`${$attrs.id}_previewRetake`" class="w-100" />
+                <div class="footer-button" v-if="props.mode !== 'preview' || $slots.footer">
+                    <slot name="footer" :close="() => previewDialog = false">
+                        <Button @click="handleRetakePhotoClick" type="neutral" size="md" label="Ganti Foto"
+                            :id="`${$attrs.id}_previewRetake`" class="w-100" />
+                    </slot>
                 </div>
             </div>
         </BModal>
@@ -799,14 +817,16 @@
                 <div class="img-wrapper">
                     <img :src="displayImageSrc" alt="Preview" class="img-preview" :class="{ 'img-contain': imageSource === 'gallery' || isGeneralMode, 'general': isGeneralMode }" />
                     <div v-if="props.timestamp && (props.mode !== 'preview' || fileSrc)" class="timestamp">
-                        <div>{{ props.userName }}</div>
+                        <div>{{ displayUserName }}</div>
                         <div>{{ nowFormatted() }}</div>
                     </div>
                 </div>
             </div>
-            <div class="footer-button" v-if="props.mode !== 'preview'">
-                <Button @click="handleRetakePhotoClick" type="neutral" size="md" label="Ganti Foto"
-                    :id="`${$attrs.id}_previewRetake`" class="w-100" />
+            <div class="footer-button" v-if="props.mode !== 'preview' || $slots.footer">
+                <slot name="footer" :close="() => previewDialog = false">
+                    <Button @click="handleRetakePhotoClick" type="neutral" size="md" label="Ganti Foto"
+                        :id="`${$attrs.id}_previewRetake`" class="w-100" />
+                </slot>
             </div>
         </BOffcanvas>
     </div>
@@ -1335,9 +1355,22 @@
         .footer-button {
             border-top: 1px solid #cdcdcd;
             display: flex;
-            gap: 0.5rem !important;
+            flex-direction: row;
+            align-items: center;
+            width: 100%;
+            gap: 0.75rem !important;
             padding: 1rem !important;
-            border-radius: 12px;
+            box-sizing: border-box;
+
+            > * {
+                flex: 1 1 0% !important;
+                width: 100% !important;
+            }
+
+            .btn {
+                flex: 1 1 0% !important;
+                width: 100% !important;
+            }
         }
     }
 
@@ -1405,11 +1438,17 @@
                 .footer-button {
                     padding: 16px;
                     display: flex;
-                    flex-direction: column;
+                    flex-direction: row;
+                    align-items: center;
                     gap: 0.5rem !important;
                     border-top: 1px solid var(--g-kit-black-20);
                     border-top-left-radius: 12px;
                     border-top-right-radius: 12px;
+
+                    .btn {
+                        flex: 1;
+                        width: 100%;
+                    }
                 }
             }
         }
@@ -1440,8 +1479,13 @@
 
         .footer-button {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             gap: 0.5rem !important;
+
+            .btn {
+                flex: 1;
+                width: 100%;
+            }
         }
     }
 
@@ -1474,6 +1518,7 @@
             cursor: pointer;
             width: 25px;
             height: 25px;
+            z-index: 5;
         }
     }
 

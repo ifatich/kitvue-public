@@ -36,6 +36,14 @@ export default {
         defaultValue: { summary: 'false' }
       }
     },
+    takenPrefix: {
+      control: 'boolean',
+      description: 'Add "Diambil Oleh: " prefix to timestamp overlay userName',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' }
+      }
+    },
     mode: {
       control: 'select',
       options: ['ktp', 'general', 'preview'],
@@ -98,6 +106,7 @@ export default {
     title: 'Upload Foto KTP',
     userName: 'John Doe',
     timestamp: false,
+    takenPrefix: false,
     mode: 'ktp',
     compressionMaxKb: 1024,
     error: undefined,
@@ -677,6 +686,28 @@ export const FormIntegration = {
   })
 }
 
+export const WithTakenPrefix = {
+  render: (args) => ({
+    components: { InputKTP },
+    setup() {
+      const ktpPhoto = ref(previewFilledImage)
+      return { ktpPhoto, args }
+    },
+    template: `
+      <div style="max-width: 400px; padding: 20px;">
+        <InputKTP
+          v-model="ktpPhoto"
+          mode="preview"
+          title="Foto KTP"
+          userName="Ahmad Wijaya"
+          :timestamp="true"
+          :takenPrefix="true"
+        />
+      </div>
+    `
+  })
+}
+
 export const DocumentationProps = {
   parameters: {
     docs: {
@@ -694,6 +725,7 @@ The InputKTP component provides a user-friendly interface for capturing or uploa
 - 📊 Automatic image compression
 - ⚠️ Error handling and validation
 - ⏱️ Timestamp overlay on captured images
+- 🏷️ Optional "Diambil Oleh: " prefix on timestamp overlay (\`takenPrefix\`)
 - 🎯 ID card crop guide overlay
 
 ### Props
@@ -704,6 +736,8 @@ The InputKTP component provides a user-friendly interface for capturing or uploa
 | \`compressionMaxKb\` | number | 1024 | Maximum compression size in KB |
 | \`title\` | string | "Upload Foto KTP" | Dialog title text |
 | \`userName\` | string | "unknown" | Name to display on timestamp |
+| \`timestamp\` | boolean | false | Show timestamp overlay on captured and preview images |
+| \`takenPrefix\` | boolean | false | Add "Diambil Oleh: " prefix to timestamp overlay userName |
 | \`error\` | string/object | undefined | Error message to display |
 | \`uniqueKey\` | string/number | undefined | Unique identifier for input |
 | \`blankImage\` | string | built-in blank_img.svg | Placeholder saat preview kosong |

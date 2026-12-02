@@ -37,11 +37,23 @@ yarn-error.log*
 .env
 .env.*
 !.env.example
+
+# npm publishing & auth
 .npmrc
 .npm
 
-# npm publishing
-.npmrc
+# kitvue-public.git specific ignores (exclude internal/docs/workspace-only artifacts)
+.gitlab-ci.yml
+.github-pages-workflow.yml
+/docs-dist
+.agents/
+/scripts
+/specs
+/screenshots
+/Test Consume
+prd.md
+micro_commit.md
+LAPORAN_DOKUMENTASI_STORYBOOK.md
 
 # vercel
 .vercel

@@ -70,7 +70,7 @@ watch(
   () => props.modelValue,
   (newVal) => {
     if (props.required) {
-      localError.value = newVal?.trim() === "";
+      localError.value = typeof newVal === 'string' ? newVal.trim() === "" : !newVal;
     }
     inputValue.value = newVal;
     displayValue.value =
@@ -136,6 +136,7 @@ const clearSearch = () => {
   >
     <label v-if="props.label" :for="$attrs.id" class="form-label">
       {{ props.label }}
+      <slot name="label-icon" />
     </label>
     <div
       :class="[
@@ -213,7 +214,7 @@ input:disabled {
 .form-control:hover:not(:disabled):not([readonly]):not(.is-invalid):not(
     .is-valid
   ) {
-  box-shadow: 0 0 0 1px #00883e;
+  box-shadow: 0 0 0 1px var(--g-kit-lime-50);
   outline: none;
 }
 
@@ -239,7 +240,7 @@ input:disabled {
 
 .search-active {
   .input-group {
-    box-shadow: 0 0 0 1px #00883e;
+    box-shadow: 0 0 0 1px var(--g-kit-lime-50);
     border-radius: 4px;
     outline: none;
   }

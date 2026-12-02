@@ -97,6 +97,10 @@ import InputFilter from './Filter/InputFilter.vue';
 import ModalLoad from './Modal/Load.vue';
 import ModalSlider from './Modal/ModalSlider.vue';
 import CustomModal from './Modal/CustomModal.vue';
+import ModalBottomSheet from './Modal/ModalBottomSheet.vue';
+import ProductSelectionModal from './Modal/ProductSelectionModal.vue';
+import TrackingStatus from './TrackingStatus/TrackingStatus.vue';
+import ModalTrackingStatus from './TrackingStatus/ModalTrackingStatus.vue';
 import HeaderCMS from './Header/HeaderCMS.vue';
 
 export default {
@@ -199,5 +203,9 @@ export default {
     ModalLoad,
     ModalSlider,
     CustomModal,
+    ModalBottomSheet,
+    ProductSelectionModal,
+    TrackingStatus,
+    ModalTrackingStatus,
     HeaderCMS
 }

@@ -1,240 +1,288 @@
 <template>
-    <div id="scroll-container" class="scroll-container d-flex">
-      <div class="wrap-container" ref="wrapScrollHours">
-        <ul id="hours" ref="hoursScroll">
-          <li v-for="(item, index) in hours" :key="index" :class="{ active: activeHoursIndex === index }"
-            @click="activateInput('hours', index)">
-            <span v-if="!isEditing('hours', index)" class="item">{{ item }}</span>
-            <InputText v-else v-model="editableValue" @input="handleInput('hours')" @blur="saveEdit('hours', index)"
-              @keyup.enter="saveEdit('hours', index)" />
-          </li>
-        </ul>
-      </div>
-      <p class="mb-0"><b>:</b></p>
-      <div class="wrap-container" ref="wrapScrollMinutes">
-        <ul id="minutes" ref="minutesScroll">
-          <li v-for="(item, index) in minutes" :key="index" :class="{ active: activeMinutesIndex === index }"
-            @click="activateInput('minutes', index)">
-            <span v-if="!isEditing('minutes', index)" class="item">{{ item }}</span>
-            <InputText v-else v-model="editableValue" @input="handleInput('minutes')" @blur="saveEdit('minutes', index)"
-              @keyup.enter="saveEdit('minutes', index)" />
-          </li>
-        </ul>
-      </div>
+  <div id="scroll-container" class="scroll-container d-flex align-items-center justify-content-center">
+    <!-- Kolom Roda Jam -->
+    <div class="wrap-container" ref="wrapScrollHours">
+      <ul id="hours" ref="hoursScroll">
+        <li
+          v-for="(item, index) in hours"
+          :key="'h-' + index"
+          :class="['wheel-item', getItemClass(index, activeHoursIndex)]"
+          @click="selectItem('hours', index)"
+        >
+          <span v-if="!isEditing('hours', index)" class="item">{{ item }}</span>
+          <InputText
+            v-else
+            v-model="editableValue"
+            @input="handleInput('hours')"
+            @blur="saveEdit('hours', index)"
+            @keyup.enter="saveEdit('hours', index)"
+          />
+        </li>
+      </ul>
     </div>
+
+    <!-- Separator Titik Dua (Sejajar presisi di tengah vertikal) -->
+    <p class="time-separator mb-0"><b>:</b></p>
+
+    <!-- Kolom Roda Menit -->
+    <div class="wrap-container" ref="wrapScrollMinutes">
+      <ul id="minutes" ref="minutesScroll">
+        <li
+          v-for="(item, index) in minutes"
+          :key="'m-' + index"
+          :class="['wheel-item', getItemClass(index, activeMinutesIndex)]"
+          @click="selectItem('minutes', index)"
+        >
+          <span v-if="!isEditing('minutes', index)" class="item">{{ item }}</span>
+          <InputText
+            v-else
+            v-model="editableValue"
+            @input="handleInput('minutes')"
+            @blur="saveEdit('minutes', index)"
+            @keyup.enter="saveEdit('minutes', index)"
+          />
+        </li>
+      </ul>
+    </div>
+  </div>
 </template>
 
 <script>
-  import InputText from './InputText.vue'
+  import InputText from './InputText.vue';
 
   export default {
-    name: 'InputTimePicker',
+    name: 'ContentTimePicker',
     components: {
-      InputText
+      InputText,
     },
     props: {
       defaultHour: {
         type: String,
-        default: '23'
+        default: '23',
       },
       defaultMinute: {
         type: String,
-        default: '58'
+        default: '58',
       },
     },
+    emits: ['activeTime'],
     data() {
       return {
         model: false,
-        hours: ['23', '00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15',
+        hours: [
+          '23', '00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15',
           '16', '17', '18', '19', '20', '21', '22', '23', '00', '01'
         ],
         minutes: [
-          '58','59','00','01','02','03','04','05','06','07','08','09',
-          '10','11','12','13','14','15','16','17','18','19','20','21','22','23',
-          '24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40',
-          '41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57',
-          '58','59','00','01','02'
+          '58', '59', '00', '01', '02', '03', '04', '05', '06', '07', '08', '09',
+          '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23',
+          '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40',
+          '41', '42', '43', '44', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57',
+          '58', '59', '00', '01', '02'
         ],
-        activeHoursIndex: 0,
-        activeMinutesIndex: 0,
+        activeHoursIndex: 1,
+        activeMinutesIndex: 2,
         hoursOpts: {
           itemCount: null,
-          itemHeight: null,
+          itemHeight: 50,
           items: [],
         },
         minutesOpts: {
           itemCount: null,
-          itemHeight: null,
+          itemHeight: 50,
           items: [],
         },
         editingIndex: null,
         editingList: null,
         editableValue: '',
+        snapTimerHours: null,
+        snapTimerMinutes: null,
       };
+    },
+    watch: {
+      defaultHour() {
+        this.setDefaultValues();
+      },
+      defaultMinute() {
+        this.setDefaultValues();
+      },
     },
     mounted() {
       this.$nextTick(() => {
         this.initItems('hours');
         this.initItems('minutes');
+        this.setDefaultValues();
+
         this.$nextTick(() => {
-          this.setDefaultValues();
-          this.$refs.wrapScrollHours.onscroll = this.debounce(() => this.scrollWrap('hours'), 50);
-          this.$refs.wrapScrollMinutes.onscroll = this.debounce(() => this.scrollWrap('minutes'), 50);
-         });
+          if (this.$refs.wrapScrollHours) {
+            this.$refs.wrapScrollHours.onscroll = () => this.scrollWrap('hours');
+          }
+          if (this.$refs.wrapScrollMinutes) {
+            this.$refs.wrapScrollMinutes.onscroll = () => this.scrollWrap('minutes');
+          }
+        });
       });
     },
+    beforeUnmount() {
+      if (this.$refs.wrapScrollHours) {
+        this.$refs.wrapScrollHours.onscroll = null;
+      }
+      if (this.$refs.wrapScrollMinutes) {
+        this.$refs.wrapScrollMinutes.onscroll = null;
+      }
+      clearTimeout(this.snapTimerHours);
+      clearTimeout(this.snapTimerMinutes);
+    },
     methods: {
+      getItemClass(index, activeIndex) {
+        const dist = Math.abs(index - activeIndex);
+        if (dist === 0) return 'active dist-0';
+        if (dist === 1) return 'dist-1';
+        if (dist === 2) return 'dist-2';
+        return 'dist-3';
+      },
       initializeAndScroll() {
         this.initItems('hours');
         this.initItems('minutes');
-
         this.setDefaultValues();
-
-        this.itemsInitialized = true;
       },
       isEditing(listName, index) {
         return this.editingList === listName && this.editingIndex === index;
       },
-      activateInput(listName, index) {
+      selectItem(listName, index) {
         if (this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`] === index) {
           this.editingList = listName;
           this.editingIndex = index;
           this.editableValue = this[listName][index];
         } else {
-          this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`] = index; // Ensure the active index is set when an item is clicked
-          this.editableValue = this[listName][index]; // Set the editable value to the clicked item's value
+          this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`] = index;
+          this.scrollToActiveItem(listName, true);
+          this.emitActiveTime();
         }
       },
       handleInput(listName) {
-        const index = this[listName].indexOf(this.editableValue);
+        const val = String(this.editableValue || '').padStart(2, '0');
+        const index = this[listName].indexOf(val);
         if (index !== -1) {
           this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`] = index;
-          this.scrollToActiveItem(listName);
+          this.scrollToActiveItem(listName, true);
         }
       },
       saveEdit(listName) {
         if (this.editableValue) {
-          const newIndex = this[listName].indexOf(this.editableValue);
+          const val = String(this.editableValue || '').padStart(2, '0');
+          const newIndex = this[listName].indexOf(val);
           if (newIndex !== -1) {
             this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`] = newIndex;
           }
         }
         this.editingList = null;
         this.editingIndex = null;
-        this.updateActiveClass(listName);
-        this.scrollToActiveItem(listName);
+        this.scrollToActiveItem(listName, true);
         this.emitActiveTime();
-      },
-
-      click() {
-        this.model = !this.model;
       },
       scrollWrap(listName) {
         this.editingList = null;
         this.editingIndex = null;
         const scrollW = this.$refs[`wrapScroll${listName.charAt(0).toUpperCase() + listName.slice(1)}`];
-        const listOpts = this[`${listName}Opts`];
-        if (scrollW.scrollTop + scrollW.clientHeight >= scrollW.scrollHeight) {
-          scrollW.scrollTop = 1;
-        } else if (scrollW.scrollTop <= 0) {
-          scrollW.scrollTop = scrollW.scrollHeight - scrollW.clientHeight + 2;
-        }
-        const itemsScrolled = Math.floor(scrollW.scrollTop / listOpts.itemHeight) + 1;
-        this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`] = itemsScrolled % listOpts.itemCount;
-        this.updateActiveClass(listName);
+        if (!scrollW) return;
 
-        const activeIndex = itemsScrolled % listOpts.itemCount;
+        const itemHeight = 50;
+        const totalItems = this[listName].length;
+
+        // Loop infinite boundaries
+        if (scrollW.scrollTop + scrollW.clientHeight >= scrollW.scrollHeight - 5) {
+          scrollW.scrollTop = itemHeight;
+        } else if (scrollW.scrollTop <= 0) {
+          scrollW.scrollTop = scrollW.scrollHeight - scrollW.clientHeight - itemHeight;
+        }
+
+        const activeIndex = Math.min(
+          totalItems - 1,
+          Math.max(0, Math.round(scrollW.scrollTop / itemHeight))
+        );
 
         if (listName === 'hours') {
           this.activeHoursIndex = activeIndex;
+          clearTimeout(this.snapTimerHours);
+          this.snapTimerHours = setTimeout(() => {
+            this.snapToCenter('hours', activeIndex);
+          }, 150);
         } else if (listName === 'minutes') {
           this.activeMinutesIndex = activeIndex;
+          clearTimeout(this.snapTimerMinutes);
+          this.snapTimerMinutes = setTimeout(() => {
+            this.snapToCenter('minutes', activeIndex);
+          }, 150);
         }
 
-        this.scrollToActiveItem(listName);
         this.emitActiveTime();
-
       },
-      scrollToActiveItem(listName) {
-        const listOpts = this[`${listName}Opts`];
-        const activeIndex = this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`];
-        const activeItem = listOpts.items[activeIndex];
-
-        if (activeItem) {
-          activeItem.scrollIntoView({
+      snapToCenter(listName, activeIndex) {
+        const scrollW = this.$refs[`wrapScroll${listName.charAt(0).toUpperCase() + listName.slice(1)}`];
+        if (!scrollW) return;
+        const targetTop = activeIndex * 50;
+        if (Math.abs(scrollW.scrollTop - targetTop) >= 1) {
+          scrollW.scrollTo({
+            top: targetTop,
             behavior: 'smooth',
-            block: 'center'
           });
+        }
+      },
+      scrollToActiveItem(listName, smooth = false) {
+        const scrollW = this.$refs[`wrapScroll${listName.charAt(0).toUpperCase() + listName.slice(1)}`];
+        const activeIndex = this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`];
+        if (!scrollW) return;
+
+        const targetTop = activeIndex * 50;
+        if (smooth && typeof scrollW.scrollTo === 'function') {
+          scrollW.scrollTo({
+            top: targetTop,
+            behavior: 'smooth',
+          });
+        } else {
+          scrollW.scrollTop = targetTop;
         }
       },
       initItems(listName) {
         const scrollUl = this.$refs[`${listName}Scroll`];
         const listOpts = this[`${listName}Opts`];
+        if (!scrollUl || !listOpts) return;
 
         listOpts.items = Array.from(scrollUl.querySelectorAll('li'));
-        listOpts.itemHeight = listOpts.items[0] ?.clientHeight || 50;
+        listOpts.itemHeight = 50;
         listOpts.itemCount = listOpts.items.length;
-      },
-      updateActiveClass(listName) {
-        const listOpts = this[`${listName}Opts`];
-        const scrollW = this.$refs[`wrapScroll${listName.charAt(0).toUpperCase() + listName.slice(1)}`];
-        const viewportHeight = scrollW.clientHeight;
-        const scrollTop = scrollW.scrollTop;
-
-        const viewportStart = scrollTop;
-        const viewportEnd = scrollTop + viewportHeight;
-
-        listOpts.items.forEach(item => {
-          item.classList.remove('active');
-        });
-
-        listOpts.items.forEach((item, index) => {
-          const itemTop = item.offsetTop;
-          const itemBottom = itemTop + listOpts.itemHeight;
-
-          if (itemBottom > viewportStart && itemTop < viewportEnd) {
-            const relativeIndex = index % listOpts.itemCount;
-            if (relativeIndex === this[`active${listName.charAt(0).toUpperCase() + listName.slice(1)}Index`]) {
-              item.classList.add('active');
-            }
-          }
-        });
       },
       emitActiveTime() {
         const activeHour = this.hours[this.activeHoursIndex] || '00';
         const activeMinute = this.minutes[this.activeMinutesIndex] || '00';
-        const formattedTime = `${activeHour}:${activeMinute.padStart(2, '0')}`;
+        const formattedTime = `${activeHour}:${String(activeMinute).padStart(2, '0')}`;
 
         this.$emit('activeTime', {
-          activeTime: formattedTime
+          activeTime: formattedTime,
         });
       },
       setDefaultValues() {
-        // Set active index
-        this.activeHoursIndex = this.hours.indexOf(this.defaultHour);
-        this.activeMinutesIndex = this.minutes.indexOf(this.defaultMinute);
+        const canonicalHour = String(this.defaultHour || '00').padStart(2, '0');
+        let hIdx = this.hours.findIndex((h, idx) => idx >= 1 && idx <= 24 && h === canonicalHour);
+        if (hIdx === -1) hIdx = this.hours.indexOf(canonicalHour);
+        if (hIdx === -1) hIdx = 1;
+        this.activeHoursIndex = hIdx;
 
-        if (this.activeHoursIndex === -1) this.activeHoursIndex = 0;
-        if (this.activeMinutesIndex === -1) this.activeMinutesIndex = 0;
+        const canonicalMinute = String(this.defaultMinute || '00').padStart(2, '0');
+        let mIdx = this.minutes.findIndex((m, idx) => idx >= 2 && idx <= 61 && m === canonicalMinute);
+        if (mIdx === -1) mIdx = this.minutes.indexOf(canonicalMinute);
+        if (mIdx === -1) mIdx = 2;
+        this.activeMinutesIndex = mIdx;
 
-        // Jangan set dua kali editableValue (bisa buat field jam/menit salah)
         this.editableValue = this.hours[this.activeHoursIndex];
 
-        this.scrollToActiveItem('hours');
-        this.scrollToActiveItem('minutes');
+        this.scrollToActiveItem('hours', false);
+        this.scrollToActiveItem('minutes', false);
 
         this.emitActiveTime();
       },
-      debounce(func, wait) {
-        let timeout;
-        return function () {
-          const context = this,
-            args = arguments;
-          clearTimeout(timeout);
-          timeout = setTimeout(() => func.apply(context, args), wait);
-        };
-      }
-    }
+    },
   };
 </script>
 
@@ -243,16 +291,29 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100%;
+    height: 250px;
+    max-height: 250px;
+    user-select: none;
+    perspective: 800px;
   }
 
   .wrap-container {
     position: relative;
-    max-height: 260px;
+    height: 250px;
+    max-height: 250px;
     width: 125px;
-    overflow-y: hidden;
-    overflow: auto;
-    -webkit-mask-image: -webkit-gradient(linear, left bottom, left top, color-stop(0.5, black), color-stop(1, transparent));
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: -webkit-gradient(
+      linear,
+      left bottom,
+      left top,
+      color-stop(0, transparent),
+      color-stop(0.18, black),
+      color-stop(0.82, black),
+      color-stop(1, transparent)
+    );
 
     &::-webkit-scrollbar {
       display: none;
@@ -262,49 +323,77 @@
   .wrap-container ul {
     list-style: none;
     position: relative;
-    transition: transform .3s;
+    margin: 0;
+    padding: 0 0 100px 0;
     top: 100px;
   }
 
   .wrap-container ul,
   .wrap-container ul li {
     margin: 0;
-    padding: 0;
     text-align: center;
   }
 
   .wrap-container ul li {
     height: 50px;
     line-height: 50px;
-    transition: transform .3s;
+    scroll-snap-align: center;
+    scroll-snap-stop: normal;
     overflow: hidden;
-    font-size: var(--g-kit-font-size-omicron);
-    color: var(--g-kit-black-50);
+    cursor: pointer;
+    transition: font-size 0.16s ease, font-weight 0.16s ease, color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+    transform-origin: center center;
 
-    &.active {
-      font-size: var(--g-kit-font-size-kappa);
-      font-weight: var(--g-kit-font-weight-bold);
-      color: var(--g-kit-black-80);
+    // Nilai aktif (tengah) - font-weight 800, paling besar & pekat
+    &.dist-0 {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: #0f172a;
+      opacity: 1;
+      transform: scale(1);
 
       .group-input {
-        padding-left: 2rem;
-        padding-right: 2rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
       }
+    }
+
+    // 1 baris di atas & bawah - font-weight 600, mengecil
+    &.dist-1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #475569;
+      opacity: 0.65;
+      transform: scale(0.9);
+    }
+
+    // 2 baris di atas & bawah - font-weight 500, makin mengecil & pudar
+    &.dist-2 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #94a3b8;
+      opacity: 0.35;
+      transform: scale(0.78);
+    }
+
+    // >= 3 baris di kejauhan
+    &.dist-3 {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #cbd5e1;
+      opacity: 0.15;
+      transform: scale(0.68);
     }
   }
 
-  .wrap-container ul li:last-of-type {
-    height: unset;
-    padding-bottom: 20px;
-  }
-
-  .wrap-container ul li.active .item {
-    transform: scale(1.2);
-  }
-
-  .wrap-container ul li .item {
-    position: relative;
-    transition: transform 200ms;
-    display: inline-block;
+  .time-separator {
+    height: 50px;
+    line-height: 50px;
+    font-size: 1.625rem;
+    font-weight: 800;
+    color: #0f172a;
+    padding: 0 10px;
+    align-self: center;
+    user-select: none;
   }
 </style>

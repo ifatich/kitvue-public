@@ -5,7 +5,7 @@
         <RadioComponent class="radio" :items="radioOptions" :defaultSelected="defaultRadioValue"
             @selected="handleRadioSelection" @click.stop />
 
-        <DateRangePicker v-model:startDate="startDate" v-model:endDate="endDate" :disablePicker="disabled"
+        <DateRangePicker firstLabel="Tanggal Mulai" secondLabel="Tanggal Selesai" v-model:startDate="startDate" v-model:endDate="endDate" :disablePicker="disabled"
             @change="updateDateRange" @click.stop ref="dateRangePicker" />
 
     </Dropdown>
@@ -108,6 +108,9 @@ export default {
                 } else {
                     return 'Pilih rentang tanggal';
                 }
+            },
+            set() {
+                // setter to prevent readonly computed warning
             }
         }
     }

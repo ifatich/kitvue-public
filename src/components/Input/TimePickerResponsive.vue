@@ -5,24 +5,32 @@
         {{ title }}
       </label>
 
-      <div class="input-group custom-input-group-icon">
+      <div
+        class="input-group custom-input-group-icon"
+        style="cursor: pointer;"
+        @click="!disabled && (showContent = !showContent)"
+      >
         <input
           v-model="selectedTime"
           type="text"
-          :class="['form-control', classes]"
+          :class="['form-control', classes, { 'is-invalid': error }]"
           v-bind="$attrs"
           :aria-label="title"
           :aria-describedby="title"
           :disabled="disabled"
           :required="required"
           :placeholder="placeholder || ['Pilih ' + (title || '').toLowerCase()]"
-          @click="showContent = !showContent"
+          style="cursor: pointer;"
           readonly
         />
 
-        <div class="input-group-icon">
+        <div class="input-group-icon" style="cursor: pointer;">
           <img src="../../assets/icon/icon-system/icon-time-regular.svg" />
         </div>
+      </div>
+
+      <div v-if="error" class="error-text mt-1 text-danger small">
+        {{ error }}
       </div>
 
       <div v-if="showContent" class="content-time card w-360">
@@ -41,8 +49,8 @@
           </button>
         </div>
         <ContentTimePicker
-          :default-hour="modelValue ? modelValue.split(':')[0] : '23'"
-          :default-minute="modelValue ? modelValue.split(':')[1] : '58'"
+          :default-hour="(selectedTime || modelValue || '00:00').split(':')[0]"
+          :default-minute="(selectedTime || modelValue || '00:00').split(':')[1]"
           @activeTime="handleActiveTime"
         />
 
@@ -64,10 +72,14 @@
       {{ title }}
     </label>
 
-    <div class="input-group custom-input-group-icon">
+    <div
+      class="input-group custom-input-group-icon"
+      style="cursor: pointer;"
+      @click="!disabled && toggleOffCanvas()"
+    >
       <input
         type="text"
-        :class="['form-control', classes]"
+        :class="['form-control', classes, { 'is-invalid': error }]"
         v-bind="$attrs"
         :aria-label="title"
         :aria-describedby="title"
@@ -75,13 +87,17 @@
         :required="required"
         :placeholder="placeholder || ['Pilih ' + (title || '').toLowerCase()]"
         v-model="selectedTime"
-        @click="toggleOffCanvas"
+        style="cursor: pointer;"
         readonly
       />
 
-      <div class="input-group-icon">
+      <div class="input-group-icon" style="cursor: pointer;">
         <img src="../../assets/icon/icon-system/icon-time-regular.svg" />
       </div>
+    </div>
+
+    <div v-if="error" class="error-text mt-1 text-danger small">
+      {{ error }}
     </div>
 
     <BOffcanvas
@@ -95,8 +111,8 @@
     >
       <ContentTimePicker
         ref="mobileTimePicker"
-        :default-hour="modelValue ? modelValue.split(':')[0] : '23'"
-        :default-minute="modelValue ? modelValue.split(':')[1] : '58'"
+        :default-hour="(selectedTime || modelValue || '00:00').split(':')[0]"
+        :default-minute="(selectedTime || modelValue || '00:00').split(':')[1]"
         @activeTime="handleActiveTime"
       />
 
@@ -131,6 +147,7 @@ export default {
     error: String, // Error message
     modelValue: String,
   },
+  emits: ["update:modelValue", "selectedTimeUpdated", "bottomSheetShown"],
   data() {
     return {
       selectedTime: this.modelValue,
@@ -171,6 +188,7 @@ export default {
       this.selectedTime = this.tempSelectedTime;
       this.showContent = false;
       this.showDatePickerOffcanvas = false;
+      this.$emit("update:modelValue", this.selectedTime);
       this.$emit("selectedTimeUpdated", this.selectedTime); // Emit the event with the selected time
     },
     toggleOffCanvas() {

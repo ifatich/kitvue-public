@@ -41,7 +41,7 @@ export default {
             type: String,
             default: "",
             validator: function (value) {
-                return ["blue", "red", "yellow"].indexOf(value) !== -1;
+                return ["", "default", "green", "blue", "red", "yellow"].indexOf(value) !== -1;
             },
         },
         iconStart: {

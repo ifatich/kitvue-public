@@ -41,6 +41,10 @@ const props = defineProps({
     type: String,
     default: 'unknown'
   },
+  type: {
+    type: String,
+    default: undefined
+  },
 })
 const emit = defineEmits(['fileDropped', 'fileRemoved', 'errorPermission'])
 const fileSrc = defineModel()

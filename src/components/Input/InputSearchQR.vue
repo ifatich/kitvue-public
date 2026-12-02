@@ -1,5 +1,5 @@
 <script setup>
-    import { defineProps, defineModel, defineEmits, ref, computed, useAttrs, watch } from 'vue';
+    import { ref, computed, useAttrs, watch } from 'vue';
     import InputNik from './InputNIK.vue';
     import Button from '../Button/Button.vue';
     import { QrcodeStream } from 'vue-qrcode-reader';
@@ -54,6 +54,10 @@
         numericOnly: {
 			type: Boolean,
 			default: true
+		},
+        placeholder: {
+			type: String,
+			default: ''
 		},
 	})
 

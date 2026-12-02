@@ -1,17 +1,18 @@
 <template>
-   <div :class="[`denom-counter-group`, props.variant === 'eform' && 'flex-row flex-wrap gap-4']">
+   <div :class="[`denom-counter-group`, props.variant === 'eform' && 'denom-counter-group--eform']">
         <div :class="[
-                `denom-counter-wrapper flex align-items-center`, props.variant === 'eform' && item.error && 'd-none', 
-                props.variant === 'eform' ? 'eform flex-column pt-2' : 'flex-row p-3',
-                item.value > 0 && props.variant === 'eform' && 'active' ,
+                `denom-counter-wrapper`,
+                props.variant === 'eform' && item.error && 'd-none', 
+                props.variant === 'eform' ? 'eform' : 'default',
+                item.value > 0 && props.variant === 'eform' && 'active',
                 props.class]" 
             v-for="(item, index) in modelValue" :key="item.id"
         >
-            <div :class="[`flex`, props.variant === 'eform' ? 'flex-column align-items-center' : 'flex-row w-100 gap-1']">
+            <div :class="[`denom-info-wrapper`, props.variant === 'eform' ? 'eform' : 'default']">
                 <!--Icon -->
-                <div :class="[`icon-denom flex align-items-center`, props.variant === 'eform' && 'eform']" v-if="item.iconCustom" v-html="item.iconCustom" />
-                <div :class="[`icon-denom flex align-items-center`, props.variant === 'eform' && 'eform']" v-else >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 48 48" fill="none">
+                <div :class="[`icon-denom`, props.variant === 'eform' && 'eform']" v-if="item.iconCustom" v-html="item.iconCustom" />
+                <div :class="[`icon-denom`, props.variant === 'eform' && 'eform']" v-else >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
                         <path d="M37.9998 11H21.9998C20.3429 11 18.9998 12.3431 18.9998 14V40C18.9998 41.6569 20.3429 43 21.9998 43H37.9998C39.6566 43 40.9998 41.6569 40.9998 40V14C40.9998 12.3431 39.6566 11 37.9998 11Z" fill="#CC9D3F"/>
                         <mask id="mask0_14269_43512" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="18" y="11" width="23" height="32">
                             <path d="M37.9998 11H21.9998C20.3429 11 18.9998 12.3431 18.9998 14V40C18.9998 41.6569 20.3429 43 21.9998 43H37.9998C39.6566 43 40.9998 41.6569 40.9998 40V14C40.9998 12.3431 39.6566 11 37.9998 11Z" fill="white"/>
@@ -36,11 +37,10 @@
                     </svg>
                 </div>
                 
-
-                <div class="d-flex flex-column gap-1 w-100">
+                <div :class="[`denom-text-wrapper`, props.variant === 'eform' && 'eform']">
                     <div :class="[`denom-label`, props.variant === 'eform' && 'eform']">{{ item.denom }}</div>
                     <div v-if="!(props.variant === 'eform')" class="price-label">{{ item.price }}</div>
-                    <div class="error">{{ item.error }}</div>
+                    <div v-if="item.error" class="error">{{ item.error }}</div>
                 </div>
             </div>
 
@@ -56,9 +56,9 @@
                     class="w-100"
                     label="Tambahkan"
                     type="primary"
-                    :size="props.variant === 'eform' ? 'xl' : 'md'"
+                    size="md"
                     @click="updateValue(index, item.value + 1)"
-                    :disabled="item.disabled || item.error"
+                    :disabled="Boolean(item.disabled || item.error)"
                 />
             </div>
         </div>
@@ -67,7 +67,6 @@
 
 <script setup>
 import AddAmountCounter from "./AddAmountCounter.vue"
-
 import Button from "../Button/Button.vue"
 
 const props = defineProps({
@@ -94,7 +93,6 @@ function updateValue(index, newVal) {
     value: newVal,
   }
   emit("update:modelValue", updated)
-  console.error(updated[index])
 }
 </script>
 
@@ -104,61 +102,117 @@ function updateValue(index, newVal) {
     display: flex;
     flex-direction: column;
 
-     .denom-counter-wrapper {
+    &--eform {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 188px));
+        gap: 16px;
+        justify-content: center;
+    }
+
+    .denom-counter-wrapper {
         border-bottom: 1px solid var(--g-kit-black-10);
         background-color: white;
 
-        .icon-denom {
-            width: 48px;
-            height: 48px;
+        &.default {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
 
-            &.eform {
-                width: 64px;
-                height: 64px;
+            .denom-info-wrapper {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .denom-text-wrapper {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .button-wrapper {
+                width: 154px;
+                flex-shrink: 0;
             }
         }
 
         &.eform {
-            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            border: 1.5px solid transparent;
             border-radius: 12px;
-            box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.14), 0 0 2px 0 rgba(0, 0, 0, 0.08);
-            width: fit-content;
-            overflow: hidden;
+            box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.08), 0 0 2px 0 rgba(0, 0, 0, 0.04);
+            text-align: center;
+            padding: 16px;
+            gap: 16px;
+            transition: all 0.2s ease-in-out;
 
             &.active {
-                         box-shadow:
-                    0 2px 6px rgba(0,0,0,0.14),
-                    0 0 2px rgba(0,0,0,0.08),
-                    0 0 0 1px var(--g-kit-lime-50); 
+                box-shadow:
+                    0 2px 8px rgba(0, 171, 78, 0.12),
+                    0 0 2px rgba(0, 0, 0, 0.04);
+                border-color: var(--g-kit-lime-50);
                 background-color: var(--g-kit-lime-10);
+            }
+
+            .denom-info-wrapper.eform {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .denom-text-wrapper.eform {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+                width: 100%;
+            }
+
+            .button-wrapper {
+                width: 100%;
+            }
+        }
+
+        .icon-denom {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            svg {
+                width: 48px;
+                height: 48px;
             }
         }
 
         .counter-denom {
-            height: fit-content;
-            width: fit-content;
+            width: 100%;
 
-            &.eform {
-                height: 3.125rem;
-
-                .add-amount-counter-box {
-                     width: 100%;
-                     background-color: white;
-                     
-                     .add-amount-counter-box__button {
-                        height: 100%;
-                     }
-                }
+            .add-amount-counter-box {
+                width: 100%;
+                background-color: white;
+                border-radius: 6px;
+                overflow: hidden;
             }
         }
-
 
         .denom-label {
             font-size: var(--g-kit-font-size-sigma);
             color: var(--g-kit-black-80);
 
             &.eform {
-                font-size: var(--g-kit-font-size-zeta);
+                font-size: var(--g-kit-font-size-sigma);
+                font-weight: 600;
+                line-height: 1.4;
             }
         }
 
@@ -171,10 +225,6 @@ function updateValue(index, newVal) {
         .error {
             font-size: var(--g-kit-font-size-omega);
             color: var(--g-kit-red-50);
-        }
-
-        .button-wrapper {
-           width: 154px;
         }
     }
 }

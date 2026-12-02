@@ -19,7 +19,8 @@
 	}
 
     const toUpperCase = (text) => {
-        if (typeof text !== 'string') return ''
+        if (text === null || text === undefined) return ''
+        if (typeof text !== 'string') return String(text)
         return text.toUpperCase()
     }
 
@@ -86,7 +87,7 @@
 		() => props.modelValue,
 		(newVal) => {
 			if (props.required) {
-				localError.value = newVal ?.trim() === ''
+				localError.value = typeof newVal === 'string' ? newVal.trim() === '' : !newVal
 			}
             const upperCasedValue = props.useAutoCaps ? toUpperCase(newVal) : newVal;
 
@@ -180,6 +181,7 @@
 	<div :class="['group-input', props.class, { 'search-active': isSearchActive && props.type === 'search' }]">
 		<label v-if="props.label" :for="$attrs.id" class="form-label">
 			{{ props.label }}
+			<slot name="label-icon" />
 		</label>
 		<div
 			:class="['input-group custom-input-group-icon p-0', props.rupiah, { 'search-input': props.type === 'search' }]">
@@ -213,11 +215,10 @@
 			</div>
 			<slot name="suffix"></slot>
 		</div>
-		<div v-if="localError" class="error-text mt-2">
-			{{ props.required ? 'Field ini diperlukan' : '' }}
+		<div v-if="props.error || localError" class="error-text mt-2">
+			{{ props.error || (props.required ? 'Field ini diperlukan' : '') }}
 		</div>
-		<div v-if="props.error" class="error-text mt-2">{{ props.error }}</div>
-		<div v-if="props.helperText && !props.error" class="helper-text mt-2">{{ props.helperText }}</div>
+		<div v-if="props.helperText && !props.error && !localError" class="helper-text mt-2">{{ props.helperText }}</div>
 	</div>
 </template>
 
@@ -251,7 +252,7 @@
 	}
 
 	.form-control:hover:not(:disabled):not([readonly]):not(.is-invalid):not(.is-valid) {
-		box-shadow: 0 0 0 1px #00883e;
+		box-shadow: 0 0 0 1px var(--g-kit-lime-50);
 		outline: none;
 	}
 
@@ -277,7 +278,7 @@
 
 	.search-active {
 		.input-group {
-			box-shadow: 0 0 0 1px #00883e;
+			box-shadow: 0 0 0 1px var(--g-kit-lime-50);
 			border-radius: 4px;
 			outline: none;
 		}
