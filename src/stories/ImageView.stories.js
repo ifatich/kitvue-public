@@ -1,5 +1,7 @@
 import ImageView from "../components/Image/ImageView.vue";
 import Button from "../components/Button/Button.vue";
+import sampleImage from "../assets/images/image13.png";
+import bannerImage from "../assets/images/image-banner1.png";
 
 // Real-world domain image sources matched specifically with context
 const images = {
