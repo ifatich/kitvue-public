@@ -3,6 +3,15 @@
 .gitignore
 .DS_Store
 .gitlab-ci.yml
+.github-pages-workflow.yml
+
+# Local workspace / docs / internal folders
+.agents/
+docs-dist/
+scripts/
+specs/
+screenshots/
+Test Consume/
 
 # Dependencies
 node_modules/
